@@ -1,0 +1,35 @@
+Name,Position,Team,Opponent,Roster_Status,Injury_Status,Injury,Availability_Mult,completions,attempts,passing_yards,passing_tds,passing_interceptions,game_id,gameday,gametime,is_home
+Joe Burrow,QB,CIN,New Orleans Saints,ACT,Active,,1.0,27.43,33.98,385.65,4.88,0.67,2026_12_NO_CIN,2026-11-29,13:00,True
+Deshaun Watson,QB,CLE,Las Vegas Raiders,ACT,Active,,1.0,25.34,37.28,356.45,0.06,0.23,2026_12_LV_CLE,2026-11-29,20:20,True
+Matthew Stafford,QB,LA,Green Bay Packers,ACT,Active,Elbow,1.0,36.79,50.75,325.15,2.38,0.0,2026_12_GB_LA,2026-11-25,20:00,True
+Jacoby Brissett,QB,BAL,Houston Texans,ACT,Active,,1.0,28.45,45.78,290.4,1.32,0.44,2026_12_BAL_HOU,2026-11-29,13:00,False
+Trevor Lawrence,QB,JAX,Tennessee Titans,ACT,Active,,1.0,16.73,22.91,281.83,1.39,0.28,2026_12_TEN_JAX,2026-11-29,13:00,True
+Jayden Daniels,QB,WAS,Arizona Cardinals,ACT,Active,Elbow,1.0,20.06,30.4,280.19,2.87,0.5,2026_12_WAS_ARI,2026-11-29,16:25,False
+Dak Prescott,QB,DAL,Philadelphia Eagles,ACT,Active,Hand,1.0,26.39,46.35,278.66,1.08,0.64,2026_12_PHI_DAL,2026-11-26,16:30,True
+Jordan Love,QB,GB,Los Angeles Rams,ACT,Active,,1.0,24.77,40.56,273.53,1.33,1.31,2026_12_GB_LA,2026-11-25,20:00,False
+Kirk Cousins,QB,MIN,Atlanta Falcons,ACT,Active,,1.0,23.03,35.37,272.53,1.35,0.26,2026_12_ATL_MIN,2026-11-29,13:00,True
+C.J. Stroud,QB,HOU,Baltimore Ravens,ACT,Active,,1.0,20.08,29.43,269.57,2.23,0.35,2026_12_BAL_HOU,2026-11-29,13:00,True
+Caleb Williams,QB,CHI,Detroit Lions,ACT,Active,,1.0,21.67,34.45,259.56,2.25,1.47,2026_12_CHI_DET,2026-11-26,13:00,False
+Josh Allen,QB,BUF,Kansas City Chiefs,ACT,Active,,1.0,20.0,31.38,230.13,0.82,0.49,2026_12_KC_BUF,2026-11-26,20:20,True
+Sam Darnold,QB,SEA,San Francisco 49ers,ACT,Active,Quadricep,1.0,23.21,38.36,219.82,1.03,1.3,2026_12_SEA_SF,2026-11-29,16:25,False
+J.J. McCarthy,QB,NYG,Indianapolis Colts,ACT,Active,,1.0,15.65,30.59,218.44,1.14,0.16,2026_12_NYG_IND,2026-11-29,13:00,False
+Kyler Murray,QB,MIN,Atlanta Falcons,ACT,Active,Hamstring,1.0,19.09,30.58,213.8,2.43,0.35,2026_12_ATL_MIN,2026-11-29,13:00,True
+Bryce Young,QB,CAR,Tampa Bay Buccaneers,ACT,Active,Foot,1.0,18.57,33.4,203.18,1.26,2.65,2026_12_CAR_TB,2026-11-30,20:15,False
+Bo Nix,QB,DEN,Pittsburgh Steelers,ACT,Active,,1.0,18.72,29.79,174.62,0.63,0.0,2026_12_DEN_PIT,2026-11-27,15:00,False
+Tyler Shough,QB,NO,Cincinnati Bengals,ACT,Active,,1.0,18.98,31.4,172.93,1.16,0.34,2026_12_NO_CIN,2026-11-29,13:00,False
+Jared Goff,QB,DET,Chicago Bears,ACT,Active,,1.0,14.98,22.73,166.92,0.0,0.4,2026_12_CHI_DET,2026-11-26,13:00,True
+Cam Ward,QB,TEN,Jacksonville Jaguars,ACT,Active,,1.0,19.09,31.83,164.26,0.63,1.81,2026_12_TEN_JAX,2026-11-29,13:00,False
+Geno Smith,QB,NYJ,Miami Dolphins,ACT,Active,,1.0,12.03,21.7,142.02,0.1,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Patrick Mahomes,QB,KC,Buffalo Bills,ACT,Active,Knee,1.0,16.46,35.73,135.6,0.0,1.37,2026_12_KC_BUF,2026-11-26,20:20,False
+Michael Penix Jr.,QB,ATL,Minnesota Vikings,ACT,Active,,1.0,13.99,24.99,134.78,0.7,2.05,2026_12_ATL_MIN,2026-11-29,13:00,False
+Baker Mayfield,QB,TB,Carolina Panthers,ACT,Active,Foot,1.0,10.09,18.9,99.41,0.51,0.45,2026_12_CAR_TB,2026-11-30,20:15,True
+Jameis Winston,QB,NYG,Indianapolis Colts,ACT,Active,,1.0,1.9,3.46,22.04,0.08,0.15,2026_12_NYG_IND,2026-11-29,13:00,False
+Drake Maye,QB,NE,Los Angeles Chargers,INA,Inactive,Fibula,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_NE_LAC,2026-11-29,16:05,False
+Malik Willis,QB,MIA,New York Jets,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,True
+Brock Purdy,QB,SF,Seattle Seahawks,INA,Inactive,Ankle,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_SEA_SF,2026-11-29,16:25,True
+Tyler Huntley,QB,BAL,Houston Texans,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_BAL_HOU,2026-11-29,13:00,False
+Aaron Rodgers,QB,PIT,Denver Broncos,CUT,Not Active,Not injury related - personal matter,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_DEN_PIT,2026-11-27,15:00,True
+Lamar Jackson,QB,BAL,Houston Texans,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_BAL_HOU,2026-11-29,13:00,False
+Justin Herbert,QB,LAC,New England Patriots,INA,Inactive,Concussion,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_NE_LAC,2026-11-29,16:05,True
+Jalon Daniels,QB,TB,Carolina Panthers,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,2026_12_CAR_TB,2026-11-30,20:15,True
+Jalen Hurts,QB,PHI,Dallas Cowboys,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_12_PHI_DAL,2026-11-26,16:30,False

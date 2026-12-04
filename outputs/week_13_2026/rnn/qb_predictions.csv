@@ -1,0 +1,30 @@
+Name,Position,Team,Opponent,Roster_Status,Injury_Status,Injury,Availability_Mult,completions,attempts,passing_yards,passing_tds,passing_interceptions,game_id,gameday,gametime,is_home
+C.J. Stroud,QB,HOU,Pittsburgh Steelers,ACT,Active,Ankle,1.0,26.6,39.63,395.45,2.98,1.28,2026_13_HOU_PIT,2026-12-06,20:20,False
+Jayden Daniels,QB,WAS,Tennessee Titans,ACT,Active,Elbow,1.0,28.95,35.38,340.24,1.67,0.75,2026_13_WAS_TEN,2026-12-06,13:00,False
+Joe Burrow,QB,CIN,Cleveland Browns,ACT,Active,Ankle,1.0,22.63,33.06,301.92,3.4,0.69,2026_13_CIN_CLE,2026-12-06,13:00,False
+Trevor Lawrence,QB,JAX,Chicago Bears,ACT,Active,,1.0,18.49,27.74,298.56,2.66,0.58,2026_13_JAX_CHI,2026-12-06,13:00,False
+Sam Darnold,QB,SEA,Dallas Cowboys,ACT,Active,,1.0,19.14,30.86,274.05,0.83,0.66,2026_13_DAL_SEA,2026-12-07,20:15,True
+Jordan Love,QB,GB,New Orleans Saints,ACT,Active,,1.0,23.34,38.92,273.76,1.82,0.57,2026_13_GB_NO,2026-12-06,13:00,False
+Josh Allen,QB,BUF,New England Patriots,ACT,Active,,1.0,20.9,28.16,258.06,1.96,0.18,2026_13_BUF_NE,2026-12-06,16:25,False
+Michael Penix Jr.,QB,ATL,Detroit Lions,ACT,Active,,1.0,27.71,45.16,257.22,1.79,0.3,2026_13_DET_ATL,2026-12-06,13:00,True
+Jared Goff,QB,DET,Atlanta Falcons,ACT,Active,,1.0,18.64,28.81,241.19,2.18,0.43,2026_13_DET_ATL,2026-12-06,13:00,False
+Caleb Williams,QB,CHI,Jacksonville Jaguars,ACT,Active,Finger,1.0,22.75,32.62,229.98,1.52,2.72,2026_13_JAX_CHI,2026-12-06,13:00,True
+J.J. McCarthy,QB,NYG,San Francisco 49ers,ACT,Active,,1.0,16.07,32.51,225.94,0.92,0.5,2026_13_SF_NYG,2026-12-06,13:00,True
+Dak Prescott,QB,DAL,Seattle Seahawks,ACT,Active,,1.0,23.83,41.2,224.93,1.49,0.92,2026_13_DAL_SEA,2026-12-07,20:15,False
+Patrick Mahomes,QB,KC,Los Angeles Rams,ACT,Active,Elbow,1.0,18.62,30.75,223.2,1.88,0.28,2026_13_KC_LA,2026-12-03,20:15,False
+Kirk Cousins,QB,MIN,Carolina Panthers,ACT,Active,,1.0,23.39,34.23,219.96,1.28,0.69,2026_13_CAR_MIN,2026-12-06,16:25,True
+Cam Ward,QB,TEN,Washington Commanders,ACT,Active,,1.0,20.49,33.03,208.34,1.61,0.72,2026_13_WAS_TEN,2026-12-06,13:00,True
+Matthew Stafford,QB,LA,Kansas City Chiefs,ACT,Active,Elbow,1.0,20.4,35.4,198.62,0.57,0.76,2026_13_KC_LA,2026-12-03,20:15,True
+Kyler Murray,QB,MIN,Carolina Panthers,ACT,Active,,1.0,18.13,34.76,191.53,1.34,0.78,2026_13_CAR_MIN,2026-12-06,16:25,True
+Justin Herbert,QB,LAC,Tampa Bay Buccaneers,ACT,Active,Concussion,1.0,19.52,28.95,190.96,0.0,2.01,2026_13_LAC_TB,2026-12-06,13:00,False
+Brock Purdy,QB,SF,New York Giants,ACT,Limited,Ankle,0.88,16.59,26.06,180.72,1.67,0.99,2026_13_SF_NYG,2026-12-06,13:00,False
+Bryce Young,QB,CAR,Minnesota Vikings,ACT,Active,Foot,1.0,14.75,27.38,168.51,0.48,0.63,2026_13_CAR_MIN,2026-12-06,16:25,False
+Bo Nix,QB,DEN,Miami Dolphins,ACT,Active,,1.0,15.42,23.09,139.95,1.09,0.14,2026_13_MIA_DEN,2026-12-06,16:05,True
+Drake Maye,QB,NE,Buffalo Bills,ACT,DNP (Practice),Fibula,0.6,7.52,10.61,130.44,0.64,0.14,2026_13_BUF_NE,2026-12-06,16:25,True
+Baker Mayfield,QB,TB,Los Angeles Chargers,ACT,Active,,1.0,19.04,26.26,124.71,1.66,0.0,2026_13_LAC_TB,2026-12-06,13:00,True
+Tyler Shough,QB,NO,Green Bay Packers,ACT,DNP (Practice),Shoulder,0.6,11.56,19.22,110.38,0.51,0.47,2026_13_GB_NO,2026-12-06,13:00,True
+Jameis Winston,QB,NYG,San Francisco 49ers,ACT,Limited,Hamstring,0.88,0.32,0.92,9.27,0.1,0.05,2026_13_SF_NYG,2026-12-06,13:00,True
+Jalen Hurts,QB,PHI,Arizona Cardinals,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_13_PHI_ARI,2026-12-06,16:05,False
+Jalon Daniels,QB,TB,Los Angeles Chargers,ACT,Active,,1.0,0.48,0.86,0.0,0.02,0.0,2026_13_LAC_TB,2026-12-06,13:00,True
+Deshaun Watson,QB,CLE,Cincinnati Bengals,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_13_CIN_CLE,2026-12-06,13:00,True
+Malik Willis,QB,MIA,Denver Broncos,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_13_MIA_DEN,2026-12-06,16:05,False

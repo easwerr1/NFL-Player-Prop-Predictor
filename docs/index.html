@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFL Player Prop Predictor — Weekly LSTM &amp; RNN Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --foreground: #f1f5f9;
+      --card: #111827;
+      --content: #1e293b;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("nfl-prop-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header + Week Selector -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col gap-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 id="page-title" class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
+              NFL Player Prop Predictor
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              LSTM + SimpleRNN
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">
+              Injury &amp; Defense Adjusted
+            </span>
+          </div>
+          <p id="page-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Loading weekly projections...
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+          <span id="games-count-pill" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-medium tabular-nums">
+            0 Games
+          </span>
+          <span id="visible-count-pill" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] font-medium tabular-nums">
+            0 Shown
+          </span>
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium hover:opacity-90 cursor-pointer"
+            title="Toggle Light / Dark theme"
+          >
+            Theme
+          </button>
+        </div>
+      </div>
+
+      <!-- Week-by-Week Navigation -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Week:</span>
+          <div id="week-pills" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+        </div>
+        <div id="week-dropdown-wrap" class="hidden sm:flex items-center gap-2 shrink-0">
+          <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>Jump:</span>
+            <select
+              id="week-select"
+              class="px-2.5 py-1 text-xs rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+            ></select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Top Projected Leaders Strip -->
+      <div id="leaders-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </header>
+
+    <!-- Optional Backtest Summary Card (rendered when week has completed games / actuals) -->
+    <section id="backtest-section" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm"></section>
+
+    <!-- Navigation Tabs, Model Mode Switcher & Filter Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 min-w-0 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-2 border-b border-[var(--border)]">
+        <div id="tabs-bar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar" role="tablist"></div>
+
+        <div class="flex items-center gap-2 shrink-0 overflow-x-auto whitespace-nowrap no-scrollbar">
+          <span class="text-xs text-[var(--muted-foreground)] font-medium">View:</span>
+          <div id="model-switcher" class="inline-flex items-center rounded-lg p-0.5 bg-[var(--content)] border border-[var(--border)]"></div>
+        </div>
+      </div>
+
+      <!-- Search + Key Toggle + Mobile Filter Expander -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search player, team, opponent, or injury (e.g. Gibbs, Knee)..."
+            class="w-full px-3 py-1.5 text-sm rounded-lg bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+          />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="key-toggle-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+          >
+            Key Players Only
+          </button>
+          <button
+            id="more-filters-btn"
+            type="button"
+            class="sm:hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer"
+          >
+            Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Secondary Filters -->
+      <div id="secondary-filters" class="hidden sm:flex flex-wrap items-center justify-between gap-2.5 pt-1">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+          <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>Availability:</span>
+            <select
+              id="avail-filter"
+              class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+            >
+              <option value="ACTIVE_Q">Active / Questionable (Hide Out &amp; IR)</option>
+              <option value="ALL">All Statuses (Incl. Out / IR)</option>
+              <option value="INJURY_WATCH">Injury Watch (Limited / DNP / Q / D)</option>
+              <option value="OUT_IR">Out / IR / Inactive Only</option>
+            </select>
+          </label>
+
+          <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>Game:</span>
+            <select
+              id="game-filter"
+              class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+            >
+              <option value="ALL">All Matchups</option>
+            </select>
+          </label>
+
+          <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>Defense:</span>
+            <select
+              id="diff-filter"
+              class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+            >
+              <option value="ALL">All Matchups</option>
+              <option value="Favorable">Favorable (&ge;1.05x)</option>
+              <option value="Neutral">Neutral (0.96–1.04x)</option>
+              <option value="Tough">Tough (&le;0.95x)</option>
+            </select>
+          </label>
+
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-transparent hover:border-[var(--border)] cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <button
+          id="export-csv-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+        >
+          Export Filtered CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="min-w-0 space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">
+        Loading weekly NFL predictions...
+      </div>
+    </main>
+
+    <!-- Methodology Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5 shadow-sm">
+      <div class="font-semibold text-[var(--foreground)]">Notes &amp; Methodology</div>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong class="text-[var(--foreground)]">Point-in-Time Training:</strong> For Week <em>N</em>, both <strong>LSTM</strong> and <strong>SimpleRNN</strong> models are trained strictly on regular-season logs from Weeks <code>1..N-1</code> with opponent defensive multipliers computed through Week <code>N-1</code>.</li>
+        <li><strong class="text-[var(--foreground)]">Injury &amp; Roster Scaling:</strong> Pulled via <code>nflreadpy</code> (<code>load_rosters_weekly</code> &amp; <code>load_injuries</code>): <em>IR / Reserve</em>, <em>Inactive</em>, <em>Practice Squad</em>, and <em>Out</em> &rarr; <code>0.00x</code>; <em>Doubtful</em> &rarr; <code>0.25x</code>; <em>DNP (Practice)</em> &rarr; <code>0.60x</code>; <em>Questionable (DNP)</em> &rarr; <code>0.65x</code>; <em>Questionable</em> &rarr; <code>0.85x</code>; <em>Limited</em> &rarr; <code>0.88x</code>; <em>Active</em> &amp; veteran <em>Active (Rest)</em> &rarr; <code>1.00x</code>.</li>
+        <li><strong class="text-[var(--foreground)]">Apples-to-Apples PPR Points:</strong> QB: Pass Yds/25 + Pass TD&times;4 &minus; INT&times;2 (rushing excluded to match QB model targets); RB/WR/TE: Rec + (Rush+Rec Yds)/10 + (Rush+Rec TD)&times;6.</li>
+        <li><strong class="text-[var(--foreground)]">Repository:</strong> <a class="underline hover:text-[var(--foreground)]" href="https://github.com/easwerr1/NFL-Player-Prop-Predictor" target="_blank" rel="noopener noreferrer">github.com/easwerr1/NFL-Player-Prop-Predictor</a></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Player Detail Modal (LSTM vs RNN + Actuals if Game is Final) -->
+  <div id="player-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.55);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full p-5 space-y-4 shadow-xl" role="dialog" aria-modal="true">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="modal-name" class="text-base sm:text-lg font-semibold text-[var(--foreground)]"></h2>
+            <span id="modal-pos-badge" class="px-2 py-0.5 rounded text-xs font-semibold"></span>
+          </div>
+          <p id="modal-subtitle" class="text-xs text-[var(--muted-foreground)] mt-1"></p>
+        </div>
+        <button id="modal-close-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const POS_COLORS = {
+        QB: "var(--chart-1)",
+        RB: "var(--chart-2)",
+        WR: "var(--chart-3)",
+        TE: "var(--chart-4)",
+      };
+
+      const state = {
+        manifest: null,
+        weekCache: new Map(),
+        activeWeekId: null,
+        weekData: null,
+        players: [],
+        gamesMap: {},
+        playersMap: {},
+        tab: "matchups",
+        modelMode: "compare", // compare | actual | avg | lstm | rnn
+        availFilter: "ACTIVE_Q",
+        search: "",
+        keyOnly: true,
+        gameId: "ALL",
+        diff: "ALL",
+        sortCol: "avg_ppr",
+        sortDir: "desc",
+        expandedGames: new Set(),
+        backtestExpanded: true,
+      };
+
+      const SINGLE_COLS = {
+        QB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "ppr", label: "PPR", align: "right", bar: "var(--chart-1)" },
+          { key: "cmp", label: "Cmp", align: "right" },
+          { key: "att", label: "Att", align: "right" },
+          { key: "pass_yds", label: "Pass Yds", align: "right", bar: "var(--chart-1)" },
+          { key: "pass_td", label: "Pass TD", align: "right" },
+          { key: "pass_int", label: "INT", align: "right" },
+        ],
+        RB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "ppr", label: "PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "tot_yds", label: "Total Yds", align: "right", bar: "var(--chart-2)" },
+          { key: "carries", label: "Carries", align: "right" },
+          { key: "rush_yds", label: "Rush Yds", align: "right" },
+          { key: "rush_td", label: "Rush TD", align: "right" },
+          { key: "rec", label: "Rec", align: "right" },
+          { key: "rec_yds", label: "Rec Yds", align: "right" },
+          { key: "rec_td", label: "Rec TD", align: "right" },
+        ],
+        WR: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "ppr", label: "PPR", align: "right", bar: "var(--chart-3)" },
+          { key: "targets", label: "Targets", align: "right" },
+          { key: "rec", label: "Rec", align: "right" },
+          { key: "rec_yds", label: "Rec Yds", align: "right", bar: "var(--chart-3)" },
+          { key: "rec_td", label: "Rec TD", align: "right" },
+        ],
+        TE: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "ppr", label: "PPR", align: "right", bar: "var(--chart-4)" },
+          { key: "targets", label: "Targets", align: "right" },
+          { key: "rec", label: "Rec", align: "right" },
+          { key: "rec_yds", label: "Rec Yds", align: "right", bar: "var(--chart-4)" },
+          { key: "rec_td", label: "Rec TD", align: "right" },
+        ],
+        ALL: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "pos", label: "Pos", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "ppr", label: "PPR", align: "right", bar: "var(--primary)" },
+          { key: "tot_yds", label: "Primary Yds", align: "right" },
+          { key: "summary", label: "Projected Stat Line", align: "left" },
+        ],
+      };
+
+      const COMPARE_COLS = {
+        QB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-1)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lstm_pass_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-1)" },
+          { key: "rnn_pass_yds", label: "RNN Yds", align: "right", bar: "var(--chart-3)" },
+          { key: "lstm_pass_td", label: "LSTM TD", align: "right" },
+          { key: "rnn_pass_td", label: "RNN TD", align: "right" },
+        ],
+        RB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lstm_tot_yds", label: "LSTM Tot Yds", align: "right", bar: "var(--chart-2)" },
+          { key: "rnn_tot_yds", label: "RNN Tot Yds", align: "right", bar: "var(--chart-3)" },
+          { key: "lstm_td", label: "LSTM TD", align: "right" },
+          { key: "rnn_td", label: "RNN TD", align: "right" },
+        ],
+        WR: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-3)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lstm_rec_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-3)" },
+          { key: "rnn_rec_yds", label: "RNN Yds", align: "right", bar: "var(--chart-1)" },
+          { key: "lstm_rec", label: "LSTM Rec", align: "right" },
+          { key: "rnn_rec", label: "RNN Rec", align: "right" },
+        ],
+        TE: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-4)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lstm_rec_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-4)" },
+          { key: "rnn_rec_yds", label: "RNN Yds", align: "right", bar: "var(--chart-1)" },
+          { key: "lstm_rec", label: "LSTM Rec", align: "right" },
+          { key: "rnn_rec", label: "RNN Rec", align: "right" },
+        ],
+        ALL: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "pos", label: "Pos", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "diff", label: "Defense", align: "left" },
+          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--primary)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
+        ],
+      };
+
+      const ACTUAL_COLS = {
+        QB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "act_pass_yds", label: "Act Yds", align: "right" },
+          { key: "lstm_pass_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_pass_yds", label: "RNN Yds", align: "right" },
+          { key: "act_pass_td", label: "Act TD", align: "right" },
+        ],
+        RB: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "act_tot_yds", label: "Act Tot Yds", align: "right" },
+          { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
+          { key: "act_td", label: "Act TD", align: "right" },
+        ],
+        WR: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "act_rec_yds", label: "Act Yds", align: "right" },
+          { key: "lstm_rec_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_rec_yds", label: "RNN Yds", align: "right" },
+          { key: "act_rec", label: "Act Rec", align: "right" },
+        ],
+        TE: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "act_rec_yds", label: "Act Yds", align: "right" },
+          { key: "lstm_rec_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_rec_yds", label: "RNN Yds", align: "right" },
+          { key: "act_rec", label: "Act Rec", align: "right" },
+        ],
+        ALL: [
+          { key: "name", label: "Player", align: "left" },
+          { key: "pos", label: "Pos", align: "left" },
+          { key: "team", label: "Team", align: "left" },
+          { key: "opp", label: "Opp", align: "left" },
+          { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
+          { key: "rnn_ppr", label: "RNN PPR", align: "right" },
+          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "act_tot_yds", label: "Act Yds", align: "right" },
+          { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
+          { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
+        ],
+      };
+
+      function unpackStats(pos, arr) {
+        if (!arr) return null;
+        if (pos === "QB") {
+          const [cmp, att, pass_yds, pass_td, pass_int] = arr;
+          const ppr = Number((pass_yds / 25 + pass_td * 4 - pass_int * 2).toFixed(1));
+          const tot_yds = Number(pass_yds.toFixed(1));
+          const key = att >= 10 || pass_yds >= 50;
+          return { cmp, att, pass_yds, pass_td, pass_int, td: pass_td, ppr, tot_yds, key };
+        }
+        if (pos === "RB") {
+          const [carries, rush_yds, rush_td, rec, rec_yds, rec_td] = arr;
+          const ppr = Number((rush_yds / 10 + rush_td * 6 + rec + rec_yds / 10 + rec_td * 6).toFixed(1));
+          const tot_yds = Number((rush_yds + rec_yds).toFixed(1));
+          const key = tot_yds >= 25 || carries >= 5 || rec >= 2;
+          return { carries, rush_yds, rush_td, rec, rec_yds, rec_td, td: Number((rush_td + rec_td).toFixed(2)), ppr, tot_yds, key };
+        }
+        const [targets, rec, rec_yds, rec_td] = arr;
+        const ppr = Number((rec + rec_yds / 10 + rec_td * 6).toFixed(1));
+        const tot_yds = Number(rec_yds.toFixed(1));
+        const key = pos === "WR" ? (rec_yds >= 20 || targets >= 3) : (rec_yds >= 15 || targets >= 2.5);
+        return { targets, rec, rec_yds, rec_td, td: rec_td, ppr, tot_yds, key };
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtNum(val, decimals = 1) {
+        return Number(val || 0).toFixed(decimals);
+      }
+
+      function updateThemeButtonLabel() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const btn = document.getElementById("theme-toggle-btn");
+        if (btn) btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+      }
+
+      function parseUtcNoon(dayStr) {
+        const parts = String(dayStr || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
+      }
+
+      function kickoffWindow(game) {
+        const d = parseUtcNoon(game.day);
+        if (!d) return game.day || "Scheduled";
+        const dow = d.getUTCDay();
+        const dateFmt = d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+        const [hh, mm] = String(game.time || "13:00").split(":").map(Number);
+        const mins = (hh || 0) * 60 + (mm || 0);
+
+        if (dow === 4) return `Thursday Games (${dateFmt})`;
+        if (dow === 5) return `Friday Games (${dateFmt})`;
+        if (dow === 6) return `Saturday Games (${dateFmt})`;
+        if (dow === 1) return `Monday Night Football (${dateFmt})`;
+        if (dow === 2 || dow === 3) return `Midweek Games (${dateFmt})`;
+        if (mins < 15 * 60) return `Sunday Early Window — 1:00 PM ET (${dateFmt})`;
+        if (mins < 19 * 60) return `Sunday Late Window — 4:05 / 4:25 PM ET (${dateFmt})`;
+        return `Sunday Night Football — 8:20 PM ET (${dateFmt})`;
+      }
+
+      function formatKickoffShort(game) {
+        const d = parseUtcNoon(game.day);
+        const dowStr = d ? d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) : game.day;
+        const dateStr = d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "";
+        const [hh, mm] = String(game.time || "13:00").split(":").map(Number);
+        const ampm = hh >= 12 ? "PM" : "AM";
+        const h12 = hh % 12 || 12;
+        return `${dowStr} ${dateStr} · ${h12}:${String(mm || 0).padStart(2, "0")} ${ampm} ET`;
+      }
+
+      function activeModelObj(p) {
+        if (state.modelMode === "actual") return p.act || p.avg;
+        if (state.modelMode === "lstm") return p.lstm;
+        if (state.modelMode === "rnn") return p.rnn;
+        return p.avg;
+      }
+
+      function isPlayerKey(p) {
+        if (state.availFilter === "OUT_IR") return true;
+        if (p.av === 0) return false;
+        if (state.modelMode === "actual") {
+          return (p.act && p.act.key) || p.lstm.key || p.rnn.key;
+        }
+        if (state.modelMode === "lstm") return p.lstm.key;
+        if (state.modelMode === "rnn") return p.rnn.key;
+        return p.lstm.key || p.rnn.key;
+      }
+
+      function matchesAvailability(p) {
+        if (state.availFilter === "ACTIVE_Q") return p.av > 0;
+        if (state.availFilter === "INJURY_WATCH") return p.av > 0 && p.av < 1.0;
+        if (state.availFilter === "OUT_IR") return p.av === 0;
+        return true;
+      }
+
+      function statusBadgeHtml(p, compact = true) {
+        if (p.av === 1.0 && p.st === "Active") return "";
+        if (p.av === 0.0) {
+          const injTxt = p.inj ? ` · ${p.inj}` : "";
+          return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap" style="background: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);">${esc(p.st)}${esc(injTxt)}</span>`;
+        }
+        if (p.av < 1.0) {
+          const injTxt = compact && p.inj ? ` · ${p.inj}` : "";
+          return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap" style="background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);">${esc(p.st)}${esc(injTxt)} <span class="tabular-nums">${p.av.toFixed(2)}x</span></span>`;
+        }
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)]">Rest</span>`;
+      }
+
+      function statSummary(pos, m) {
+        if (!m) return "Pending";
+        if (pos === "QB") {
+          return `${fmtNum(m.cmp)}/${fmtNum(m.att)} · ${fmtNum(m.pass_yds)} yds · ${fmtNum(m.pass_td)} TD · ${fmtNum(m.pass_int)} INT`;
+        }
+        if (pos === "RB") {
+          return `${fmtNum(m.carries)} car, ${fmtNum(m.rush_yds)} rush · ${fmtNum(m.rec)} rec, ${fmtNum(m.rec_yds)} yds · ${fmtNum(m.td)} TD`;
+        }
+        return `${fmtNum(m.targets)} tgt · ${fmtNum(m.rec)} rec · ${fmtNum(m.rec_yds)} yds · ${fmtNum(m.rec_td)} TD`;
+      }
+
+      function diffBadgeHtml(diff, mult) {
+        let style = "background: var(--content); color: var(--muted-foreground); border: 1px solid var(--border);";
+        if (diff === "Favorable") {
+          style = "background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);";
+        } else if (diff === "Tough") {
+          style = "background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);";
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap" style="${style}">${esc(diff)} <span class="tabular-nums opacity-80">${Number(mult).toFixed(2)}x</span></span>`;
+      }
+
+      function posBadgeHtml(pos) {
+        const color = POS_COLORS[pos] || "var(--primary)";
+        return `<span class="inline-block px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, ${color} 18%, transparent); color: ${color};">${esc(pos)}</span>`;
+      }
+
+      function deltaBadgeHtml(val, decimals = 1) {
+        if (val === null || val === undefined || isNaN(val)) {
+          return `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
+        }
+        const num = Number(val);
+        const sign = num > 0 ? "+" : "";
+        let color = "var(--muted-foreground)";
+        if (num >= 1.0) color = "var(--chart-1)";
+        else if (num <= -1.0) color = "var(--chart-3)";
+        return `<span class="tabular-nums font-medium" style="color: ${color};">${sign}${num.toFixed(decimals)}</span>`;
+      }
+
+      function renderWeekSelector() {
+        const weeks = state.manifest ? state.manifest.weeks : [];
+        const pillsEl = document.getElementById("week-pills");
+        const selEl = document.getElementById("week-select");
+
+        pillsEl.innerHTML = weeks.map(w => {
+          const active = w.id === state.activeWeekId;
+          let statusTag = "Upcoming";
+          if (w.completedGames === w.games && w.games > 0) statusTag = "Final";
+          else if (w.completedGames > 0) statusTag = `${w.completedGames}/${w.games} Final`;
+
+          const cls = active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
+          const tagCls = active
+            ? "bg-white/20 text-[var(--primary-foreground)]"
+            : "bg-[var(--card)] text-[var(--muted-foreground)]";
+
+          return `
+            <button type="button" data-week-id="${esc(w.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer inline-flex items-center gap-1.5 ${cls}">
+              <span>Wk ${w.week} (${w.season})</span>
+              <span class="px-1.5 py-0.5 rounded text-[11px] ${tagCls}">${esc(statusTag)}</span>
+            </button>
+          `;
+        }).join("");
+
+        selEl.innerHTML = weeks.map(w =>
+          `<option value="${esc(w.id)}" ${w.id === state.activeWeekId ? "selected" : ""}>${esc(w.label)} (${w.games} games)</option>`
+        ).join("");
+      }
+
+      function renderBacktestSummary() {
+        const sec = document.getElementById("backtest-section");
+        const wd = state.weekData;
+        if (!wd || !wd.hasActuals || !wd.backtest) {
+          sec.classList.add("hidden");
+          sec.innerHTML = "";
+          return;
+        }
+        sec.classList.remove("hidden");
+        const bt = wd.backtest;
+        const ov = bt.overall;
+        const inj = bt.injuryAudit;
+        const isPartial = bt.completedGames < bt.totalGames;
+        const scopeBadge = isPartial
+          ? `${bt.completedGames} / ${bt.totalGames} Games Final (Partial)`
+          : `All ${bt.totalGames} Games Final`;
+
+        const posCards = ["QB", "RB", "WR", "TE"].map(pos => {
+          const ps = bt.byPosition[pos];
+          if (!ps || ps.n === 0) {
+            return `
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <div class="flex items-center justify-between">${posBadgeHtml(pos)} <span class="text-xs text-[var(--muted-foreground)]">0 active</span></div>
+                <div class="mt-2 text-xs text-[var(--muted-foreground)]">No completed games yet</div>
+              </div>
+            `;
+          }
+          const winner = ps.lstmMae <= ps.rnnMae ? "LSTM" : "RNN";
+          return `
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">${posBadgeHtml(pos)} <span class="text-xs text-[var(--muted-foreground)]">n=${ps.n}</span></div>
+                <span class="text-xs font-semibold text-[var(--foreground)]">${winner} edge</span>
+              </div>
+              <div class="text-xs tabular-nums">
+                <span class="text-[var(--muted-foreground)]">FPTS MAE:</span>
+                <strong style="color: var(--chart-1);">L ${ps.lstmMae.toFixed(2)}</strong>
+                <span class="text-[var(--muted-foreground)]">/</span>
+                <strong style="color: var(--chart-3);">R ${ps.rnnMae.toFixed(2)}</strong>
+              </div>
+              <div class="text-xs tabular-nums text-[var(--muted-foreground)]">
+                Yds MAE: L ${ps.lstmHeadlineMae.toFixed(1)} / R ${ps.rnnHeadlineMae.toFixed(1)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const injHtml = inj && inj.zeroedTotal > 0
+          ? `Zeroed Out/IR: <strong>${inj.zeroedTrueNeg}/${inj.zeroedTotal}</strong> true negatives (${inj.falseZeros} false zeros)${inj.scaledTotal > 0 ? ` · Scaled (n=${inj.scaledTotal}): LSTM MAE ${inj.lstmUnscaledMae} &rarr; <strong>${inj.lstmScaledMae}</strong>, RNN ${inj.rnnUnscaledMae} &rarr; <strong>${inj.rnnScaledMae}</strong>` : ""}`
+          : "No out/IR zeroed players in completed games.";
+
+        const bodyHtml = state.backtestExpanded ? `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)] font-medium">Overall Active &amp; Played (n=${bt.activePlayedCount})</div>
+              <div class="text-sm font-semibold tabular-nums">
+                LSTM MAE ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">vs</span> RNN MAE ${ov.rnnMae.toFixed(2)}
+              </div>
+              <div class="text-[var(--muted-foreground)] tabular-nums">
+                RMSE: L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · Pearson r: L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)] font-medium">Head-to-Head Player Wins</div>
+              <div class="text-sm font-semibold tabular-nums">
+                <span style="color: var(--chart-1);">LSTM ${ov.lstmWins}</span>
+                <span class="text-[var(--muted-foreground)] font-normal"> – </span>
+                <span style="color: var(--chart-3);">RNN ${ov.rnnWins}</span>
+                <span class="text-[var(--muted-foreground)] font-normal"> (${ov.ties} ties)</span>
+              </div>
+              <div class="text-[var(--muted-foreground)] tabular-nums">
+                Actual Avg PPR: ${ov.actualMean.toFixed(2)} · Bias: L ${ov.lstmBias >= 0 ? "+" : ""}${ov.lstmBias.toFixed(2)} / R ${ov.rnnBias >= 0 ? "+" : ""}${ov.rnnBias.toFixed(2)}
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="text-[var(--muted-foreground)] font-medium">Injury &amp; DNP Filter Audit</div>
+              <div class="text-xs text-[var(--foreground)] leading-relaxed">${injHtml}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">${posCards}</div>
+        ` : "";
+
+        sec.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">${esc(wd.label)} Backtest Accuracy</h2>
+              <span class="px-2 py-0.5 rounded-full text-xs font-medium" style="background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);">
+                ${esc(scopeBadge)}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="jump-actual-mode-btn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                Compare Actual vs Pred
+              </button>
+              <button type="button" id="toggle-backtest-btn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+                ${state.backtestExpanded ? "Hide Summary" : "Show Summary"}
+              </button>
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
+      }
+
+      function filterPlayers(overridePos = null) {
+        const q = state.search.trim().toLowerCase();
+        const teamsMap = state.weekData ? state.weekData.teams : {};
+        return state.players.filter(p => {
+          if (overridePos && overridePos !== "ALL" && p.pos !== overridePos) return false;
+          if (!matchesAvailability(p)) return false;
+          if (state.keyOnly && !isPlayerKey(p)) return false;
+          if (state.gameId !== "ALL" && p.gid !== state.gameId) return false;
+          if (state.diff !== "ALL" && p.diff !== state.diff) return false;
+          if (q) {
+            const teamName = (teamsMap[p.team] || "").toLowerCase();
+            const oppName = (teamsMap[p.opp] || "").toLowerCase();
+            const hay = `${p.name.toLowerCase()} ${p.team.toLowerCase()} ${teamName} ${p.opp.toLowerCase()} ${oppName} ${p.st.toLowerCase()} ${p.inj.toLowerCase()}`;
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderLeadersStrip() {
+        const positions = ["QB", "RB", "WR", "TE"];
+        const modeTitle = state.modelMode === "actual"
+          ? "Actual"
+          : (state.modelMode === "lstm" ? "LSTM" : (state.modelMode === "rnn" ? "RNN" : "Avg"));
+        const el = document.getElementById("leaders-strip");
+        el.innerHTML = positions.map(pos => {
+          const candidates = state.players.filter(p => p.pos === pos && (state.modelMode === "actual" ? p.hasActual : p.av > 0));
+          const top = candidates.sort((a, b) => activeModelObj(b).ppr - activeModelObj(a).ppr)[0];
+          if (!top) {
+            return `
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)] font-medium">Top ${pos} (${modeTitle})</span>
+                  ${posBadgeHtml(pos)}
+                </div>
+                <div class="mt-1 text-xs text-[var(--muted-foreground)]">Pending</div>
+              </div>
+            `;
+          }
+          const activePpr = activeModelObj(top).ppr;
+          let subRight;
+          if (state.modelMode === "actual" && top.hasActual) {
+            subRight = `<span class="font-semibold tabular-nums" style="color: var(--success);">${fmtNum(top.act.ppr)} Act <span class="text-[var(--muted-foreground)] font-normal">(Avg ${fmtNum(top.avg.ppr)})</span></span>`;
+          } else if (state.modelMode === "compare") {
+            subRight = `<span class="tabular-nums text-[var(--muted-foreground)]">L ${fmtNum(top.lstm.ppr)} / R ${fmtNum(top.rnn.ppr)}</span>`;
+          } else {
+            subRight = `<span class="font-semibold tabular-nums" style="color: ${POS_COLORS[pos]};">${fmtNum(activePpr)} PPR</span>`;
+          }
+          return `
+            <button type="button" data-player-id="${top.id}" class="text-left p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-[var(--muted-foreground)] font-medium">Top ${pos} (${modeTitle})</span>
+                ${posBadgeHtml(pos)}
+              </div>
+              <div class="mt-1 font-semibold text-sm text-[var(--foreground)] truncate">${esc(top.name)}</div>
+              <div class="mt-0.5 flex items-center justify-between gap-2 text-xs">
+                <span class="text-[var(--muted-foreground)]">${esc(top.team)} ${top.home ? "vs" : "@"} ${esc(top.opp)}</span>
+                ${subRight}
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderTabs() {
+        const nGames = state.weekData ? state.weekData.games.length : 0;
+        const tabs = [
+          { id: "matchups", label: `Matchups (${nGames})` },
+          { id: "QB", label: "QBs" },
+          { id: "RB", label: "RBs" },
+          { id: "WR", label: "WRs" },
+          { id: "TE", label: "TEs" },
+          { id: "ALL", label: "All Players (PPR)" },
+        ];
+        document.getElementById("tabs-bar").innerHTML = tabs.map(t => {
+          const active = state.tab === t.id;
+          const cls = active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-transparent text-[var(--muted-foreground)] border-transparent hover:text-[var(--foreground)] hover:bg-[var(--content)]";
+          return `<button type="button" role="tab" aria-selected="${active}" data-tab="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${cls}">${esc(t.label)}</button>`;
+        }).join("");
+      }
+
+      function renderModelSwitcher() {
+        const modes = [
+          { id: "compare", label: "Compare (Both)" },
+          { id: "avg", label: "Consensus Avg" },
+          { id: "lstm", label: "LSTM Only" },
+          { id: "rnn", label: "RNN Only" },
+        ];
+        if (state.weekData && state.weekData.hasActuals) {
+          modes.splice(1, 0, { id: "actual", label: "Actual vs Pred" });
+        }
+        document.getElementById("model-switcher").innerHTML = modes.map(m => {
+          const active = state.modelMode === m.id;
+          const cls = active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
+            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+          return `<button type="button" data-model-mode="${m.id}" class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${cls}">${esc(m.label)}</button>`;
+        }).join("");
+      }
+
+      function populateGameSelect() {
+        const sel = document.getElementById("game-filter");
+        const games = state.weekData ? state.weekData.games : [];
+        const sorted = [...games].sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time));
+        sel.innerHTML = `<option value="ALL">All ${games.length} Matchups</option>` + sorted.map(g => {
+          const scoreTxt = g.final ? ` [${g.awayScore}-${g.homeScore}]` : "";
+          return `<option value="${esc(g.id)}">${esc(g.away)} @ ${esc(g.home)}${scoreTxt} (${formatKickoffShort(g)})</option>`;
+        }).join("");
+        sel.value = state.gameId;
+      }
+
+      function updateControls() {
+        const btn = document.getElementById("key-toggle-btn");
+        if (state.keyOnly) {
+          btn.textContent = "Key Players Only: ON";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]";
+        } else {
+          btn.textContent = "Key Players Only: OFF";
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]";
+        }
+
+        const nGames = state.weekData ? state.weekData.games.length : 0;
+        document.getElementById("games-count-pill").textContent = `${nGames} Games`;
+        const posFilter = ["QB", "RB", "WR", "TE"].includes(state.tab) ? state.tab : null;
+        const filtered = filterPlayers(posFilter);
+        document.getElementById("visible-count-pill").textContent = `${filtered.length} Shown / ${state.players.length} Total`;
+      }
+
+      function renderPlayerCardRow(p) {
+        const badge = statusBadgeHtml(p, true);
+        if (state.modelMode === "actual" || (state.modelMode === "compare" && p.hasActual)) {
+          const actLine = p.hasActual
+            ? `
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--success);">ACTUAL:</span> ${esc(statSummary(p.pos, p.act))}</span>
+                <span class="font-semibold tabular-nums shrink-0" style="color: var(--success);">${fmtNum(p.act.ppr)} PPR</span>
+              </div>
+            ` : "";
+          return `
+            <button type="button" data-player-id="${p.id}" class="w-full text-left py-2.5 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors space-y-1.5 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                  ${posBadgeHtml(p.pos)}
+                  <span class="font-medium text-sm text-[var(--foreground)] truncate">${esc(p.name)}</span>
+                  ${badge}
+                </div>
+                <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult)}</div>
+              </div>
+              <div class="grid grid-cols-1 gap-1 text-xs">
+                ${actLine}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-1);">LSTM:</span> ${esc(statSummary(p.pos, p.lstm))}</span>
+                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lstm.ppr)} PPR</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-3);">RNN:</span> ${esc(statSummary(p.pos, p.rnn))}</span>
+                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.rnn.ppr)} PPR</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+
+        if (state.modelMode === "compare") {
+          return `
+            <button type="button" data-player-id="${p.id}" class="w-full text-left py-2.5 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors space-y-1.5 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                  ${posBadgeHtml(p.pos)}
+                  <span class="font-medium text-sm text-[var(--foreground)] truncate">${esc(p.name)}</span>
+                  ${badge}
+                </div>
+                <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult)}</div>
+              </div>
+              <div class="grid grid-cols-1 gap-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-1);">LSTM:</span> ${esc(statSummary(p.pos, p.lstm))}</span>
+                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lstm.ppr)} PPR</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-3);">RNN:</span> ${esc(statSummary(p.pos, p.rnn))}</span>
+                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.rnn.ppr)} PPR</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+
+        const m = activeModelObj(p);
+        return `
+          <button type="button" data-player-id="${p.id}" class="w-full text-left py-2 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors flex items-center justify-between gap-2 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${posBadgeHtml(p.pos)}
+                <span class="font-medium text-sm text-[var(--foreground)] truncate">${esc(p.name)}</span>
+                ${badge}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${esc(statSummary(p.pos, m))}</div>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end gap-1">
+              <span class="text-xs font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(m.ppr)} PPR</span>
+              ${diffBadgeHtml(p.diff, p.mult)}
+            </div>
+          </button>
+        `;
+      }
+
+      function renderTeamColumn(teamAbbr, isHome, gamePlayers, isExpanded) {
+        const q = state.search.trim().toLowerCase();
+        const showAllInCard = isExpanded || !state.keyOnly;
+        const posOrder = { QB: 0, RB: 1, WR: 2, TE: 3 };
+        const teamsMap = state.weekData ? state.weekData.teams : {};
+
+        const teamPlayers = gamePlayers
+          .filter(p => p.team === teamAbbr)
+          .filter(p => isExpanded ? true : matchesAvailability(p))
+          .filter(p => showAllInCard || isPlayerKey(p))
+          .filter(p => state.diff === "ALL" || p.diff === state.diff)
+          .filter(p => {
+            if (!q) return true;
+            const teamName = (teamsMap[p.team] || "").toLowerCase();
+            const oppName = (teamsMap[p.opp] || "").toLowerCase();
+            return `${p.name.toLowerCase()} ${p.team.toLowerCase()} ${teamName} ${p.opp.toLowerCase()} ${oppName} ${p.st.toLowerCase()} ${p.inj.toLowerCase()}`.includes(q);
+          })
+          .sort((a, b) => (posOrder[a.pos] - posOrder[b.pos]) || (activeModelObj(b).ppr - activeModelObj(a).ppr));
+
+        const roleLabel = isHome ? "HOME" : "AWAY";
+        const rowsHtml = teamPlayers.length === 0
+          ? `<div class="py-3 text-xs text-[var(--muted-foreground)]">No players match current filter.</div>`
+          : teamPlayers.map(renderPlayerCardRow).join("");
+
+        return `
+          <div class="bg-[var(--content)]/60 border border-[var(--border)] rounded-lg p-3 space-y-2 min-w-0">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+              <div class="min-w-0">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">${roleLabel}</span>
+                <div class="text-sm font-semibold text-[var(--foreground)] truncate">${esc(teamsMap[teamAbbr] || teamAbbr)} (${esc(teamAbbr)})</div>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${teamPlayers.length} shown</span>
+            </div>
+            <div class="divide-y divide-[var(--border)]/50">${rowsHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderGameCard(game) {
+        const gamePlayers = state.players.filter(p => p.gid === game.id);
+        const isExpanded = state.expandedGames.has(game.id);
+        const totalInGame = gamePlayers.length;
+        const outCount = gamePlayers.filter(p => p.av === 0).length;
+
+        const expandLabel = isExpanded
+          ? "Collapse Game"
+          : `Show All (${totalInGame}${outCount ? ` · ${outCount} Out/IR` : ""})`;
+
+        const scoreBadge = game.final
+          ? `<span class="text-xs px-2 py-0.5 rounded font-semibold tabular-nums" style="background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);">FINAL · ${esc(game.away)} ${game.awayScore} – ${esc(game.home)} ${game.homeScore}</span>`
+          : "";
+
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-base font-semibold text-[var(--foreground)]">${esc(game.away)} @ ${esc(game.home)}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(formatKickoffShort(game))}</span>
+                ${scoreBadge}
+              </div>
+              <button type="button" data-expand-game="${esc(game.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+                ${esc(expandLabel)}
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${renderTeamColumn(game.away, false, gamePlayers, isExpanded)}
+              ${renderTeamColumn(game.home, true, gamePlayers, isExpanded)}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderMatchupsView() {
+        const container = document.getElementById("main-content");
+        const q = state.search.trim().toLowerCase();
+        const games = state.weekData ? state.weekData.games : [];
+        const teamsMap = state.weekData ? state.weekData.teams : {};
+
+        const gamesToShow = games.filter(g => {
+          if (state.gameId !== "ALL" && g.id !== state.gameId) return false;
+          const matching = state.players.filter(p => {
+            if (p.gid !== g.id) return false;
+            if (!matchesAvailability(p)) return false;
+            if (state.diff !== "ALL" && p.diff !== state.diff) return false;
+            if (q) {
+              const teamName = (teamsMap[p.team] || "").toLowerCase();
+              const oppName = (teamsMap[p.opp] || "").toLowerCase();
+              if (!`${p.name.toLowerCase()} ${p.team.toLowerCase()} ${teamName} ${p.opp.toLowerCase()} ${oppName} ${p.st.toLowerCase()} ${p.inj.toLowerCase()}`.includes(q)) return false;
+            }
+            return true;
+          });
+          return matching.length > 0;
+        });
+
+        if (gamesToShow.length === 0) {
+          container.innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">
+              No matchups match your current search or filter settings.
+            </div>
+          `;
+          return;
+        }
+
+        const orderedGames = [...gamesToShow].sort((a, b) => (a.day + a.time + a.id).localeCompare(b.day + b.time + b.id));
+        const groups = [];
+        const groupMap = new Map();
+        for (const g of orderedGames) {
+          const w = kickoffWindow(g);
+          if (!groupMap.has(w)) {
+            const arr = [];
+            groupMap.set(w, arr);
+            groups.push([w, arr]);
+          }
+          groupMap.get(w).push(g);
+        }
+
+        container.innerHTML = groups.map(([windowLabel, wgames]) => `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">${esc(windowLabel)}</h2>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${wgames.length} ${wgames.length === 1 ? "game" : "games"}</span>
+            </div>
+            <div class="grid grid-cols-1 gap-4">${wgames.map(renderGameCard).join("")}</div>
+          </section>
+        `).join("");
+      }
+
+      function getColValue(p, key) {
+        if (key === "name" || key === "pos" || key === "team" || key === "opp" || key === "diff" || key === "deltaPpr" || key === "errPpr") return p[key];
+        if (key === "summary") return statSummary(p.pos, activeModelObj(p));
+        if (key.startsWith("lstm_")) return p.lstm[key.slice(5)];
+        if (key.startsWith("rnn_")) return p.rnn[key.slice(4)];
+        if (key.startsWith("avg_")) return p.avg[key.slice(4)];
+        if (key.startsWith("act_")) return p.act ? p.act[key.slice(4)] : null;
+        return activeModelObj(p)[key];
+      }
+
+      function renderTableView(tabPos) {
+        const container = document.getElementById("main-content");
+        const cols = state.modelMode === "compare"
+          ? COMPARE_COLS[tabPos]
+          : (state.modelMode === "actual" ? ACTUAL_COLS[tabPos] : SINGLE_COLS[tabPos]);
+        const rows = filterPlayers(tabPos === "ALL" ? null : tabPos);
+
+        const defaultSort = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        const sortKey = cols.some(c => c.key === state.sortCol) ? state.sortCol : defaultSort;
+
+        const maxMap = {};
+        for (const c of cols) {
+          if (c.bar) {
+            maxMap[c.key] = Math.max(1, ...rows.map(r => Number(getColValue(r, c.key) || 0)));
+          }
+        }
+
+        const sorted = [...rows].sort((a, b) => {
+          const va = getColValue(a, sortKey);
+          const vb = getColValue(b, sortKey);
+          if (va === null || va === undefined) return 1;
+          if (vb === null || vb === undefined) return -1;
+          if (typeof va === "string" || typeof vb === "string") {
+            const cmp = String(va).localeCompare(String(vb));
+            return state.sortDir === "asc" ? cmp : -cmp;
+          }
+          return state.sortDir === "asc" ? (va - vb) : (vb - va);
+        });
+
+        if (sorted.length === 0) {
+          container.innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">
+              No players match your current search or filter settings.
+            </div>
+          `;
+          return;
+        }
+
+        const thHtml = cols.map(c => {
+          const isSorted = sortKey === c.key;
+          const arrow = isSorted ? (state.sortDir === "asc" ? " ▲" : " ▼") : "";
+          const alignCls = c.align === "right" ? "text-right" : "text-left";
+          return `
+            <th scope="col" data-sort-col="${c.key}" class="px-3 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] ${alignCls} whitespace-nowrap cursor-pointer select-none hover:text-[var(--foreground)]">
+              ${esc(c.label)}${arrow}
+            </th>
+          `;
+        }).join("");
+
+        const trHtml = sorted.map((p, idx) => {
+          const cellsHtml = cols.map(c => {
+            if (c.key === "name") {
+              return `
+                <td class="px-3 py-2.5 text-sm font-medium text-[var(--foreground)] whitespace-nowrap">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs text-[var(--muted-foreground)] tabular-nums w-6">${idx + 1}.</span>
+                    <span>${esc(p.name)}</span>
+                    ${statusBadgeHtml(p, true)}
+                  </div>
+                </td>
+              `;
+            }
+            if (c.key === "pos") return `<td class="px-3 py-2.5 text-xs whitespace-nowrap">${posBadgeHtml(p.pos)}</td>`;
+            if (c.key === "team") return `<td class="px-3 py-2.5 text-xs font-medium text-[var(--foreground)] whitespace-nowrap">${esc(p.team)}</td>`;
+            if (c.key === "opp") return `<td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${p.home ? "vs" : "@"} ${esc(p.opp)}</td>`;
+            if (c.key === "diff") return `<td class="px-3 py-2.5 text-xs whitespace-nowrap">${diffBadgeHtml(p.diff, p.mult)}</td>`;
+            if (c.key === "summary") return `<td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${esc(getColValue(p, c.key))}</td>`;
+            if (c.key === "deltaPpr") return `<td class="px-3 py-2.5 text-xs text-right whitespace-nowrap">${deltaBadgeHtml(p.deltaPpr, 1)}</td>`;
+            if (c.key === "errPpr") return `<td class="px-3 py-2.5 text-xs text-right whitespace-nowrap">${deltaBadgeHtml(p.errPpr, 1)}</td>`;
+
+            const rawVal = getColValue(p, c.key);
+            if (rawVal === null || rawVal === undefined) {
+              return `<td class="px-3 py-2.5 text-xs text-right text-[var(--muted-foreground)] whitespace-nowrap">—</td>`;
+            }
+            const val = Number(rawVal);
+            const isOneDec = c.key.endsWith("ppr") || c.key.endsWith("tot_yds") || c.key.startsWith("act_");
+            const decimals = c.key.startsWith("act_") && (c.key.endsWith("_td") || c.key.endsWith("_rec") || c.key.endsWith("_cmp") || c.key.endsWith("_att"))
+              ? 0
+              : (isOneDec ? 1 : 2);
+            if (c.bar) {
+              const pct = Math.min(100, Math.max(0, (val / maxMap[c.key]) * 100));
+              return `
+                <td class="px-3 py-2.5 text-xs text-right tabular-nums whitespace-nowrap">
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="font-semibold text-[var(--foreground)]">${val.toFixed(decimals)}</span>
+                    <div class="w-16 h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                      <div class="h-full rounded-full" style="width: ${pct.toFixed(1)}%; background: ${c.bar};"></div>
+                    </div>
+                  </div>
+                </td>
+              `;
+            }
+            return `<td class="px-3 py-2.5 text-xs text-right tabular-nums text-[var(--foreground)] whitespace-nowrap">${val.toFixed(decimals)}</td>`;
+          }).join("");
+
+          return `<tr data-player-id="${p.id}" class="border-t border-[var(--border)] hover:bg-[var(--content)]/70 transition-colors cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">${cellsHtml}</tr>`;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse">
+                <thead class="bg-[var(--content)] border-b border-[var(--border)]">
+                  <tr>${thHtml}</tr>
+                </thead>
+                <tbody>${trHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        updateThemeButtonLabel();
+        if (!state.weekData) return;
+        renderWeekSelector();
+        renderBacktestSummary();
+        renderTabs();
+        renderModelSwitcher();
+        renderLeadersStrip();
+        updateControls();
+        if (state.tab === "matchups") {
+          renderMatchupsView();
+        } else {
+          renderTableView(state.tab);
+        }
+      }
+
+      function openPlayerModal(playerId) {
+        const p = state.playersMap[playerId];
+        if (!p) return;
+        const g = state.gamesMap[p.gid];
+        const teamsMap = state.weekData ? state.weekData.teams : {};
+
+        document.getElementById("modal-name").textContent = p.name;
+        const posBadge = document.getElementById("modal-pos-badge");
+        posBadge.textContent = p.pos;
+        const color = POS_COLORS[p.pos] || "var(--primary)";
+        posBadge.style.cssText = `background: color-mix(in srgb, ${color} 18%, transparent); color: ${color};`;
+
+        const finalScoreTxt = g && g.final ? ` · Final: ${g.away} ${g.awayScore} – ${g.home} ${g.homeScore}` : "";
+        document.getElementById("modal-subtitle").textContent =
+          `${teamsMap[p.team] || p.team} (${p.home ? "Home vs" : "Away @"} ${teamsMap[p.opp] || p.opp}) · ${g ? formatKickoffShort(g) : ""}${finalScoreTxt}`;
+
+        let statFields = [];
+        if (p.pos === "QB") {
+          statFields = [
+            ["Completions", "cmp", 2],
+            ["Attempts", "att", 2],
+            ["Passing Yards", "pass_yds", 2],
+            ["Passing TDs", "pass_td", 2],
+            ["Interceptions", "pass_int", 2],
+          ];
+        } else if (p.pos === "RB") {
+          statFields = [
+            ["Carries", "carries", 2],
+            ["Rushing Yards", "rush_yds", 2],
+            ["Rushing TDs", "rush_td", 2],
+            ["Receptions", "rec", 2],
+            ["Receiving Yards", "rec_yds", 2],
+            ["Receiving TDs", "rec_td", 2],
+            ["Total Scrimmage Yds", "tot_yds", 1],
+          ];
+        } else {
+          statFields = [
+            ["Targets", "targets", 2],
+            ["Receptions", "rec", 2],
+            ["Receiving Yards", "rec_yds", 2],
+            ["Receiving TDs", "rec_td", 2],
+          ];
+        }
+
+        const hasAct = Boolean(p.hasActual && p.act);
+        const tableRows = statFields.map(([label, key, dec]) => {
+          const lv = p.lstm[key];
+          const rv = p.rnn[key];
+          const av = p.avg[key];
+          const actV = hasAct ? p.act[key] : null;
+          const rightVal = hasAct ? (av - actV) : (lv - rv);
+          return `
+            <tr class="border-t border-[var(--border)]">
+              <td class="py-2 pr-2 text-xs text-[var(--muted-foreground)]">${esc(label)}</td>
+              ${hasAct ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--success);">${actV.toFixed(1)}</td>` : ""}
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${lv.toFixed(dec)}</td>
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${rv.toFixed(dec)}</td>
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${av.toFixed(dec)}</td>
+              <td class="py-2 pl-2 text-xs text-right">${deltaBadgeHtml(rightVal, dec)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const availBadge = statusBadgeHtml(p, false) || `<span class="text-xs font-medium text-[var(--foreground)]">Active (1.00x)</span>`;
+        const pprHeadline = hasAct
+          ? `<div class="mt-1 text-base font-semibold tabular-nums" style="color: var(--success);">${fmtNum(p.act.ppr, 1)} Actual</div>
+             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">Avg ${fmtNum(p.avg.ppr, 1)} · L ${fmtNum(p.lstm.ppr, 1)} · R ${fmtNum(p.rnn.ppr, 1)}</div>`
+          : `<div class="mt-1 text-base font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(p.avg.ppr, 1)} Avg</div>
+             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">LSTM ${fmtNum(p.lstm.ppr, 1)} · RNN ${fmtNum(p.rnn.ppr, 1)}</div>`;
+
+        document.getElementById("modal-body").innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">${hasAct ? "Actual vs Projected PPR" : "Projected PPR"}</div>
+              ${pprHeadline}
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)] mb-1">Availability &amp; Injury</div>
+              <div>${availBadge}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">Roster: ${esc(p.rs)}${p.inj ? ` · ${esc(p.inj)}` : ""}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)] mb-1">Opponent Defense</div>
+              ${diffBadgeHtml(p.diff, p.mult)}
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--content)]/40 px-3">
+            <table class="w-full border-collapse">
+              <thead>
+                <tr>
+                  <th class="py-2 pr-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Stat</th>
+                  ${hasAct ? `<th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--success);">Actual</th>` : ""}
+                  <th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM</th>
+                  <th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN</th>
+                  <th class="py-2 px-2 text-right text-xs font-semibold text-[var(--foreground)]">Avg</th>
+                  <th class="py-2 pl-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">${hasAct ? "Avg &minus; Act" : "&Delta; (L&minus;R)"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-[var(--border)] bg-[var(--content)]/60">
+                  <td class="py-2 pr-2 text-xs font-semibold text-[var(--foreground)]">PPR Points</td>
+                  ${hasAct ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--success);">${fmtNum(p.act.ppr, 1)}</td>` : ""}
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.lstm.ppr, 1)}</td>
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.rnn.ppr, 1)}</td>
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.avg.ppr, 1)}</td>
+                  <td class="py-2 pl-2 text-xs text-right">${deltaBadgeHtml(hasAct ? p.errPpr : p.deltaPpr, 1)}</td>
+                </tr>
+                ${tableRows}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        document.getElementById("player-modal").classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("player-modal").classList.add("hidden");
+      }
+
+      function exportFilteredCsv() {
+        if (!state.weekData) return;
+        const posFilter = ["QB", "RB", "WR", "TE"].includes(state.tab) ? state.tab : null;
+        const rows = filterPlayers(posFilter);
+        const csvCell = v => {
+          const s = v === undefined || v === null ? "" : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+
+        const includeAct = state.weekData.hasActuals;
+        let headers;
+        let lines;
+        if (state.modelMode === "compare" || state.modelMode === "actual") {
+          headers = [
+            "Week", "Name", "Position", "Team", "Opponent", "Location", "Game_ID",
+            "Roster_Status", "Injury_Status", "Injury", "Availability_Mult",
+            ...(includeAct ? ["Played_Actual", "Actual_PPR", "Actual_Primary_Yds"] : []),
+            "Avg_PPR", "LSTM_PPR", "RNN_PPR", "PPR_Delta",
+            ...(includeAct ? ["Avg_PPR_Error"] : []),
+            "Defense_Matchup", "Defense_Multiplier",
+            "LSTM_Primary_Yds", "RNN_Primary_Yds",
+            "LSTM_Cmp", "LSTM_Att", "LSTM_Pass_Yds", "LSTM_Pass_TD", "LSTM_INT",
+            "RNN_Cmp", "RNN_Att", "RNN_Pass_Yds", "RNN_Pass_TD", "RNN_INT",
+            "LSTM_Carries", "LSTM_Rush_Yds", "LSTM_Rush_TD", "LSTM_Targets", "LSTM_Rec", "LSTM_Rec_Yds", "LSTM_Rec_TD",
+            "RNN_Carries", "RNN_Rush_Yds", "RNN_Rush_TD", "RNN_Targets", "RNN_Rec", "RNN_Rec_Yds", "RNN_Rec_TD",
+            ...(includeAct ? ["Actual_Pass_Yds", "Actual_Pass_TD", "Actual_Rush_Yds", "Actual_Rush_TD", "Actual_Rec", "Actual_Rec_Yds", "Actual_Rec_TD"] : []),
+          ];
+          lines = [headers.join(",")];
+          for (const p of rows) {
+            const actCols = includeAct ? [
+              p.hasActual ? p.played : "",
+              p.act ? p.act.ppr : "",
+              p.act ? p.act.tot_yds : "",
+            ] : [];
+            const actStatsCols = includeAct ? [
+              p.act ? (p.act.pass_yds ?? "") : "",
+              p.act ? (p.act.pass_td ?? "") : "",
+              p.act ? (p.act.rush_yds ?? "") : "",
+              p.act ? (p.act.rush_td ?? "") : "",
+              p.act ? (p.act.rec ?? "") : "",
+              p.act ? (p.act.rec_yds ?? "") : "",
+              p.act ? (p.act.rec_td ?? "") : "",
+            ] : [];
+            lines.push([
+              state.weekData.label, p.name, p.pos, p.team, p.opp, p.home ? "Home" : "Away", p.gid,
+              p.rs, p.st, p.inj, p.av,
+              ...actCols,
+              p.avg.ppr, p.lstm.ppr, p.rnn.ppr, p.deltaPpr,
+              ...(includeAct ? [p.errPpr ?? ""] : []),
+              p.diff, p.mult,
+              p.lstm.tot_yds, p.rnn.tot_yds,
+              p.lstm.cmp ?? "", p.lstm.att ?? "", p.lstm.pass_yds ?? "", p.lstm.pass_td ?? "", p.lstm.pass_int ?? "",
+              p.rnn.cmp ?? "", p.rnn.att ?? "", p.rnn.pass_yds ?? "", p.rnn.pass_td ?? "", p.rnn.pass_int ?? "",
+              p.lstm.carries ?? "", p.lstm.rush_yds ?? "", p.lstm.rush_td ?? "", p.lstm.targets ?? "", p.lstm.rec ?? "", p.lstm.rec_yds ?? "", p.lstm.rec_td ?? "",
+              p.rnn.carries ?? "", p.rnn.rush_yds ?? "", p.rnn.rush_td ?? "", p.rnn.targets ?? "", p.rnn.rec ?? "", p.rnn.rec_yds ?? "", p.rnn.rec_td ?? "",
+              ...actStatsCols,
+            ].map(csvCell).join(","));
+          }
+        } else {
+          headers = [
+            "Week", "Name", "Position", "Team", "Opponent", "Location", "Game_ID", "Model",
+            "Roster_Status", "Injury_Status", "Injury", "Availability_Mult",
+            "Projected_PPR", "Primary_Yards", "Defense_Matchup", "Defense_Multiplier",
+            "Completions", "Attempts", "Passing_Yards", "Passing_TDs", "Interceptions",
+            "Carries", "Rushing_Yards", "Rushing_TDs", "Targets", "Receptions", "Receiving_Yards", "Receiving_TDs",
+          ];
+          lines = [headers.join(",")];
+          for (const p of rows) {
+            const m = activeModelObj(p);
+            lines.push([
+              state.weekData.label, p.name, p.pos, p.team, p.opp, p.home ? "Home" : "Away", p.gid, state.modelMode.toUpperCase(),
+              p.rs, p.st, p.inj, p.av,
+              m.ppr, m.tot_yds, p.diff, p.mult,
+              m.cmp ?? "", m.att ?? "", m.pass_yds ?? "", m.pass_td ?? "", m.pass_int ?? "",
+              m.carries ?? "", m.rush_yds ?? "", m.rush_td ?? "",
+              m.targets ?? "", m.rec ?? "", m.rec_yds ?? "", m.rec_td ?? "",
+            ].map(csvCell).join(","));
+          }
+        }
+
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `week_${state.weekData.week}_${state.weekData.season}_${state.modelMode}_${state.tab.toLowerCase()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      async function selectWeek(weekId) {
+        if (!state.manifest) return;
+        const meta = state.manifest.weeks.find(w => w.id === weekId) || state.manifest.weeks[0];
+        if (!meta) return;
+
+        state.activeWeekId = meta.id;
+        state.gameId = "ALL";
+        state.expandedGames.clear();
+
+        let wd = state.weekCache.get(meta.id);
+        if (!wd) {
+          document.getElementById("main-content").innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">
+              Loading ${esc(meta.label)} data...
+            </div>
+          `;
+          const resp = await fetch(`./data/${meta.file}`);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ./data/${meta.file}`);
+          wd = await resp.json();
+          state.weekCache.set(meta.id, wd);
+        }
+
+        state.weekData = wd;
+        state.players = wd.players.map(raw => {
+          const l = unpackStats(raw.p, raw.l);
+          const r = unpackStats(raw.p, raw.r);
+          const avgArr = raw.l.map((v, i) => Number(((v + raw.r[i]) / 2).toFixed(2)));
+          const avg = unpackStats(raw.p, avgArr);
+          const act = raw.a ? unpackStats(raw.p, raw.a) : null;
+          const hasActual = Boolean(act);
+          const diff = raw.m >= 1.05 ? "Favorable" : (raw.m <= 0.95 ? "Tough" : "Neutral");
+          return {
+            id: raw.id,
+            name: raw.n,
+            pos: raw.p,
+            team: raw.t,
+            opp: raw.o,
+            gid: raw.g,
+            home: Boolean(raw.h),
+            mult: raw.m,
+            diff,
+            rs: raw.rs || "ACT",
+            st: raw.st || "Active",
+            inj: raw.inj || "",
+            av: Number(raw.av !== undefined ? raw.av : 1.0),
+            lstm: l,
+            rnn: r,
+            avg,
+            act,
+            hasActual,
+            played: raw.pl === null || raw.pl === undefined ? null : Number(raw.pl),
+            deltaPpr: Number((l.ppr - r.ppr).toFixed(1)),
+            deltaYds: Number((l.tot_yds - r.tot_yds).toFixed(1)),
+            errPpr: hasActual ? Number((avg.ppr - act.ppr).toFixed(1)) : null,
+          };
+        });
+        state.gamesMap = Object.fromEntries(wd.games.map(g => [g.id, g]));
+        state.playersMap = Object.fromEntries(state.players.map(p => [p.id, p]));
+
+        if (!wd.hasActuals && state.modelMode === "actual") {
+          state.modelMode = "compare";
+        }
+        document.getElementById("page-title").textContent = `${wd.label} Stat Predictions`;
+        document.getElementById("page-subtitle").textContent =
+          `Trained on Weeks 1–${Math.max(1, wd.week - 1)} with Week ${Math.max(1, wd.week - 1)} opponent defense multipliers, Week ${wd.week} roster status, and practice/injury availability scaling.`;
+
+        populateGameSelect();
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("week", wd.id);
+          window.history.replaceState({}, "", url.toString());
+        } catch (_) {}
+
+        render();
+      }
+
+      async function init() {
+        updateThemeButtonLabel();
+        try {
+          const resp = await fetch("./data/manifest.json");
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ./data/manifest.json`);
+          const manifest = await resp.json();
+          state.manifest = manifest;
+
+          const params = new URLSearchParams(window.location.search);
+          const requested = params.get("week") || (window.location.hash ? window.location.hash.slice(1) : "");
+          const validRequested = manifest.weeks.some(w => w.id === requested) ? requested : manifest.defaultWeekId;
+          await selectWeek(validRequested);
+        } catch (err) {
+          const isFileProto = window.location.protocol === "file:";
+          document.getElementById("main-content").innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 space-y-2 text-sm">
+              <div class="font-semibold" style="color: var(--error);">Unable to load weekly JSON data</div>
+              <p class="text-[var(--muted-foreground)]">${esc(err.message || String(err))}</p>
+              ${isFileProto ? `<p class="text-xs text-[var(--muted-foreground)]">Browsers block <code>fetch()</code> over <code>file://</code>. View this dashboard on GitHub Pages or locally via <code>python3 -m http.server --directory docs 8000</code>.</p>` : ""}
+            </div>
+          `;
+        }
+      }
+
+      // Event Listeners
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("nfl-prop-theme", next); } catch (_) {}
+        updateThemeButtonLabel();
+      });
+
+      document.getElementById("week-pills").addEventListener("click", e => {
+        const btn = e.target.closest("[data-week-id]");
+        if (btn) selectWeek(btn.getAttribute("data-week-id"));
+      });
+
+      document.getElementById("week-select").addEventListener("change", e => {
+        selectWeek(e.target.value);
+      });
+
+      document.getElementById("backtest-section").addEventListener("click", e => {
+        if (e.target.closest("#toggle-backtest-btn")) {
+          state.backtestExpanded = !state.backtestExpanded;
+          renderBacktestSummary();
+        } else if (e.target.closest("#jump-actual-mode-btn")) {
+          state.modelMode = "actual";
+          state.sortCol = "act_ppr";
+          state.sortDir = "desc";
+          if (state.tab === "matchups") state.tab = "QB";
+          render();
+        }
+      });
+
+      document.getElementById("tabs-bar").addEventListener("click", e => {
+        const btn = e.target.closest("[data-tab]");
+        if (!btn) return;
+        state.tab = btn.getAttribute("data-tab");
+        state.sortCol = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        state.sortDir = "desc";
+        render();
+      });
+
+      document.getElementById("model-switcher").addEventListener("click", e => {
+        const btn = e.target.closest("[data-model-mode]");
+        if (!btn) return;
+        state.modelMode = btn.getAttribute("data-model-mode");
+        state.sortCol = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        state.sortDir = "desc";
+        render();
+      });
+
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.search = e.target.value;
+        render();
+      });
+
+      document.getElementById("key-toggle-btn").addEventListener("click", () => {
+        state.keyOnly = !state.keyOnly;
+        render();
+      });
+
+      document.getElementById("more-filters-btn").addEventListener("click", () => {
+        const el = document.getElementById("secondary-filters");
+        el.classList.toggle("hidden");
+        el.classList.toggle("flex");
+      });
+
+      document.getElementById("avail-filter").addEventListener("change", e => {
+        state.availFilter = e.target.value;
+        render();
+      });
+
+      document.getElementById("game-filter").addEventListener("change", e => {
+        state.gameId = e.target.value;
+        render();
+      });
+
+      document.getElementById("diff-filter").addEventListener("change", e => {
+        state.diff = e.target.value;
+        render();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.search = "";
+        state.keyOnly = true;
+        state.availFilter = "ACTIVE_Q";
+        state.gameId = "ALL";
+        state.diff = "ALL";
+        state.expandedGames.clear();
+        document.getElementById("search-input").value = "";
+        document.getElementById("avail-filter").value = "ACTIVE_Q";
+        document.getElementById("game-filter").value = "ALL";
+        document.getElementById("diff-filter").value = "ALL";
+        render();
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", exportFilteredCsv);
+
+      document.getElementById("leaders-strip").addEventListener("click", e => {
+        const card = e.target.closest("[data-player-id]");
+        if (card) openPlayerModal(Number(card.getAttribute("data-player-id")));
+      });
+
+      document.getElementById("main-content").addEventListener("click", e => {
+        const sortHeader = e.target.closest("[data-sort-col]");
+        if (sortHeader) {
+          const col = sortHeader.getAttribute("data-sort-col");
+          if (state.sortCol === col) {
+            state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+          } else {
+            state.sortCol = col;
+            state.sortDir = ["name", "team", "opp", "pos", "diff", "summary"].includes(col) ? "asc" : "desc";
+          }
+          render();
+          return;
+        }
+        const expBtn = e.target.closest("[data-expand-game]");
+        if (expBtn) {
+          const gid = expBtn.getAttribute("data-expand-game");
+          if (state.expandedGames.has(gid)) state.expandedGames.delete(gid);
+          else state.expandedGames.add(gid);
+          render();
+          return;
+        }
+        const playerBtn = e.target.closest("[data-player-id]");
+        if (playerBtn) {
+          openPlayerModal(Number(playerBtn.getAttribute("data-player-id")));
+        }
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+      document.getElementById("player-modal").addEventListener("click", e => {
+        if (e.target.id === "player-modal") closeModal();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>

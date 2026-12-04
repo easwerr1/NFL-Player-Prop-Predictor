@@ -1,0 +1,90 @@
+Name,Position,Team,Opponent,Roster_Status,Injury_Status,Injury,Availability_Mult,receptions,receiving_yards,receiving_tds,targets,game_id,gameday,gametime,is_home
+Colston Loveland,TE,CHI,Detroit Lions,ACT,Active,,1.0,11.11,97.73,1.5,13.22,2026_12_CHI_DET,2026-11-26,13:00,False
+Trey McBride,TE,ARI,Washington Commanders,ACT,Active,,1.0,8.37,66.02,0.56,8.92,2026_12_WAS_ARI,2026-11-29,16:25,True
+Isaiah Likely,TE,NYG,Indianapolis Colts,ACT,Active,Groin,1.0,4.31,61.7,1.07,7.06,2026_12_NYG_IND,2026-11-29,13:00,False
+Travis Kelce,TE,KC,Buffalo Bills,ACT,Active,,1.0,4.72,61.08,0.01,8.99,2026_12_KC_BUF,2026-11-26,20:20,False
+Gunnar Helm,TE,TEN,Jacksonville Jaguars,ACT,Active,,1.0,5.55,53.38,0.01,6.9,2026_12_TEN_JAX,2026-11-29,13:00,False
+Harold Fannin Jr.,TE,CLE,Las Vegas Raiders,ACT,Active,Groin,1.0,2.97,52.99,0.0,5.53,2026_12_LV_CLE,2026-11-29,20:20,True
+George Kittle,TE,SF,Seattle Seahawks,ACT,Active,,1.0,5.2,49.74,0.33,7.48,2026_12_SEA_SF,2026-11-29,16:25,True
+Hunter Henry,TE,NE,Los Angeles Chargers,ACT,Active,,1.0,3.72,45.99,0.62,4.49,2026_12_NE_LAC,2026-11-29,16:05,False
+Eli Raridon,TE,NE,Los Angeles Chargers,ACT,Active,,1.0,2.51,42.76,0.4,4.86,2026_12_NE_LAC,2026-11-29,16:05,False
+Dalton Kincaid,TE,BUF,Kansas City Chiefs,ACT,Questionable,Thumb,0.85,4.6,38.83,0.07,5.95,2026_12_KC_BUF,2026-11-26,20:20,True
+T.J. Hockenson,TE,MIN,Atlanta Falcons,ACT,Active,,1.0,4.06,38.72,0.67,5.39,2026_12_ATL_MIN,2026-11-29,13:00,True
+Darren Waller,TE,CAR,Tampa Bay Buccaneers,ACT,Limited,Knee,0.88,1.74,37.15,0.64,2.77,2026_12_CAR_TB,2026-11-30,20:15,False
+Dallas Goedert,TE,PHI,Dallas Cowboys,ACT,Active,Shin,1.0,3.07,35.75,0.15,3.98,2026_12_PHI_DAL,2026-11-26,16:30,False
+Tucker Kraft,TE,GB,Los Angeles Rams,ACT,Active,,1.0,4.02,34.18,0.18,5.71,2026_12_GB_LA,2026-11-25,20:00,False
+Kyle Pitts Sr.,TE,ATL,Minnesota Vikings,ACT,Active,,1.0,3.17,34.05,0.74,5.13,2026_12_ATL_MIN,2026-11-29,13:00,False
+Brevyn Spann-Ford,TE,DAL,Philadelphia Eagles,ACT,Active,,1.0,3.45,32.54,0.03,6.22,2026_12_PHI_DAL,2026-11-26,16:30,True
+Darnell Washington,TE,PIT,Denver Broncos,ACT,Active,,1.0,2.7,32.25,0.6,4.32,2026_12_DEN_PIT,2026-11-27,15:00,True
+Michael Mayer,TE,LV,Cleveland Browns,ACT,Active,Back,1.0,3.01,31.47,0.04,3.78,2026_12_LV_CLE,2026-11-29,20:20,False
+Mitchell Evans,TE,CAR,Tampa Bay Buccaneers,ACT,Limited,Achilles,0.88,2.43,29.05,0.05,2.0,2026_12_CAR_TB,2026-11-30,20:15,False
+Nate Boerkircher,TE,JAX,Tennessee Titans,ACT,Active,,1.0,1.2,27.9,0.54,1.66,2026_12_TEN_JAX,2026-11-29,13:00,True
+Sam LaPorta,TE,DET,Chicago Bears,ACT,Active,Ankle,1.0,1.77,27.6,0.07,2.58,2026_12_CHI_DET,2026-11-26,13:00,True
+Brenton Strange,TE,JAX,Tennessee Titans,ACT,Active,,1.0,3.55,27.32,0.0,3.64,2026_12_TEN_JAX,2026-11-29,13:00,True
+Oronde Gadsden,TE,LAC,New England Patriots,ACT,Active,,1.0,3.41,26.55,0.0,4.47,2026_12_NE_LAC,2026-11-29,16:05,True
+AJ Barner,TE,SEA,San Francisco 49ers,ACT,Active,,1.0,3.84,26.26,0.04,5.51,2026_12_SEA_SF,2026-11-29,16:25,False
+Dalton Schultz,TE,HOU,Baltimore Ravens,ACT,Active,Illness,1.0,2.23,25.91,0.02,3.25,2026_12_BAL_HOU,2026-11-29,13:00,True
+Mike Gesicki,TE,CIN,New Orleans Saints,ACT,Active,,1.0,1.93,25.68,0.59,2.92,2026_12_NO_CIN,2026-11-29,13:00,True
+Colby Parkinson,TE,LA,Green Bay Packers,ACT,Active,Ribs,1.0,3.4,25.12,0.26,4.03,2026_12_GB_LA,2026-11-25,20:00,True
+Noah Gray,TE,KC,Buffalo Bills,ACT,Questionable,Rib,0.85,1.7,24.77,0.15,2.35,2026_12_KC_BUF,2026-11-26,20:20,False
+Chig Okonkwo,TE,WAS,Arizona Cardinals,ACT,Active,,1.0,3.02,22.79,0.0,4.39,2026_12_WAS_ARI,2026-11-29,16:25,False
+Greg Dulcich,TE,MIA,New York Jets,ACT,Active,,1.0,1.96,22.57,0.0,3.42,2026_12_NYJ_MIA,2026-11-29,13:00,True
+Evan Engram,TE,DEN,Pittsburgh Steelers,ACT,Active,,1.0,2.72,21.33,0.0,3.67,2026_12_DEN_PIT,2026-11-27,15:00,False
+Pat Freiermuth,TE,PIT,Denver Broncos,ACT,Active,,1.0,2.42,18.97,0.31,3.92,2026_12_DEN_PIT,2026-11-27,15:00,True
+Dawson Knox,TE,BUF,Kansas City Chiefs,ACT,Active,,1.0,2.32,16.14,0.0,3.28,2026_12_KC_BUF,2026-11-26,20:20,True
+Tommy Tremble,TE,CAR,Tampa Bay Buccaneers,ACT,Limited,Knee,0.88,1.65,15.92,0.45,2.93,2026_12_CAR_TB,2026-11-30,20:15,False
+Tyler Warren,TE,IND,New York Giants,ACT,Active,,1.0,2.31,15.15,0.07,6.51,2026_12_NYG_IND,2026-11-29,13:00,True
+Daniel Bellinger,TE,TEN,Jacksonville Jaguars,ACT,Active,,1.0,1.4,13.29,0.0,3.56,2026_12_TEN_JAX,2026-11-29,13:00,False
+Josh Cuevas,TE,BAL,Houston Texans,ACT,Active,,1.0,0.96,13.23,0.0,1.46,2026_12_BAL_HOU,2026-11-29,13:00,False
+Charlie Kolar,TE,LAC,New England Patriots,ACT,Active,,1.0,1.1,13.15,0.0,2.38,2026_12_NE_LAC,2026-11-29,16:05,True
+Kenyon Sadiq,TE,NYJ,Miami Dolphins,ACT,Active,,1.0,1.74,13.07,0.0,2.21,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Mark Andrews,TE,BAL,Houston Texans,ACT,Active,,1.0,2.33,12.77,0.0,4.06,2026_12_BAL_HOU,2026-11-29,13:00,False
+Tyler Higbee,TE,LA,Green Bay Packers,ACT,Active (Rest),Not injury related - resting player,1.0,1.73,12.36,0.0,2.35,2026_12_GB_LA,2026-11-25,20:00,True
+Elijah Higgins,TE,ARI,Washington Commanders,ACT,Active,,1.0,2.68,11.67,0.0,2.55,2026_12_WAS_ARI,2026-11-29,16:25,True
+Ian Thomas,TE,LV,Cleveland Browns,ACT,Active,,1.0,0.88,9.5,0.12,1.0,2026_12_LV_CLE,2026-11-29,20:20,False
+Brock Wright,TE,DET,Chicago Bears,ACT,Active,,1.0,0.98,8.84,0.13,0.77,2026_12_CHI_DET,2026-11-26,13:00,True
+Mason Taylor,TE,NYJ,Miami Dolphins,ACT,Active,,1.0,2.12,8.79,0.01,2.8,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Davis Allen,TE,LA,Green Bay Packers,ACT,Active,Oblique,1.0,1.42,8.71,0.21,1.59,2026_12_GB_LA,2026-11-25,20:00,True
+Drew Sample,TE,CIN,New Orleans Saints,ACT,Active,,1.0,1.33,8.34,0.24,1.52,2026_12_NO_CIN,2026-11-29,13:00,True
+Austin Hooper,TE,ATL,Minnesota Vikings,ACT,Active,,1.0,1.01,8.25,0.0,1.21,2026_12_ATL_MIN,2026-11-29,13:00,False
+Hunter Long,TE,ARI,Washington Commanders,ACT,Questionable (DNP),Ankle,0.65,0.47,7.95,0.17,0.67,2026_12_WAS_ARI,2026-11-29,16:25,True
+Sam Roush,TE,CHI,Detroit Lions,ACT,Active,,1.0,0.45,7.75,0.0,0.66,2026_12_CHI_DET,2026-11-26,13:00,False
+Cade Otton,TE,TB,Carolina Panthers,ACT,Active,Thumb,1.0,1.01,7.24,0.0,2.25,2026_12_CAR_TB,2026-11-30,20:15,True
+Gavin Bartholomew,TE,MIN,Atlanta Falcons,ACT,Active,,1.0,1.07,6.28,0.0,3.49,2026_12_ATL_MIN,2026-11-29,13:00,True
+Luke Schoonmaker,TE,DAL,Philadelphia Eagles,ACT,Active,,1.0,0.97,6.06,0.02,0.99,2026_12_PHI_DAL,2026-11-26,16:30,True
+Foster Moreau,TE,HOU,Baltimore Ravens,ACT,Active,,1.0,1.41,5.96,0.28,1.62,2026_12_BAL_HOU,2026-11-29,13:00,True
+Noah Fant,TE,NO,Cincinnati Bengals,ACT,Questionable,Calf,0.85,0.85,4.87,0.0,1.04,2026_12_NO_CIN,2026-11-29,13:00,False
+Matthew Hibner,TE,BAL,Houston Texans,ACT,Active,,1.0,0.67,3.98,0.0,0.98,2026_12_BAL_HOU,2026-11-29,13:00,False
+Jake Briningstool,TE,KC,Buffalo Bills,ACT,Active,,1.0,0.4,3.94,0.0,1.33,2026_12_KC_BUF,2026-11-26,20:20,False
+Oscar Delp,TE,NO,Cincinnati Bengals,ACT,Active,,1.0,0.87,3.68,0.0,0.71,2026_12_NO_CIN,2026-11-29,13:00,False
+Will Kacmarek,TE,MIA,New York Jets,ACT,Active,,1.0,0.42,3.39,0.05,1.3,2026_12_NYJ_MIA,2026-11-29,13:00,True
+Blake Whiteheart,TE,CLE,Las Vegas Raiders,ACT,Active,Hip,1.0,0.22,3.13,0.0,0.65,2026_12_LV_CLE,2026-11-29,20:20,True
+Jackson Hawes,TE,BUF,Kansas City Chiefs,ACT,Active,Shoulder,1.0,0.29,2.04,0.0,0.34,2026_12_KC_BUF,2026-11-26,20:20,True
+Drew Ogletree,TE,IND,New York Giants,ACT,Questionable (DNP),Knee,0.65,0.34,1.84,0.01,0.47,2026_12_NYG_IND,2026-11-29,13:00,True
+Luke Farrell,TE,SF,Seattle Seahawks,ACT,Active,,1.0,0.23,1.75,0.01,0.8,2026_12_SEA_SF,2026-11-29,16:25,True
+Jeremy Ruckert,TE,NYJ,Miami Dolphins,ACT,Active,,1.0,0.01,1.72,0.02,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Eric Saubert,TE,SEA,San Francisco 49ers,ACT,Active,,1.0,0.35,1.59,0.01,0.77,2026_12_SEA_SF,2026-11-29,16:25,False
+Johnny Mundt,TE,PHI,Dallas Cowboys,ACT,Active,,1.0,0.42,1.29,0.0,0.62,2026_12_PHI_DAL,2026-11-26,16:30,False
+Bauer Sharp,TE,TB,Carolina Panthers,ACT,Active,,1.0,0.07,1.15,0.0,0.09,2026_12_CAR_TB,2026-11-30,20:15,True
+Nate Adkins,TE,DEN,Pittsburgh Steelers,ACT,Active,,1.0,0.57,1.09,0.14,0.7,2026_12_DEN_PIT,2026-11-27,15:00,False
+Adam Trautman,TE,DEN,Pittsburgh Steelers,ACT,Active,,1.0,0.74,0.48,0.17,1.47,2026_12_DEN_PIT,2026-11-27,15:00,False
+Colson Yankoff,TE,WAS,Arizona Cardinals,ACT,Active,Knee,1.0,0.12,0.47,0.05,0.13,2026_12_WAS_ARI,2026-11-29,16:25,False
+Nick Muse,TE,ATL,Minnesota Vikings,ACT,Active,,1.0,0.04,0.07,0.04,0.11,2026_12_ATL_MIN,2026-11-29,13:00,False
+Charlie Woerner,TE,ATL,Minnesota Vikings,ACT,Active,,1.0,0.17,0.02,0.08,0.47,2026_12_ATL_MIN,2026-11-29,13:00,False
+Quintin Morris,TE,JAX,Tennessee Titans,ACT,Active,,1.0,0.0,0.01,0.0,0.0,2026_12_TEN_JAX,2026-11-29,13:00,True
+Keleki Latu,TE,BUF,Kansas City Chiefs,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_KC_BUF,2026-11-26,20:20,True
+Cade Stover,TE,HOU,Baltimore Ravens,ACT,Active,,1.0,0.2,0.0,0.0,0.19,2026_12_BAL_HOU,2026-11-29,13:00,True
+Brock Bowers,TE,LV,Cleveland Browns,INA,Inactive,Ankle,0.0,0.0,0.0,0.0,0.0,2026_12_LV_CLE,2026-11-29,20:20,False
+Brayden Willis,TE,SF,Seattle Seahawks,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_SEA_SF,2026-11-29,16:25,True
+Cole Kmet,TE,CHI,Detroit Lions,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_12_CHI_DET,2026-11-26,13:00,False
+Jake Ferguson,TE,DAL,Philadelphia Eagles,INA,Inactive,Knee,0.0,0.0,0.0,0.0,0.0,2026_12_PHI_DAL,2026-11-26,16:30,True
+Theo Johnson,TE,NYG,Indianapolis Colts,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_12_NYG_IND,2026-11-29,13:00,False
+Seydou Traore,TE,MIA,New York Jets,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,True
+Andrew Beck,TE,NYJ,Miami Dolphins,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Brevin Jordan,TE,HOU,Baltimore Ravens,INA,Inactive,Finger,0.0,0.0,0.0,0.0,0.0,2026_12_BAL_HOU,2026-11-29,13:00,True
+Ko Kieft,TE,TB,Carolina Panthers,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_CAR_TB,2026-11-30,20:15,True
+Juwan Johnson,TE,NO,Cincinnati Bengals,INA,Inactive,Hamstring,0.0,0.0,0.0,0.0,0.0,2026_12_NO_CIN,2026-11-29,13:00,False
+Jelani Woods,TE,NYJ,Miami Dolphins,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_12_NYJ_MIA,2026-11-29,13:00,False
+Feleipe Franks,TE,CAR,Tampa Bay Buccaneers,ACT,Questionable,Wrist,0.85,0.0,0.0,0.0,0.0,2026_12_CAR_TB,2026-11-30,20:15,False
+John Bates,TE,WAS,Arizona Cardinals,ACT,Active,Shoulder,1.0,0.0,0.0,0.0,0.02,2026_12_WAS_ARI,2026-11-29,16:25,False
+Cameron Latu,TE,NE,Los Angeles Chargers,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_12_NE_LAC,2026-11-29,16:05,False
