@@ -299,6 +299,7 @@
         sortDir: "desc",
         expandedGames: new Set(),
         backtestExpanded: true,
+        backtestPosFilter: "ALL",
       };
 
       const SINGLE_COLS = {
@@ -704,6 +705,8 @@
 
         const posCards = ["QB", "RB", "WR", "TE"].map(pos => {
           const ps = bt.byPosition[pos];
+          const isSel = state.backtestPosFilter === pos;
+          const borderCls = isSel ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)] hover:border-[var(--primary)]";
           if (!ps || ps.n === 0) {
             return `
               <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
@@ -714,7 +717,7 @@
           }
           const winner = ps.lstmMae <= ps.rnnMae ? "LSTM" : "RNN";
           return `
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <button type="button" data-bt-pos="${pos}" class="text-left p-3 rounded-lg bg-[var(--content)] border transition-colors cursor-pointer space-y-1 ${borderCls}">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">${posBadgeHtml(pos)} <span class="text-xs text-[var(--muted-foreground)]">n=${ps.n}</span></div>
                 <span class="text-xs font-semibold text-[var(--foreground)]">${winner} edge</span>
@@ -728,7 +731,7 @@
               <div class="text-xs tabular-nums text-[var(--muted-foreground)]">
                 Yds MAE: L ${ps.lstmHeadlineMae.toFixed(1)} / R ${ps.rnnHeadlineMae.toFixed(1)}
               </div>
-            </div>
+            </button>
           `;
         }).join("");
 
@@ -736,19 +739,130 @@
           ? `Zeroed Out/IR: <strong>${inj.zeroedTrueNeg}/${inj.zeroedTotal}</strong> true negatives (${inj.falseZeros} false zeros)${inj.scaledTotal > 0 ? ` · Scaled (n=${inj.scaledTotal}): LSTM MAE ${inj.lstmUnscaledMae} &rarr; <strong>${inj.lstmScaledMae}</strong>, RNN ${inj.rnnUnscaledMae} &rarr; <strong>${inj.rnnScaledMae}</strong>` : ""}`
           : "No out/IR zeroed players in completed games.";
 
+        const btPosTabs = [
+          { id: "ALL", label: "All Props" },
+          { id: "QB", label: "QB" },
+          { id: "RB", label: "RB" },
+          { id: "WR", label: "WR" },
+          { id: "TE", label: "TE" },
+        ];
+        const btFilterHtml = btPosTabs.map(t => {
+          const active = state.backtestPosFilter === t.id;
+          const cls = active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+            : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]";
+          return `<button type="button" data-bt-pos="${t.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${cls}">${t.label}</button>`;
+        }).join("");
+
+        const bestPill = (lMae, rMae, aMae) => {
+          const minVal = Math.min(lMae, rMae, aMae);
+          if (Math.abs(aMae - minVal) < 1e-6 && aMae < lMae && aMae < rMae) {
+            return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Avg</span>`;
+          }
+          if (Math.abs(lMae - minVal) < 1e-6) {
+            return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1);">LSTM</span>`;
+          }
+          return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, var(--chart-3) 18%, transparent); color: var(--chart-3);">RNN</span>`;
+        };
+
+        const positionsToShow = state.backtestPosFilter === "ALL" ? ["QB", "RB", "WR", "TE"] : [state.backtestPosFilter];
+        const propRowsHtml = [];
+        for (const pos of positionsToShow) {
+          const ps = bt.byPosition[pos];
+          if (!ps || ps.n === 0) continue;
+
+          const fptsAvgMae = ps.avgMae !== undefined ? ps.avgMae : Number(((ps.lstmMae + ps.rnnMae) / 2).toFixed(2));
+          const fptsMin = Math.min(ps.lstmMae, ps.rnnMae, fptsAvgMae);
+          const fptsH2h = (ps.lstmWins !== undefined) ? `${ps.lstmWins}–${ps.rnnWins}` : "—";
+          propRowsHtml.push(`
+            <tr class="border-t border-[var(--border)] bg-[var(--content)]/60 font-medium">
+              <td class="px-2.5 py-2 text-xs whitespace-nowrap">${posBadgeHtml(pos)}</td>
+              <td class="px-2.5 py-2 text-xs font-semibold text-[var(--foreground)] whitespace-nowrap">${pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points"}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.n}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--foreground)]">${Number(ps.actualMean).toFixed(2)}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.lstmMean !== undefined ? Number(ps.lstmMean).toFixed(2) : "—"}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${ps.lstmMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(ps.lstmMae).toFixed(2)}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.lstmR !== null && ps.lstmR !== undefined ? Number(ps.lstmR).toFixed(2) : "—"}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.rnnMean !== undefined ? Number(ps.rnnMean).toFixed(2) : "—"}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${ps.rnnMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(ps.rnnMae).toFixed(2)}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.rnnR !== null && ps.rnnR !== undefined ? Number(ps.rnnR).toFixed(2) : "—"}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${fptsAvgMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(fptsAvgMae).toFixed(2)}</td>
+              <td class="px-2.5 py-2 text-xs text-center whitespace-nowrap">${bestPill(ps.lstmMae, ps.rnnMae, fptsAvgMae)}</td>
+              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${fptsH2h}</td>
+            </tr>
+          `);
+
+          for (const st of (ps.stats || [])) {
+            const stMin = Math.min(st.lstmMae, st.rnnMae, st.avgMae);
+            propRowsHtml.push(`
+              <tr class="border-t border-[var(--border)]/70 hover:bg-[var(--content)]/50">
+                <td class="px-2.5 py-1.5 text-xs whitespace-nowrap">${posBadgeHtml(pos)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-[var(--foreground)] whitespace-nowrap">${esc(st.label)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.n}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${Number(st.actualMean).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${Number(st.lstmMean).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.lstmMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.lstmMae).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.lstmR !== null && st.lstmR !== undefined ? Number(st.lstmR).toFixed(2) : "—"}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${Number(st.rnnMean).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.rnnMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.rnnMae).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.rnnR !== null && st.rnnR !== undefined ? Number(st.rnnR).toFixed(2) : "—"}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.avgMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.avgMae).toFixed(2)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-center whitespace-nowrap">${bestPill(st.lstmMae, st.rnnMae, st.avgMae)}</td>
+                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${st.lstmWins}–${st.rnnWins}</td>
+              </tr>
+            `);
+          }
+        }
+
+        const propsSectionHtml = propRowsHtml.length > 0 ? `
+          <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xs font-semibold text-[var(--foreground)]">Individual Stats &amp; Props Backtest (Active &amp; Played)</h3>
+                <div class="flex items-center gap-1">${btFilterHtml}</div>
+              </div>
+              <button type="button" id="export-backtest-csv-btn" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+                Export Props Backtest CSV
+              </button>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-[var(--border)]">
+              <table class="w-full border-collapse">
+                <thead class="bg-[var(--content)] border-b border-[var(--border)]">
+                  <tr>
+                    <th class="px-2.5 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Pos</th>
+                    <th class="px-2.5 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Prop / Stat</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">n</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">Act Avg</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM Avg</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM MAE</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">LSTM r</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN Avg</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN MAE</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">RNN r</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--foreground)]">Avg MAE</th>
+                    <th class="px-2.5 py-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">Best</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">H2H (L–R)</th>
+                  </tr>
+                </thead>
+                <tbody>${propRowsHtml.join("")}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : "";
+
         const bodyHtml = state.backtestExpanded ? `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
               <div class="text-[var(--muted-foreground)] font-medium">Overall Active &amp; Played (n=${bt.activePlayedCount})</div>
               <div class="text-sm font-semibold tabular-nums">
-                LSTM MAE ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">vs</span> RNN MAE ${ov.rnnMae.toFixed(2)}
+                LSTM ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">/</span> RNN ${ov.rnnMae.toFixed(2)}${ov.avgMae !== undefined ? ` <span class="text-[var(--muted-foreground)] font-normal">/ Avg</span> ${ov.avgMae.toFixed(2)}` : ""}
               </div>
               <div class="text-[var(--muted-foreground)] tabular-nums">
-                RMSE: L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · Pearson r: L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}
+                RMSE: L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · r: L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}
               </div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-              <div class="text-[var(--muted-foreground)] font-medium">Head-to-Head Player Wins</div>
+              <div class="text-[var(--muted-foreground)] font-medium">Head-to-Head Player Wins (PPR)</div>
               <div class="text-sm font-semibold tabular-nums">
                 <span style="color: var(--chart-1);">LSTM ${ov.lstmWins}</span>
                 <span class="text-[var(--muted-foreground)] font-normal"> – </span>
@@ -765,6 +879,7 @@
             </div>
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">${posCards}</div>
+          ${propsSectionHtml}
         ` : "";
 
         sec.innerHTML = `
@@ -1382,6 +1497,54 @@
         document.getElementById("player-modal").classList.add("hidden");
       }
 
+      function exportBacktestCsv() {
+        const wd = state.weekData;
+        if (!wd || !wd.backtest) return;
+        const bt = wd.backtest;
+        const headers = [
+          "Week", "Position", "Prop_Stat", "n",
+          "Actual_Mean", "LSTM_Mean", "LSTM_MAE", "LSTM_RMSE", "LSTM_Bias", "LSTM_Pearson_r",
+          "RNN_Mean", "RNN_MAE", "RNN_RMSE", "RNN_Bias", "RNN_Pearson_r",
+          "Avg_Mean", "Avg_MAE", "Avg_RMSE", "Avg_Bias", "Avg_Pearson_r",
+          "LSTM_Wins", "RNN_Wins", "Ties",
+        ];
+        const csvCell = v => {
+          const s = v === undefined || v === null ? "" : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const lines = [headers.join(",")];
+        const positions = state.backtestPosFilter === "ALL" ? ["QB", "RB", "WR", "TE"] : [state.backtestPosFilter];
+        for (const pos of positions) {
+          const ps = bt.byPosition[pos];
+          if (!ps || ps.n === 0) continue;
+          lines.push([
+            wd.label, pos, pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points", ps.n,
+            ps.actualMean, ps.lstmMean ?? "", ps.lstmMae, ps.lstmRmse ?? "", ps.lstmBias ?? "", ps.lstmR ?? "",
+            ps.rnnMean ?? "", ps.rnnMae, ps.rnnRmse ?? "", ps.rnnBias ?? "", ps.rnnR ?? "",
+            ps.avgMean ?? "", ps.avgMae ?? "", ps.avgRmse ?? "", ps.avgBias ?? "", ps.avgR ?? "",
+            ps.lstmWins ?? "", ps.rnnWins ?? "", ps.ties ?? "",
+          ].map(csvCell).join(","));
+          for (const st of (ps.stats || [])) {
+            lines.push([
+              wd.label, pos, st.label, st.n,
+              st.actualMean, st.lstmMean, st.lstmMae, st.lstmRmse, st.lstmBias, st.lstmR ?? "",
+              st.rnnMean, st.rnnMae, st.rnnRmse, st.rnnBias, st.rnnR ?? "",
+              st.avgMean, st.avgMae, st.avgRmse, st.avgBias, st.avgR ?? "",
+              st.lstmWins, st.rnnWins, st.ties,
+            ].map(csvCell).join(","));
+          }
+        }
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `week_${wd.week}_${wd.season}_props_backtest.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
       function exportFilteredCsv() {
         if (!state.weekData) return;
         const posFilter = ["QB", "RB", "WR", "TE"].includes(state.tab) ? state.tab : null;
@@ -1602,6 +1765,15 @@
           state.sortDir = "desc";
           if (state.tab === "matchups") state.tab = "QB";
           render();
+        } else if (e.target.closest("#export-backtest-csv-btn")) {
+          exportBacktestCsv();
+        } else {
+          const posBtn = e.target.closest("[data-bt-pos]");
+          if (posBtn) {
+            const chosen = posBtn.getAttribute("data-bt-pos");
+            state.backtestPosFilter = state.backtestPosFilter === chosen && chosen !== "ALL" ? "ALL" : chosen;
+            renderBacktestSummary();
+          }
         }
       });
 

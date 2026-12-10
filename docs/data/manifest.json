@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-10T20:02:56Z",
-  "defaultWeekId": "2026-13",
+  "generatedAt": "2026-12-10T20:24:25Z",
+  "defaultWeekId": "2026-14",
   "weeks": [
+    {
+      "id": "2026-14",
+      "season": 2026,
+      "week": 14,
+      "label": "2026 Week 14",
+      "file": "week_14_2026.json",
+      "games": 15,
+      "completedGames": 0,
+      "players": 375,
+      "hasActuals": false
+    },
     {
       "id": "2026-13",
       "season": 2026,

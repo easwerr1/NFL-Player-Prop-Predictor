@@ -32,6 +32,21 @@ HEADLINE_STAT = {
     "TE": "receiving_yards",
 }
 
+STAT_LABELS = {
+    "completions": "Completions",
+    "attempts": "Pass Attempts",
+    "passing_yards": "Passing Yards",
+    "passing_tds": "Passing TDs",
+    "passing_interceptions": "Interceptions",
+    "carries": "Carries",
+    "rushing_yards": "Rushing Yards",
+    "rushing_tds": "Rushing TDs",
+    "targets": "Targets",
+    "receptions": "Receptions",
+    "receiving_yards": "Receiving Yards",
+    "receiving_tds": "Receiving TDs",
+}
+
 MERGE_COLS = [
     "Name", "Position", "Team", "Opponent",
     "Roster_Status", "Injury_Status", "Injury", "Availability_Mult",
@@ -68,14 +83,53 @@ def safe_pearson(y_true: np.ndarray, y_pred: np.ndarray) -> float | None:
 
 def calc_error_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     if len(y_true) == 0:
-        return {"meanActual": 0.0, "mae": 0.0, "rmse": 0.0, "bias": 0.0, "r": None}
+        return {"meanActual": 0.0, "meanPred": 0.0, "mae": 0.0, "rmse": 0.0, "bias": 0.0, "r": None}
     diff = y_pred - y_true
     return {
         "meanActual": round(float(np.mean(y_true)), 2),
+        "meanPred": round(float(np.mean(y_pred)), 2),
         "mae": round(float(np.mean(np.abs(diff))), 2),
         "rmse": round(float(np.sqrt(np.mean(diff ** 2))), 2),
         "bias": round(float(np.mean(diff)), 2),
         "r": safe_pearson(y_true, y_pred),
+    }
+
+
+def compare_series(y_true: np.ndarray, y_lstm: np.ndarray, y_rnn: np.ndarray) -> dict:
+    """Compute LSTM, SimpleRNN, and Consensus Avg metrics plus head-to-head proximity counts."""
+    y_avg = 0.5 * (y_lstm + y_rnn)
+    ml = calc_error_metrics(y_true, y_lstm)
+    mr = calc_error_metrics(y_true, y_rnn)
+    ma = calc_error_metrics(y_true, y_avg)
+
+    el = np.abs(y_lstm - y_true)
+    er = np.abs(y_rnn - y_true)
+    tol = 1e-6
+    lstm_wins = int(np.sum(el + tol < er))
+    rnn_wins = int(np.sum(er + tol < el))
+    ties = int(len(y_true) - lstm_wins - rnn_wins)
+
+    return {
+        "n": int(len(y_true)),
+        "actualMean": ml["meanActual"],
+        "lstmMean": ml["meanPred"],
+        "lstmMae": ml["mae"],
+        "lstmRmse": ml["rmse"],
+        "lstmBias": ml["bias"],
+        "lstmR": ml["r"],
+        "rnnMean": mr["meanPred"],
+        "rnnMae": mr["mae"],
+        "rnnRmse": mr["rmse"],
+        "rnnBias": mr["bias"],
+        "rnnR": mr["r"],
+        "avgMean": ma["meanPred"],
+        "avgMae": ma["mae"],
+        "avgRmse": ma["rmse"],
+        "avgBias": ma["bias"],
+        "avgR": ma["r"],
+        "lstmWins": lstm_wins,
+        "rnnWins": rnn_wins,
+        "ties": ties,
     }
 
 
@@ -89,31 +143,7 @@ def compute_backtest_summary(players_list: list[dict], final_game_ids: set[str],
     yt_all = np.array([compute_fpts(p["p"], p["a"]) for p in active_played], dtype=float)
     yl_all = np.array([compute_fpts(p["p"], p["l"]) for p in active_played], dtype=float)
     yr_all = np.array([compute_fpts(p["p"], p["r"]) for p in active_played], dtype=float)
-
-    ml = calc_error_metrics(yt_all, yl_all)
-    mr = calc_error_metrics(yt_all, yr_all)
-
-    el = np.abs(yl_all - yt_all)
-    er = np.abs(yr_all - yt_all)
-    tol = 1e-6
-    lstm_wins = int(np.sum(el + tol < er))
-    rnn_wins = int(np.sum(er + tol < el))
-    ties = int(len(yt_all) - lstm_wins - rnn_wins)
-
-    overall = {
-        "actualMean": ml["meanActual"],
-        "lstmMae": ml["mae"],
-        "lstmRmse": ml["rmse"],
-        "lstmBias": ml["bias"],
-        "lstmR": ml["r"],
-        "rnnMae": mr["mae"],
-        "rnnRmse": mr["rmse"],
-        "rnnBias": mr["bias"],
-        "rnnR": mr["r"],
-        "lstmWins": lstm_wins,
-        "rnnWins": rnn_wins,
-        "ties": ties,
-    }
+    overall = compare_series(yt_all, yl_all, yr_all)
 
     by_position = {}
     for pos in ("QB", "RB", "WR", "TE"):
@@ -123,8 +153,7 @@ def compute_backtest_summary(players_list: list[dict], final_game_ids: set[str],
         yt = np.array([compute_fpts(pos, p["a"]) for p in sub], dtype=float)
         yl = np.array([compute_fpts(pos, p["l"]) for p in sub], dtype=float)
         yr = np.array([compute_fpts(pos, p["r"]) for p in sub], dtype=float)
-        pm_l = calc_error_metrics(yt, yl)
-        pm_r = calc_error_metrics(yt, yr)
+        fpts_summary = compare_series(yt, yl, yr)
 
         ht = np.array([p["a"][h_idx] for p in sub], dtype=float)
         hl = np.array([p["l"][h_idx] for p in sub], dtype=float)
@@ -132,16 +161,24 @@ def compute_backtest_summary(players_list: list[dict], final_game_ids: set[str],
         hm_l = calc_error_metrics(ht, hl)
         hm_r = calc_error_metrics(ht, hr)
 
+        stat_rows = []
+        for s_idx, stat_key in enumerate(STAT_COLS[pos]):
+            st_true = np.array([p["a"][s_idx] for p in sub], dtype=float)
+            st_l = np.array([p["l"][s_idx] for p in sub], dtype=float)
+            st_r = np.array([p["r"][s_idx] for p in sub], dtype=float)
+            stat_entry = {
+                "key": stat_key,
+                "label": STAT_LABELS.get(stat_key, stat_key),
+                **compare_series(st_true, st_l, st_r),
+            }
+            stat_rows.append(stat_entry)
+
         by_position[pos] = {
-            "n": len(sub),
-            "actualMean": pm_l["meanActual"],
-            "lstmMae": pm_l["mae"],
-            "rnnMae": pm_r["mae"],
-            "lstmR": pm_l["r"],
-            "rnnR": pm_r["r"],
+            **fpts_summary,
             "headlineStat": h_stat,
             "lstmHeadlineMae": hm_l["mae"],
             "rnnHeadlineMae": hm_r["mae"],
+            "stats": stat_rows,
         }
 
     # Injury audit across players in completed games
