@@ -1,0 +1,77 @@
+name: Weekly NFL Rollover & Backtest
+
+on:
+  schedule:
+    # Tuesday 9:00 AM EST (14:00 UTC; 10:00 AM EDT during daylight saving time)
+    - cron: "0 14 * * 2"
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "NFL Season (leave blank to auto-detect latest)"
+        required: false
+        type: string
+      completed_week:
+        description: "Completed week to backtest (leave blank to auto-detect)"
+        required: false
+        type: string
+      next_week:
+        description: "Next week to predict (leave blank for completed_week + 1)"
+        required: false
+        type: string
+      force:
+        description: "Force rerun even if outputs exist or games are partial"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-data-update
+  cancel-in-progress: false
+
+jobs:
+  weekly-rollover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies (CPU TensorFlow)
+        run: |
+          python -m pip install --upgrade pip
+          pip install nflreadpy polars pyarrow pandas numpy scikit-learn tensorflow-cpu keras
+
+      - name: Run weekly rollover & backtest
+        env:
+          INPUT_SEASON: ${{ github.event.inputs.season }}
+          INPUT_COMPLETED_WEEK: ${{ github.event.inputs.completed_week }}
+          INPUT_NEXT_WEEK: ${{ github.event.inputs.next_week }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS=""
+          if [ -n "$INPUT_SEASON" ]; then ARGS="$ARGS --season $INPUT_SEASON"; fi
+          if [ -n "$INPUT_COMPLETED_WEEK" ]; then ARGS="$ARGS --completed-week $INPUT_COMPLETED_WEEK"; fi
+          if [ -n "$INPUT_NEXT_WEEK" ]; then ARGS="$ARGS --next-week $INPUT_NEXT_WEEK"; fi
+          if [ "$INPUT_FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          python weekly_rollover.py $ARGS
+
+      - name: Commit and push updated outputs & site data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs/ docs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Automated weekly rollover: backtest & next week projections ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi

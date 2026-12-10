@@ -24,8 +24,11 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 nfl-stats-predictor/
 ├── FinalProject.ipynb         # Core model definitions, feature prep, defense & injury pipeline
 ├── run_week_predictions.py    # CLI runner to generate full-slate LSTM or SimpleRNN CSVs
+├── weekly_rollover.py         # Post-week backtest generator, next-week runner & site rebuilder
+├── update_injuries.py         # Incremental daily injury/roster diff & prediction updater
 ├── build_site.py              # Builds docs/data/week_<W>_<Y>.json + manifest.json from outputs/
 ├── requirements.txt           # Python dependencies
+├── .github/workflows/         # Scheduled GitHub Actions (weekly rollover & daily injury sync)
 ├── outputs/
 │   ├── week_12_2026/          # Week 12 LSTM, SimpleRNN (rnn/), and backtest CSV/MD outputs
 │   ├── week_13_2026/          # Week 13 LSTM, SimpleRNN (rnn/), and backtest CSV/MD outputs
@@ -82,6 +85,22 @@ python3 -m http.server --directory docs 8000
    git commit -m "Add 2026 Week 15 predictions"
    git push
    ```
+
+---
+
+## Automated Workflows (GitHub Actions)
+
+Two scheduled **GitHub Actions** workflows keep predictions, backtests, and the GitHub Pages site up to date automatically (using `GITHUB_TOKEN`, shared `nfl-data-update` concurrency lock, and auto-commits on changes):
+
+1. **Weekly Rollover & Backtest (`weekly-rollover.yml`) — Tuesdays at 9:00 AM EST (`0 14 * * 2` UTC):**
+   - Runs `python weekly_rollover.py`: checks whether every game in the latest predicted week has finalized scores and `nflreadpy` player stats.
+   - Generates the full positional + individual prop backtest CSV (`week_<W>_comparison.csv`) and markdown report (`week_<W>_<Y>_backtest_comparison.md`).
+   - Runs LSTM and SimpleRNN predictions for the next scheduled NFL week (`week + 1`) and rebuilds `docs/data/` via `build_site.py`.
+2. **Daily NFL Injury Sync (`daily-injury-sync.yml`) — Daily at 5:30 PM EST (`30 22 * * *` UTC):**
+   - Runs `python update_injuries.py`: compares live `nflreadpy` weekly roster and practice/injury statuses against current CSVs strictly for **unplayed games** (never overwriting already-finalized Thursday/Sunday games).
+   - Zeroes out newly ruled-out/IR players, rescales active status changes (`Limited`/`DNP`/`Questionable`), or re-predicts newly activated players (e.g., IR activations), logs changes to `injury_updates_log.json`, and refreshes `docs/data/`.
+
+Both workflows also support **`workflow_dispatch`** so you can trigger them manually anytime from the **Actions** tab on GitHub.
 
 ---
 
