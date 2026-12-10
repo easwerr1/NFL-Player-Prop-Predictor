@@ -11,9 +11,9 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_DEN_NYJ,DEN @ NYJ,Omar Cooper Jr.,WR,NYJ,DEN,True,Active,Ankle,1.0,receptions,Receptions,2.5,2.5,4.31,,1.84,1.81,72.4,0.984,OVER,0.8374,59.9,Strong Play,False,,,2026-12-10T05:45Z
 2026_14_KC_CIN,KC @ CIN,Emmett Johnson,RB,KC,CIN,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,31.5,38.5,63.87,187.16,33.19,32.37,102.8,0.975,OVER,0.8352,59.4,Strong Play,True,,,2026-12-08T23:23Z
 2026_14_MIN_NE,MIN @ NE,Tai Felton,WR,MIN,NE,False,Active,,1.0,receptions,Receptions,0.5,1.5,2.29,1.52,1.84,1.79,358.0,0.973,OVER,0.8347,59.4,Strong Play,True,,,2026-12-10T20:49Z
-2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,rushing_yards,Rushing Yards,43.5,44.5,28.53,,15.44,-14.97,-34.4,-0.97,UNDER,0.834,59.2,Strong Play,False,,,2026-12-10T21:22Z
 2026_14_ATL_CLE,ATL @ CLE,Bijan Robinson,RB,ATL,CLE,False,Active,,1.0,rushing_yards,Rushing Yards,92.5,82.5,66.44,85.12,28.45,-26.06,-28.2,-0.916,UNDER,0.8202,56.6,Strong Play,True,,,2026-12-10T20:53Z
-2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,carries,Carries,16.5,16.5,12.26,,4.71,-4.24,-25.7,-0.9,UNDER,0.8159,55.8,Strong Play,False,,,2026-12-08T13:25Z
+2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,rushing_yards,Rushing Yards,42.5,44.5,28.53,,15.44,-13.97,-32.9,-0.905,UNDER,0.8173,56.0,Strong Play,False,,,2026-12-11T02:12Z
+2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,carries,Carries,16.5,16.5,12.26,,4.71,-4.24,-25.7,-0.9,UNDER,0.8159,55.8,Strong Play,False,,,2026-12-11T02:15Z
 2026_14_ATL_CLE,ATL @ CLE,Bijan Robinson,RB,ATL,CLE,False,Active,,1.0,carries,Carries,21.5,19.5,17.31,17.32,4.71,-4.19,-19.5,-0.89,UNDER,0.8133,55.3,Strong Play,True,,,2026-12-10T20:53Z
 2026_14_LA_SF,LA @ SF,Tyler Higbee,TE,LA,SF,False,Active,,1.0,receptions,Receptions,2.5,2.5,3.88,2.4,1.56,1.38,55.2,0.885,OVER,0.8119,55.0,Strong Play,False,,,2026-12-08T06:01Z
 2026_14_DEN_NYJ,DEN @ NYJ,Omar Cooper Jr.,WR,NYJ,DEN,True,Active,Ankle,1.0,receiving_yards,Receiving Yards,28.5,29.5,54.45,,29.69,25.95,91.1,0.874,OVER,0.8089,54.4,Strong Play,False,,,2026-12-10T11:23Z
@@ -28,6 +28,7 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_LAC_LV,LAC @ LV,Brock Bowers,TE,LV,LAC,True,Active,,1.0,receptions,Receptions,5.5,5.5,4.37,4.94,1.56,-1.13,-20.5,-0.724,UNDER,0.7655,46.1,Strong Play,True,,,2026-12-09T04:00Z
 2026_14_LAC_LV,LAC @ LV,Ladd McConkey,WR,LAC,LV,False,Active,,1.0,receptions,Receptions,4.5,4.5,3.21,5.59,1.84,-1.29,-28.7,-0.701,UNDER,0.7583,44.8,Strong Play,False,,,2026-12-09T04:20Z
 2026_14_HOU_WAS,HOU @ WAS,Woody Marks,RB,HOU,WAS,False,Active,,1.0,carries,Carries,16.5,9.5,13.21,15.44,4.71,-3.29,-19.9,-0.699,UNDER,0.7577,44.7,Strong Play,True,,,2026-12-10T00:45Z
+2026_14_MIN_NE,MIN @ NE,Justin Jefferson,WR,MIN,NE,False,Active,,1.0,receptions,Receptions,7.5,6.5,6.23,9.11,1.84,-1.27,-16.9,-0.69,UNDER,0.7549,44.1,Strong Play,False,,,2026-12-10T23:21Z
 2026_14_DEN_NYJ,DEN @ NYJ,Mason Taylor,TE,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,19.5,19.5,33.1,11.55,19.77,13.6,69.7,0.688,OVER,0.7543,44.0,Strong Play,False,,,2026-12-09T06:08Z
 2026_14_LAC_LV,LAC @ LV,Omarion Hampton,RB,LAC,LV,False,Active,,1.0,carries,Carries,17.5,15.5,14.35,14.37,4.71,-3.15,-18.0,-0.669,UNDER,0.7483,42.9,Strong Play,True,,,2026-12-10T22:14Z
 2026_14_DEN_NYJ,DEN @ NYJ,Adonai Mitchell,WR,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,29.5,29.5,49.34,14.89,29.69,19.84,67.3,0.668,OVER,0.7479,42.8,Strong Play,False,,,2026-12-10T05:45Z
@@ -35,41 +36,39 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_IND_PHI,IND @ PHI,Anthony Gould,WR,IND,PHI,False,Active,,1.0,receptions,Receptions,2.5,2.5,1.27,3.08,1.84,-1.23,-49.2,-0.668,UNDER,0.7479,42.8,Strong Play,False,,,2026-12-10T18:12Z
 2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,0.8,,1.05,-0.7,-46.7,-0.667,UNDER,0.7476,42.7,Strong Play,False,,,2026-12-09T06:01Z
 2026_14_TEN_DET,TEN @ DET,Xavier Restrepo,WR,TEN,DET,False,Active,,1.0,receptions,Receptions,3.5,3.5,2.3,2.22,1.84,-1.2,-34.3,-0.652,UNDER,0.7428,41.8,Strong Play,True,,,2026-12-09T11:59Z
-2026_14_NYG_SEA,NYG @ SEA,Jaxon Smith-Njigba,WR,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,100.5,101.5,81.26,93.31,29.69,-19.24,-19.1,-0.648,UNDER,0.7415,41.6,Strong Play,True,,,2026-12-10T20:28Z
 2026_14_MIN_NE,MIN @ NE,Gavin Bartholomew,TE,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,4.5,6.5,17.2,1.67,19.77,12.7,282.2,0.642,OVER,0.7396,41.2,Strong Play,False,,,2026-12-10T22:38Z
 2026_14_MIN_NE,MIN @ NE,Gavin Bartholomew,TE,MIN,NE,False,Active,,1.0,receptions,Receptions,0.5,1.5,1.5,1.02,1.56,1.0,200.0,0.641,OVER,0.7392,41.1,Strong Play,True,,,2026-12-10T19:04Z
 2026_14_LA_SF,LA @ SF,George Kittle,TE,SF,LA,True,Active,,1.0,receptions,Receptions,3.5,3.5,4.49,4.26,1.56,0.99,28.3,0.635,OVER,0.7373,40.8,Strong Play,True,,,2026-12-08T03:45Z
 2026_14_HOU_WAS,HOU @ WAS,Jayden Daniels,QB,WAS,HOU,True,Limited,Ankle,0.88,passing_yards,Passing Yards,230.5,230.5,180.24,181.85,79.96,-50.26,-21.8,-0.629,UNDER,0.7353,40.4,Strong Play,True,,,2026-12-10T20:24Z
 2026_14_MIN_NE,MIN @ NE,Eli Raridon,TE,NE,MIN,True,Active,,1.0,receptions,Receptions,1.5,2.5,2.47,1.77,1.56,0.97,64.7,0.622,OVER,0.733,39.9,Strong Play,True,,,2026-12-10T18:17Z
-2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,passing_yards,Passing Yards,271.5,271.5,222.29,207.8,79.96,-49.21,-18.1,-0.615,UNDER,0.7307,39.5,Strong Play,True,,,2026-12-09T23:58Z
+2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,passing_yards,Passing Yards,271.5,271.5,222.29,207.8,79.96,-49.21,-18.1,-0.615,UNDER,0.7307,39.5,Strong Play,True,,,2026-12-11T01:13Z
+2026_14_MIN_NE,MIN @ NE,Tai Felton,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,5.5,13.5,23.75,9.83,29.69,18.25,331.8,0.615,OVER,0.7307,39.5,Strong Play,True,,,2026-12-11T00:35Z
+2026_14_NYG_SEA,NYG @ SEA,Jaxon Smith-Njigba,WR,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,99.5,101.5,81.26,93.31,29.69,-18.24,-18.3,-0.614,UNDER,0.7304,39.4,Strong Play,True,,,2026-12-10T21:49Z
 2026_14_TB_BAL,TB @ BAL,Derrick Henry,RB,BAL,TB,True,Active,,1.0,receptions,Receptions,2.5,1.5,1.65,1.7,1.43,-0.85,-34.0,-0.594,UNDER,0.7237,38.2,Strong Play,True,,,2026-12-09T23:09Z
-2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,passing_yards,Passing Yards,245.5,243.5,198.21,217.34,79.96,-47.29,-19.3,-0.591,UNDER,0.7227,38.0,Strong Play,True,,,2026-12-10T21:29Z
 2026_14_HOU_WAS,HOU @ WAS,Jayden Daniels,QB,WAS,HOU,True,Limited,Ankle,0.88,passing_tds,Passing TDs,1.5,1.5,0.88,0.53,1.05,-0.62,-41.3,-0.59,UNDER,0.7224,37.9,Strong Play,True,,,2026-12-10T01:10Z
 2026_14_NO_CAR,NO @ CAR,Audric Estime,RB,NO,CAR,False,Active,,1.0,rushing_yards,Rushing Yards,37.5,40.5,54.15,56.0,28.45,16.65,44.4,0.585,OVER,0.7207,37.6,Strong Play,True,,,2026-12-10T07:05Z
 2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,receptions,Receptions,3.5,2.5,2.67,2.04,1.43,-0.83,-23.7,-0.58,UNDER,0.719,37.3,Strong Play,True,,,2026-12-09T11:21Z
+2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,passing_yards,Passing Yards,244.5,243.5,198.21,217.34,79.96,-46.29,-18.9,-0.579,UNDER,0.7187,37.2,Strong Play,True,,,2026-12-11T00:56Z
+2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,scrimmage_yards,Rush + Rec Yards,79.5,78.5,60.34,,33.19,-19.16,-24.1,-0.577,UNDER,0.718,37.1,Strong Play,False,,,2026-12-11T02:11Z
 2026_14_TB_BAL,TB @ BAL,Mark Andrews,TE,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,24.5,24.5,35.87,28.02,19.77,11.37,46.4,0.575,OVER,0.7174,37.0,Strong Play,True,,,2026-12-10T20:27Z
 2026_14_HOU_WAS,HOU @ WAS,Jayden Daniels,QB,WAS,HOU,True,Limited,Ankle,0.88,completions,Completions,20.5,20.5,16.55,16.27,6.94,-3.95,-19.3,-0.569,UNDER,0.7153,36.6,Strong Play,True,,,2026-12-10T01:10Z
-2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,0.5,0.5,9.27,,15.44,8.77,1754.0,0.568,OVER,0.715,36.5,Strong Play,False,,,2026-12-11T00:17Z
 2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,completions,Completions,24.5,25.5,20.6,20.4,6.94,-3.9,-15.9,-0.562,UNDER,0.7129,36.1,Strong Play,True,,,2026-12-08T19:05Z
 2026_14_LAC_LV,LAC @ LV,David Njoku,TE,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,19.5,18.5,30.58,13.19,19.77,11.08,56.8,0.56,OVER,0.7123,36.0,Strong Play,False,,,2026-12-10T01:54Z
 2026_14_MIN_NE,MIN @ NE,Mack Hollins,WR,NE,MIN,True,Active,,1.0,receptions,Receptions,2.5,2.5,3.52,2.63,1.84,1.02,40.8,0.554,OVER,0.7102,35.6,Strong Play,True,,,2026-12-10T22:11Z
 2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,passing_tds,Passing TDs,0.5,0.5,1.08,,1.05,0.58,116.0,0.552,OVER,0.7095,35.5,Strong Play,False,,,2026-12-09T03:29Z
 2026_14_NYG_SEA,NYG @ SEA,AJ Barner,TE,SEA,NYG,True,Active,,1.0,receptions,Receptions,2.5,2.5,3.36,2.75,1.56,0.86,34.4,0.551,OVER,0.7092,35.4,Strong Play,True,,,2026-12-09T04:26Z
-2026_14_ATL_CLE,ATL @ CLE,Kyle Pitts Sr.,TE,ATL,CLE,False,Limited,Foot,0.88,receiving_yards,Receiving Yards,22.5,27.5,33.35,25.35,19.77,10.85,48.2,0.549,OVER,0.7085,35.3,Strong Play,True,,,2026-12-10T23:25Z
 2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,completions,Completions,19.5,19.5,15.69,,6.94,-3.81,-19.5,-0.549,UNDER,0.7085,35.3,Strong Play,False,,,2026-12-09T08:42Z
 2026_14_NO_CAR,NO @ CAR,Chris Olave,WR,NO,CAR,False,Active,,1.0,receptions,Receptions,5.5,4.5,4.49,6.08,1.84,-1.01,-18.4,-0.549,UNDER,0.7085,35.3,Strong Play,False,,,2026-12-09T19:49Z
-2026_14_MIN_NE,MIN @ NE,Tai Felton,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,7.5,13.5,23.75,9.83,29.69,16.25,216.7,0.547,OVER,0.7078,35.1,Strong Play,True,,,2026-12-11T00:18Z
 2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,receptions,Receptions,3.5,3.5,2.72,5.45,1.43,-0.78,-22.3,-0.545,UNDER,0.7071,35.0,Strong Play,False,,,2026-12-09T05:51Z
 2026_14_BUF_GB,BUF @ GB,Ty Johnson,RB,BUF,GB,False,Active,,1.0,receptions,Receptions,2.5,2.5,1.72,2.29,1.43,-0.78,-31.2,-0.545,UNDER,0.7071,35.0,Strong Play,True,,,2026-12-10T02:20Z
 2026_14_TB_BAL,TB @ BAL,Emeka Egbuka,WR,TB,BAL,False,Active,,1.0,receptions,Receptions,3.5,3.5,4.5,4.62,1.84,1.0,28.6,0.543,OVER,0.7064,34.9,Strong Play,True,,,2026-12-09T06:08Z
-2026_14_BUF_GB,BUF @ GB,Dawson Knox,TE,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,9.5,21.14,15.29,19.77,10.64,101.3,0.538,OVER,0.7047,34.5,Strong Play,True,,,2026-12-10T12:50Z
+2026_14_BUF_GB,BUF @ GB,Dawson Knox,TE,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,9.5,21.14,15.29,19.77,10.64,101.3,0.538,OVER,0.7047,34.5,Strong Play,True,,,2026-12-11T02:18Z
 2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,0.94,,1.05,-0.56,-37.3,-0.533,UNDER,0.703,34.2,Strong Play,False,,,2026-12-09T03:44Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,passing_tds,Passing TDs,0.5,0.5,1.06,1.26,1.05,0.56,112.0,0.533,OVER,0.703,34.2,Strong Play,True,,,2026-12-09T01:22Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,passing_yards,Passing Yards,227.5,236.5,269.83,282.75,79.96,42.33,18.6,0.529,OVER,0.7016,33.9,Strong Play,True,,,2026-12-10T22:57Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,2.05,1.03,1.05,0.55,36.7,0.524,OVER,0.6999,33.6,Strong Play,False,,,2026-12-08T03:45Z
-2026_14_NO_CAR,NO @ CAR,Devaughn Vele,WR,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,29.5,28.5,45.01,36.96,29.69,15.51,52.6,0.522,OVER,0.6992,33.5,Strong Play,True,,,2026-12-10T13:44Z
 2026_14_PIT_JAX,PIT @ JAX,Darnell Washington,TE,PIT,JAX,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.31,1.92,1.56,0.81,54.0,0.519,OVER,0.6981,33.3,Strong Play,True,,,2026-12-09T01:23Z
-2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,scrimmage_yards,Rush + Rec Yards,77.5,78.5,60.34,,33.19,-17.16,-22.1,-0.517,UNDER,0.6974,33.1,Strong Play,False,,,2026-12-10T23:46Z
+2026_14_LAC_LV,LAC @ LV,Ladd McConkey,WR,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,57.5,52.5,42.14,105.24,29.69,-15.36,-26.7,-0.517,UNDER,0.6974,33.1,Strong Play,False,,,2026-12-11T02:22Z
 2026_14_IND_PHI,IND @ PHI,Tyler Warren,TE,IND,PHI,False,Active,,1.0,receiving_yards,Receiving Yards,40.5,40.5,50.71,20.46,19.77,10.21,25.2,0.516,OVER,0.6971,33.1,Strong Play,False,,,2026-12-10T19:17Z
 2026_14_PIT_JAX,PIT @ JAX,Darnell Washington,TE,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,11.5,21.7,17.89,19.77,10.2,88.7,0.516,OVER,0.6971,33.1,Strong Play,True,,,2026-12-09T03:04Z
 2026_14_KC_CIN,KC @ CIN,Xavier Worthy,WR,KC,CIN,False,Active,,1.0,receptions,Receptions,1.5,2.5,2.45,2.13,1.84,0.95,63.3,0.516,OVER,0.6971,33.1,Strong Play,True,,,2026-12-08T20:18Z
@@ -78,21 +77,26 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_DEN_NYJ,DEN @ NYJ,Kenyon Sadiq,TE,NYJ,DEN,True,Active,,1.0,receptions,Receptions,2.5,1.5,1.7,1.39,1.56,-0.8,-32.0,-0.513,UNDER,0.696,32.9,Strong Play,True,,,2026-12-10T17:02Z
 2026_14_KC_CIN,KC @ CIN,Rashee Rice,WR,KC,CIN,False,Active,Knee,1.0,receptions,Receptions,3.5,3.5,4.44,4.19,1.84,0.94,26.9,0.511,OVER,0.6953,32.7,Strong Play,True,,,2026-12-08T08:36Z
 2026_14_NO_CAR,NO @ CAR,Tommy Tremble,TE,CAR,NO,True,Active,Knee,1.0,receiving_yards,Receiving Yards,17.5,18.5,27.46,28.88,19.77,9.96,56.9,0.504,OVER,0.6929,32.3,Strong Play,True,,,2026-12-09T19:49Z
-2026_14_MIN_NE,MIN @ NE,Justin Jefferson,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,87.5,77.5,72.68,90.53,29.69,-14.82,-16.9,-0.499,UNDER,0.6911,31.9,Strong Play,False,,,2026-12-10T23:14Z
+2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,1.5,0.5,9.27,,15.44,7.77,518.0,0.503,OVER,0.6925,32.2,Strong Play,False,,,2026-12-11T02:01Z
+2026_14_MIN_NE,MIN @ NE,Justin Jefferson,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,87.5,77.5,72.68,90.53,29.69,-14.82,-16.9,-0.499,UNDER,0.6911,31.9,Strong Play,False,,,2026-12-11T00:56Z
+2026_14_ATL_CLE,ATL @ CLE,Kyle Pitts Sr.,TE,ATL,CLE,False,Limited,Foot,0.88,receiving_yards,Receiving Yards,23.5,27.5,33.35,25.35,19.77,9.85,41.9,0.498,OVER,0.6908,31.9,Strong Play,True,,,2026-12-10T20:20Z
 2026_14_TEN_DET,TEN @ DET,Jared Goff,QB,DET,TEN,True,Active,,1.0,rushing_yards,Rushing Yards,1.5,2.5,9.21,,15.44,7.71,514.0,0.499,OVER,0.6911,31.9,Strong Play,False,,,2026-12-09T19:33Z
+2026_14_BUF_GB,BUF @ GB,Matthew Golden,WR,GB,BUF,True,Limited,Ankle,0.88,receptions,Receptions,5.5,5.5,4.59,4.93,1.84,-0.91,-16.5,-0.495,UNDER,0.6897,31.7,Strong Play,True,,,2026-12-10T22:18Z
 2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,passing_tds,Passing TDs,0.5,0.5,1.02,0.69,1.05,0.52,104.0,0.495,OVER,0.6897,31.7,Strong Play,True,,,2026-12-09T05:44Z
+2026_14_MIN_NE,MIN @ NE,DeMario Douglas,WR,NE,MIN,True,Active,Ankle,1.0,receiving_yards,Receiving Yards,24.5,30.5,39.05,37.33,29.69,14.55,59.4,0.49,OVER,0.6879,31.3,Strong Play,True,,,2026-12-11T00:34Z
+2026_14_NO_CAR,NO @ CAR,Devaughn Vele,WR,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,30.5,28.5,45.01,36.96,29.69,14.51,47.6,0.489,OVER,0.6876,31.3,Strong Play,True,,,2026-12-11T01:36Z
 2026_14_MIN_NE,MIN @ NE,DeMario Douglas,WR,NE,MIN,True,Active,Ankle,1.0,receptions,Receptions,2.5,3.5,3.4,2.94,1.84,0.9,36.0,0.489,OVER,0.6876,31.3,Strong Play,True,,,2026-12-09T21:50Z
-2026_14_PIT_JAX,PIT @ JAX,Germie Bernard,WR,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,18.5,20.5,32.91,20.41,29.69,14.41,77.9,0.485,OVER,0.6862,31.0,Strong Play,True,,,2026-12-11T00:24Z
-2026_14_LAC_LV,LAC @ LV,Ladd McConkey,WR,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,56.5,52.5,42.14,105.24,29.69,-14.36,-25.4,-0.484,UNDER,0.6858,30.9,Strong Play,False,,,2026-12-10T21:56Z
 2026_14_LA_SF,LA @ SF,Max Klare,TE,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,6.5,20.06,,19.77,9.56,91.0,0.484,OVER,0.6858,30.9,Strong Play,False,,,2026-12-09T06:32Z
-2026_14_MIN_NE,MIN @ NE,Mack Hollins,WR,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,30.5,23.5,44.75,24.14,29.69,14.25,46.7,0.48,OVER,0.6844,30.7,Strong Play,False,,,2026-12-10T11:28Z
-2026_14_KC_CIN,KC @ CIN,Josh Downs,WR,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,47.5,44.5,33.3,48.07,29.69,-14.2,-29.9,-0.478,UNDER,0.6837,30.5,Strong Play,False,,,2026-12-09T00:45Z
+2026_14_MIN_NE,MIN @ NE,Mack Hollins,WR,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,30.5,23.5,44.75,24.14,29.69,14.25,46.7,0.48,OVER,0.6844,30.7,Strong Play,False,,,2026-12-11T00:35Z
+2026_14_KC_CIN,KC @ CIN,Josh Downs,WR,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,47.5,44.5,33.3,48.07,29.69,-14.2,-29.9,-0.478,UNDER,0.6837,30.5,Strong Play,False,,,2026-12-11T00:21Z
 2026_14_LA_SF,LA @ SF,Xavier Smith,WR,LA,SF,False,Active,,1.0,receptions,Receptions,0.5,0.5,1.38,0.3,1.84,0.88,176.0,0.478,OVER,0.6837,30.5,Strong Play,False,,,2026-12-08T06:01Z
 2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,receptions,Receptions,2.5,3.5,3.18,7.55,1.43,0.68,27.2,0.476,OVER,0.683,30.4,Strong Play,True,,,2026-12-09T19:22Z
 2026_14_KC_CIN,KC @ CIN,Xavier Worthy,WR,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,19.5,20.5,33.56,22.2,29.69,14.06,72.1,0.474,OVER,0.6823,30.3,Strong Play,True,,,2026-12-09T01:56Z
-2026_14_CHI_MIA,CHI @ MIA,Kyle Monangai,RB,CHI,MIA,False,Active,,1.0,rushing_yards,Rushing Yards,49.5,43.5,62.98,24.23,28.45,13.48,27.2,0.474,OVER,0.6823,30.3,Strong Play,False,,,2026-12-11T00:08Z
+2026_14_CHI_MIA,CHI @ MIA,Kyle Monangai,RB,CHI,MIA,False,Active,,1.0,rushing_yards,Rushing Yards,49.5,43.5,62.98,24.23,28.45,13.48,27.2,0.474,OVER,0.6823,30.3,Strong Play,False,,,2026-12-11T01:15Z
 2026_14_ATL_CLE,ATL @ CLE,Kyle Pitts Sr.,TE,ATL,CLE,False,Limited,Foot,0.88,receptions,Receptions,2.5,3.5,3.24,3.12,1.56,0.74,29.6,0.474,OVER,0.6823,30.3,Strong Play,True,,,2026-12-10T23:25Z
 2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,6.5,6.5,14.58,11.5,17.09,8.08,124.3,0.473,OVER,0.6819,30.2,Strong Play,True,,,2026-12-10T02:20Z
+2026_14_PIT_JAX,PIT @ JAX,DK Metcalf,WR,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,39.5,40.5,53.46,35.17,29.69,13.96,35.3,0.47,OVER,0.6808,30.0,Strong Play,False,,,2026-12-11T01:44Z
+2026_14_BUF_GB,BUF @ GB,Matthew Golden,WR,GB,BUF,True,Limited,Ankle,0.88,receiving_yards,Receiving Yards,70.5,70.5,56.64,80.37,29.69,-13.86,-19.7,-0.467,UNDER,0.6798,29.8,Strong Play,False,,,2026-12-11T02:15Z
 2026_14_CHI_MIA,CHI @ MIA,Sam Roush,TE,CHI,MIA,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.23,4.28,1.56,0.73,48.7,0.468,OVER,0.6801,29.8,Strong Play,True,,,2026-12-10T03:54Z
 2026_14_TEN_DET,TEN @ DET,Sam LaPorta,TE,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,41.5,40.5,50.71,40.72,19.77,9.21,22.2,0.466,OVER,0.6794,29.7,Strong Play,False,,,2026-12-10T18:28Z
 2026_14_LAC_LV,LAC @ LV,Tre Tucker,WR,LV,LAC,True,Active,,1.0,receiving_yards,Receiving Yards,30.5,30.5,44.26,34.46,29.69,13.76,45.1,0.463,OVER,0.6783,29.5,Strong Play,True,,,2026-12-10T12:01Z
@@ -101,7 +105,7 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_DEN_NYJ,DEN @ NYJ,Garrett Wilson,WR,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,49.5,47.5,63.08,65.6,29.69,13.58,27.4,0.457,OVER,0.6762,29.1,Strong Play,True,,,2026-12-09T20:42Z
 2026_14_TEN_DET,TEN @ DET,Jared Goff,QB,DET,TEN,True,Active,,1.0,passing_tds,Passing TDs,2.5,2.5,2.02,2.23,1.05,-0.48,-19.2,-0.457,UNDER,0.6762,29.1,Strong Play,True,,,2026-12-08T22:22Z
 2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,passing_interceptions,Interceptions,0.5,0.5,0.87,0.06,0.81,0.37,74.0,0.457,OVER,0.6762,29.1,Strong Play,False,,,2026-12-07T07:35Z
-2026_14_MIN_NE,MIN @ NE,DeMario Douglas,WR,NE,MIN,True,Active,Ankle,1.0,receiving_yards,Receiving Yards,25.5,30.5,39.05,37.33,29.69,13.55,53.1,0.456,OVER,0.6758,29.0,Strong Play,True,,,2026-12-10T18:39Z
+2026_14_PIT_JAX,PIT @ JAX,Germie Bernard,WR,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,19.5,20.5,32.91,20.41,29.69,13.41,68.8,0.452,OVER,0.6744,28.7,Strong Play,True,,,2026-12-11T01:34Z
 2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,attempts,Pass Attempts,27.5,27.5,22.94,,10.14,-4.56,-16.6,-0.45,UNDER,0.6736,28.6,Strong Play,False,,,2026-12-10T05:45Z
 2026_14_CHI_MIA,CHI @ MIA,Stephen Carlson,TE,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,12.5,20.36,,19.77,8.86,77.0,0.448,OVER,0.6729,28.5,Strong Play,False,,,2026-12-10T15:27Z
 2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.03,2.42,1.05,-0.47,-31.3,-0.448,UNDER,0.6729,28.5,Strong Play,False,,,2026-12-09T03:32Z
@@ -111,109 +115,111 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_HOU_WAS,HOU @ WAS,Jayden Daniels,QB,WAS,HOU,True,Limited,Ankle,0.88,rushing_yards,Rushing Yards,25.5,27.5,18.67,,15.44,-6.83,-26.8,-0.442,UNDER,0.6708,28.1,Strong Play,False,,,2026-12-10T19:11Z
 2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,receptions,Receptions,1.5,1.5,2.13,1.69,1.43,0.63,42.0,0.441,OVER,0.6704,28.0,Strong Play,True,,,2026-12-09T06:04Z
 2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,receptions,Receptions,2.5,2.5,3.13,2.84,1.43,0.63,25.2,0.441,OVER,0.6704,28.0,Strong Play,True,,,2026-12-08T08:36Z
-2026_14_PIT_JAX,PIT @ JAX,DK Metcalf,WR,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,40.5,40.5,53.46,35.17,29.69,12.96,32.0,0.437,OVER,0.6689,27.7,Strong Play,False,,,2026-12-11T00:24Z
 2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,attempts,Pass Attempts,32.5,32.5,28.07,31.06,10.14,-4.43,-13.6,-0.437,UNDER,0.6689,27.7,Strong Play,True,,,2026-12-09T05:44Z
 2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,carries,Carries,17.5,17.5,15.45,14.27,4.71,-2.05,-11.7,-0.435,UNDER,0.6682,27.6,Strong Play,True,,,2026-12-09T04:26Z
 2026_14_CHI_MIA,CHI @ MIA,Stephen Carlson,TE,CHI,MIA,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.18,,1.56,0.68,45.3,0.436,OVER,0.6686,27.6,Strong Play,False,,,2026-12-10T04:06Z
 2026_14_TEN_DET,TEN @ DET,Sam LaPorta,TE,DET,TEN,True,Active,,1.0,receptions,Receptions,3.5,3.5,4.18,2.95,1.56,0.68,19.4,0.436,OVER,0.6686,27.6,Strong Play,False,,,2026-12-08T22:49Z
 2026_14_IND_PHI,IND @ PHI,Tyler Warren,TE,IND,PHI,False,Active,,1.0,receptions,Receptions,4.5,4.5,5.18,3.07,1.56,0.68,15.1,0.436,OVER,0.6686,27.6,Strong Play,False,,,2026-12-10T19:12Z
-2026_14_BUF_GB,BUF @ GB,Matthew Golden,WR,GB,BUF,True,Limited,Ankle,0.88,receiving_yards,Receiving Yards,69.5,70.5,56.64,80.37,29.69,-12.86,-18.5,-0.433,UNDER,0.6675,27.4,Strong Play,False,,,2026-12-10T02:36Z
 2026_14_MIN_NE,MIN @ NE,Jordan Addison,WR,MIN,NE,False,Active,Thumb,1.0,receptions,Receptions,3.5,3.5,2.71,1.93,1.84,-0.79,-22.6,-0.429,UNDER,0.666,27.1,Strong Play,True,,,2026-12-09T15:34Z
 2026_14_LA_SF,LA @ SF,CJ Daniels,WR,LA,SF,False,Active,,1.0,receptions,Receptions,0.5,0.5,1.29,,1.84,0.79,158.0,0.429,OVER,0.666,27.1,Strong Play,False,,,2026-12-08T06:01Z
 2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,passing_tds,Passing TDs,0.5,0.5,0.95,1.56,1.05,0.45,90.0,0.429,OVER,0.666,27.1,Strong Play,True,,,2026-12-07T07:34Z
+2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,rushing_yards,Rushing Yards,18.5,21.5,11.91,,15.44,-6.59,-35.6,-0.427,UNDER,0.6653,27.0,Strong Play,False,,,2026-12-10T23:20Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,completions,Completions,19.5,19.5,22.46,24.2,6.94,2.96,15.2,0.427,OVER,0.6653,27.0,Strong Play,True,,,2026-12-08T19:23Z
 2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,carries,Carries,9.5,9.5,7.5,11.45,4.71,-2.0,-21.1,-0.425,UNDER,0.6646,26.9,Strong Play,False,,,2026-12-08T21:11Z
 2026_14_KC_CIN,KC @ CIN,Chase Brown,RB,CIN,KC,True,Active,,1.0,rushing_yards,Rushing Yards,29.5,31.5,41.51,27.01,28.45,12.01,40.7,0.422,OVER,0.6635,26.7,Strong Play,False,,,2026-12-10T00:05Z
-2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,rushing_yards,Rushing Yards,0.5,1.5,7.02,,15.44,6.52,1304.0,0.422,OVER,0.6635,26.7,Strong Play,False,,,2026-12-10T20:19Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,passing_interceptions,Interceptions,0.5,0.5,0.84,0.45,0.81,0.34,68.0,0.42,OVER,0.6628,26.5,Strong Play,False,,,2026-12-08T06:01Z
 2026_14_IND_PHI,IND @ PHI,Makai Lemon,WR,PHI,IND,True,Active,,1.0,receptions,Receptions,3.5,3.5,4.27,4.07,1.84,0.77,22.0,0.418,OVER,0.662,26.4,Strong Play,True,,,2026-12-09T08:42Z
+2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,rushing_yards,Rushing Yards,7.5,9.5,13.89,,15.44,6.39,85.2,0.414,OVER,0.6606,26.1,Strong Play,False,,,2026-12-11T01:13Z
 2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,carries,Carries,12.5,12.5,10.55,10.56,4.71,-1.95,-15.6,-0.414,UNDER,0.6606,26.1,Strong Play,True,,,2026-12-07T07:33Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,passing_yards,Passing Yards,202.5,201.5,235.45,215.89,79.96,32.95,16.3,0.412,OVER,0.6598,26.0,Strong Play,True,,,2026-12-09T17:38Z
 2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,rushing_yards,Rushing Yards,56.5,56.5,44.79,,28.45,-11.71,-20.7,-0.412,UNDER,0.6598,26.0,Strong Play,False,,,2026-12-10T02:38Z
 2026_14_NO_CAR,NO @ CAR,Noah Fant,TE,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,12.5,12.5,20.63,7.46,19.77,8.13,65.0,0.411,OVER,0.6595,25.9,Strong Play,False,,,2026-12-09T18:00Z
+2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,rushing_yards,Rushing Yards,76.5,71.5,64.87,77.01,28.45,-11.63,-15.2,-0.409,UNDER,0.6587,25.8,Strong Play,False,,,2026-12-11T02:28Z
 2026_14_TEN_DET,TEN @ DET,Gunnar Helm,TE,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,20.5,28.61,22.9,19.77,8.11,39.6,0.41,OVER,0.6591,25.8,Strong Play,True,,,2026-12-10T05:14Z
+2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,24.5,21.5,17.49,24.76,17.09,-7.01,-28.6,-0.41,UNDER,0.6591,25.8,Strong Play,False,,,2026-12-11T02:14Z
 2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,passing_tds,Passing TDs,1.5,1.5,1.07,,1.05,-0.43,-28.7,-0.41,UNDER,0.6591,25.8,Strong Play,False,,,2026-12-09T08:42Z
 2026_14_NO_CAR,NO @ CAR,Tetairoa McMillan,WR,CAR,NO,True,Active,,1.0,receptions,Receptions,5.5,4.5,4.75,3.73,1.84,-0.75,-13.6,-0.408,UNDER,0.6584,25.7,Strong Play,True,,,2026-12-10T05:47Z
-2026_14_DEN_NYJ,DEN @ NYJ,Courtland Sutton,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,24.5,32.56,32.34,29.69,12.06,58.8,0.406,OVER,0.6576,25.5,Strong Play,True,,,2026-12-10T22:23Z
+2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,passing_yards,Passing Yards,200.5,217.5,233.05,208.62,79.96,32.55,16.2,0.407,OVER,0.658,25.6,Strong Play,True,,,2026-12-10T22:27Z
 2026_14_CHI_MIA,CHI @ MIA,Kyle Monangai,RB,CHI,MIA,False,Active,,1.0,carries,Carries,11.5,10.5,13.41,10.45,4.71,1.91,16.6,0.406,OVER,0.6576,25.5,Strong Play,False,,,2026-12-10T05:27Z
 2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,rushing_yards,Rushing Yards,81.5,78.5,70.01,74.37,28.45,-11.49,-14.1,-0.404,UNDER,0.6569,25.4,Strong Play,True,,,2026-12-08T20:23Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,rushing_yards,Rushing Yards,0.5,0.5,6.74,,15.44,6.24,1248.0,0.404,OVER,0.6569,25.4,Strong Play,False,,,2026-12-08T06:01Z
 2026_14_HOU_WAS,HOU @ WAS,Chig Okonkwo,TE,WAS,HOU,True,Active,,1.0,receptions,Receptions,3.5,4.5,4.13,4.99,1.56,0.63,18.0,0.404,OVER,0.6569,25.4,Strong Play,True,,,2026-12-10T16:07Z
 2026_14_PIT_JAX,PIT @ JAX,Pat Freiermuth,TE,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,19.5,28.47,30.05,19.77,7.97,38.9,0.403,OVER,0.6565,25.3,Strong Play,True,,,2026-12-09T20:15Z
-2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,1.5,1.5,8.36,1.72,17.09,6.86,457.3,0.401,OVER,0.6558,25.2,Strong Play,True,,,2026-12-11T00:16Z
+2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,1.5,1.5,8.36,1.72,17.09,6.86,457.3,0.401,OVER,0.6558,25.2,Strong Play,True,,,2026-12-11T02:35Z
 2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,carries,Carries,12.5,14.5,10.61,8.73,4.71,-1.89,-15.1,-0.401,UNDER,0.6558,25.2,Strong Play,True,,,2026-12-09T17:33Z
 2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,receptions,Receptions,2.5,2.5,3.07,2.83,1.43,0.57,22.8,0.399,OVER,0.6551,25.1,Strong Play,True,,,2026-12-09T08:21Z
+2026_14_TEN_DET,TEN @ DET,Daniel Bellinger,TE,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,8.5,10.5,16.36,14.68,19.77,7.86,92.5,0.398,OVER,0.6547,25.0,Strong Play,True,,,2026-12-10T19:59Z
 2026_14_LAC_LV,LAC @ LV,Brock Bowers,TE,LV,LAC,True,Active,,1.0,receiving_yards,Receiving Yards,63.5,58.5,55.64,61.34,19.77,-7.86,-12.4,-0.398,UNDER,0.6547,25.0,Strong Play,True,,,2026-12-10T02:38Z
-2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,passing_yards,Passing Yards,201.5,217.5,233.05,208.62,79.96,31.55,15.7,0.395,OVER,0.6536,24.8,Strong Play,True,,,2026-12-10T22:26Z
-2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,rushing_yards,Rushing Yards,73.5,72.5,62.23,74.42,28.45,-11.27,-15.3,-0.396,UNDER,0.6539,24.8,Strong Play,False,,,2026-12-09T07:32Z
 2026_14_CHI_MIA,CHI @ MIA,Sam Roush,TE,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,12.5,13.5,20.26,36.91,19.77,7.76,62.1,0.393,OVER,0.6528,24.6,Strong Play,True,,,2026-12-10T21:05Z
+2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,completions,Completions,20.5,21.5,23.23,20.91,6.94,2.73,13.3,0.393,OVER,0.6528,24.6,Strong Play,True,,,2026-12-10T16:12Z
 2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,receptions,Receptions,1.5,1.5,0.94,3.29,1.43,-0.56,-37.3,-0.392,UNDER,0.6525,24.6,Strong Play,False,,,2026-12-08T20:41Z
 2026_14_KC_CIN,KC @ CIN,Chase Brown,RB,CIN,KC,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,52.5,58.5,65.48,44.48,33.19,12.98,24.7,0.391,OVER,0.6521,24.5,Strong Play,False,,,2026-12-10T04:05Z
-2026_14_TB_BAL,TB @ BAL,Ted Hurst III,WR,TB,BAL,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.21,1.6,1.84,0.71,47.3,0.386,OVER,0.6503,24.1,Strong Play,True,,,2026-12-10T20:27Z
 2026_14_LA_SF,LA @ SF,Max Klare,TE,LA,SF,False,Active,,1.0,receptions,Receptions,1.5,0.5,2.1,,1.56,0.6,40.0,0.385,OVER,0.6499,24.1,Strong Play,False,,,2026-12-08T16:19Z
 2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,receptions,Receptions,3.5,3.5,2.95,3.87,1.43,-0.55,-15.7,-0.385,UNDER,0.6499,24.1,Strong Play,False,,,2026-12-08T22:51Z
 2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,carries,Carries,20.5,20.5,18.7,25.57,4.71,-1.8,-8.8,-0.382,UNDER,0.6488,23.9,Strong Play,False,,,2026-12-08T13:26Z
 2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.81,0.52,0.81,0.31,62.0,0.383,OVER,0.6491,23.9,Strong Play,True,,,2026-12-09T23:02Z
 2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,12.5,11.5,19.0,8.08,17.09,6.5,52.0,0.38,OVER,0.648,23.7,Strong Play,False,,,2026-12-10T23:00Z
 2026_14_IND_PHI,IND @ PHI,Saquon Barkley,RB,PHI,IND,True,Active,Neck,1.0,receptions,Receptions,1.5,1.5,0.96,0.61,1.43,-0.54,-36.0,-0.378,UNDER,0.6473,23.6,Strong Play,True,,,2026-12-09T08:42Z
+2026_14_BUF_GB,BUF @ GB,Dalton Kincaid,TE,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,37.5,36.5,30.09,31.66,19.77,-7.41,-19.8,-0.375,UNDER,0.6462,23.4,Strong Play,True,,,2026-12-10T12:50Z
+2026_14_DEN_NYJ,DEN @ NYJ,Courtland Sutton,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,21.5,24.5,32.56,32.34,29.69,11.06,51.4,0.373,OVER,0.6454,23.2,Strong Play,True,,,2026-12-10T22:23Z
 2026_14_CHI_MIA,CHI @ MIA,Rome Odunze,WR,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,51.5,55.5,62.55,65.61,29.69,11.05,21.5,0.372,OVER,0.6451,23.2,Strong Play,True,,,2026-12-10T22:33Z
+2026_14_KC_CIN,KC @ CIN,Mike Gesicki,TE,CIN,KC,True,Active,,1.0,receptions,Receptions,1.5,2.5,2.08,2.37,1.56,0.58,38.7,0.372,OVER,0.6451,23.2,Strong Play,True,,,2026-12-11T01:13Z
 2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.11,1.2,1.05,-0.39,-26.0,-0.371,UNDER,0.6447,23.1,Strong Play,True,,,2026-12-09T05:49Z
 2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,7.5,7.5,13.83,9.86,17.09,6.33,84.4,0.37,OVER,0.6443,23.0,Strong Play,True,,,2026-12-09T06:05Z
 2026_14_KC_CIN,KC @ CIN,Andrei Iosivas,WR,CIN,KC,True,Active,,1.0,receptions,Receptions,1.5,1.5,2.18,,1.84,0.68,45.3,0.37,OVER,0.6443,23.0,Strong Play,False,,,2026-12-09T02:08Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.8,1.37,0.81,0.3,60.0,0.37,OVER,0.6443,23.0,Strong Play,True,,,2026-12-08T03:45Z
-2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,rushing_yards,Rushing Yards,86.5,81.5,96.99,135.38,28.45,10.49,12.1,0.369,OVER,0.6439,22.9,Strong Play,True,,,2026-12-10T19:53Z
-2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,84.5,84.5,72.38,71.72,33.19,-12.12,-14.3,-0.365,UNDER,0.6424,22.6,Strong Play,True,,,2026-12-10T23:47Z
-2026_14_BUF_GB,BUF @ GB,DJ Moore,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,51.5,52.5,62.28,74.5,29.69,10.78,20.9,0.363,OVER,0.6417,22.5,Strong Play,True,,,2026-12-10T12:52Z
+2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,99.5,95.5,87.48,104.89,33.19,-12.02,-12.1,-0.362,UNDER,0.6413,22.4,Strong Play,False,,,2026-12-11T02:12Z
 2026_14_HOU_WAS,HOU @ WAS,Xavier Hutchinson,WR,HOU,WAS,False,Active,,1.0,receiving_yards,Receiving Yards,30.5,31.5,41.24,31.2,29.69,10.74,35.2,0.362,OVER,0.6413,22.4,Strong Play,True,,,2026-12-10T00:56Z
+2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,rushing_yards,Rushing Yards,72.5,72.5,62.23,74.42,28.45,-10.27,-14.2,-0.361,UNDER,0.641,22.4,Strong Play,False,,,2026-12-10T22:50Z
 2026_14_NO_CAR,NO @ CAR,Travis Etienne Jr.,RB,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,9.5,8.5,15.69,11.47,17.09,6.19,65.2,0.362,OVER,0.6413,22.4,Strong Play,True,,,2026-12-10T19:53Z
-2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,rushing_yards,Rushing Yards,17.5,21.5,11.91,,15.44,-5.59,-31.9,-0.362,UNDER,0.6413,22.4,Strong Play,False,,,2026-12-10T16:36Z
 2026_14_NO_CAR,NO @ CAR,Noah Fant,TE,NO,CAR,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.06,1.08,1.56,0.56,37.3,0.359,OVER,0.6402,22.2,Strong Play,False,,,2026-12-09T06:01Z
 2026_14_BUF_GB,BUF @ GB,Savion Williams,WR,GB,BUF,True,Active,,1.0,receiving_yards,Receiving Yards,11.5,11.5,22.13,12.95,29.69,10.63,92.4,0.358,OVER,0.6398,22.1,Strong Play,True,,,2026-12-10T02:31Z
+2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,rushing_yards,Rushing Yards,1.5,1.5,7.02,,15.44,5.52,368.0,0.358,OVER,0.6398,22.1,Strong Play,False,,,2026-12-11T01:59Z
 2026_14_LA_SF,LA @ SF,Xavier Smith,WR,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,5.5,7.5,15.97,2.27,29.69,10.47,190.4,0.353,OVER,0.638,21.8,Strong Play,False,,,2026-12-10T14:34Z
 2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,rushing_yards,Rushing Yards,21.5,19.5,16.05,,15.44,-5.45,-25.3,-0.353,UNDER,0.638,21.8,Strong Play,False,,,2026-12-10T14:51Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,rushing_yards,Rushing Yards,11.5,15.5,16.9,,15.44,5.4,47.0,0.35,OVER,0.6368,21.6,Strong Play,False,,,2026-12-10T05:27Z
-2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,rushing_yards,Rushing Yards,8.5,9.5,13.89,,15.44,5.39,63.4,0.349,OVER,0.6365,21.5,Strong Play,False,,,2026-12-10T00:05Z
 2026_14_NYG_SEA,NYG @ SEA,Malachi Fields,WR,NYG,SEA,False,Active,,1.0,receiving_yards,Receiving Yards,32.5,32.5,42.79,40.83,29.69,10.29,31.7,0.347,OVER,0.6357,21.4,Strong Play,True,,,2026-12-10T20:20Z
-2026_14_TEN_DET,TEN @ DET,Daniel Bellinger,TE,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,9.5,10.5,16.36,14.68,19.77,6.86,72.2,0.347,OVER,0.6357,21.4,Strong Play,True,,,2026-12-10T19:59Z
+2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,rushing_yards,Rushing Yards,53.5,56.5,63.36,55.7,28.45,9.86,18.4,0.347,OVER,0.6357,21.4,Strong Play,True,,,2026-12-10T06:25Z
 2026_14_KC_CIN,KC @ CIN,Andrei Iosivas,WR,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,19.5,27.78,,29.69,10.28,58.7,0.346,OVER,0.6353,21.3,Strong Play,False,,,2026-12-10T05:29Z
 2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,15.5,21.42,25.32,17.09,5.92,38.2,0.346,OVER,0.6353,21.3,Strong Play,True,,,2026-12-09T01:06Z
-2026_14_BUF_GB,BUF @ GB,Keon Coleman,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,14.5,17.5,24.71,9.73,29.69,10.21,70.4,0.344,OVER,0.6346,21.2,Strong Play,False,,,2026-12-10T17:36Z
-2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,rushing_yards,Rushing Yards,76.5,76.5,66.71,54.01,28.45,-9.79,-12.8,-0.344,UNDER,0.6346,21.2,Strong Play,True,,,2026-12-10T17:27Z
+2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,rushing_yards,Rushing Yards,76.5,76.5,66.71,54.01,28.45,-9.79,-12.8,-0.344,UNDER,0.6346,21.2,Strong Play,True,,,2026-12-11T01:43Z
+2026_14_TEN_DET,TEN @ DET,Carnell Tate,WR,TEN,DET,False,Active,Shoulder,1.0,receiving_yards,Receiving Yards,78.5,75.5,68.31,75.78,29.69,-10.19,-13.0,-0.343,UNDER,0.6342,21.1,Strong Play,True,,,2026-12-10T23:24Z
 2026_14_NO_CAR,NO @ CAR,Travis Etienne Jr.,RB,NO,CAR,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.99,1.8,1.43,0.49,32.7,0.343,OVER,0.6342,21.1,Strong Play,True,,,2026-12-09T06:01Z
 2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.99,1.44,1.43,0.49,32.7,0.343,OVER,0.6342,21.1,Strong Play,False,,,2026-12-10T02:20Z
 2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.14,0.45,1.05,-0.36,-24.0,-0.343,UNDER,0.6342,21.1,Strong Play,True,,,2026-12-09T06:08Z
-2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,rushing_yards,Rushing Yards,44.5,43.5,53.97,40.31,28.45,9.47,21.3,0.333,OVER,0.6304,20.3,Strong Play,False,,,2026-12-09T05:56Z
+2026_14_ATL_CLE,ATL @ CLE,Drake London,WR,ATL,CLE,False,Active,,1.0,receiving_yards,Receiving Yards,56.5,69.5,66.41,64.87,29.69,9.91,17.5,0.334,OVER,0.6308,20.4,Strong Play,True,,,2026-12-10T20:20Z
+2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,rushing_yards,Rushing Yards,87.5,81.5,96.99,135.38,28.45,9.49,10.8,0.334,OVER,0.6308,20.4,Strong Play,True,,,2026-12-10T19:54Z
+2026_14_DEN_NYJ,DEN @ NYJ,Pat Bryant,WR,DEN,NYJ,False,Active,,1.0,receptions,Receptions,3.5,2.5,2.89,3.3,1.84,-0.61,-17.4,-0.332,UNDER,0.6301,20.3,Strong Play,True,,,2026-12-11T01:45Z
 2026_14_BUF_GB,BUF @ GB,Tucker Kraft,TE,GB,BUF,True,Active,,1.0,receptions,Receptions,3.5,3.5,4.02,1.98,1.56,0.52,14.9,0.333,OVER,0.6304,20.3,Strong Play,False,,,2026-12-10T02:31Z
 2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.15,0.48,1.05,-0.35,-23.3,-0.333,UNDER,0.6304,20.3,Strong Play,True,,,2026-12-09T04:08Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.77,0.83,0.81,0.27,54.0,0.333,OVER,0.6304,20.3,Strong Play,True,,,2026-12-09T08:35Z
 2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,passing_yards,Passing Yards,224.5,224.5,251.0,301.46,79.96,26.5,11.8,0.331,OVER,0.6297,20.2,Strong Play,True,,,2026-12-09T20:17Z
 2026_14_IND_PHI,IND @ PHI,Saquon Barkley,RB,PHI,IND,True,Active,Neck,1.0,carries,Carries,14.5,13.5,12.94,14.08,4.71,-1.56,-10.8,-0.331,UNDER,0.6297,20.2,Strong Play,True,,,2026-12-10T14:51Z
-2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,104.5,101.5,93.58,95.05,33.19,-10.92,-10.4,-0.329,UNDER,0.6289,20.1,Strong Play,True,,,2026-12-09T13:26Z
+2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,104.5,101.5,93.58,95.05,33.19,-10.92,-10.4,-0.329,UNDER,0.6289,20.1,Strong Play,True,,,2026-12-11T01:13Z
+2026_14_BUF_GB,BUF @ GB,DJ Moore,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,52.5,52.5,62.28,74.5,29.69,9.78,18.6,0.329,OVER,0.6289,20.1,Strong Play,True,,,2026-12-10T12:51Z
+2026_14_KC_CIN,KC @ CIN,Emmett Johnson,RB,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,18.5,21.14,76.48,17.09,5.64,36.4,0.33,OVER,0.6293,20.1,Strong Play,True,,,2026-12-11T01:12Z
 2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,attempts,Pass Attempts,34.5,33.5,31.15,35.69,10.14,-3.35,-9.7,-0.33,UNDER,0.6293,20.1,Strong Play,False,,,2026-12-09T19:28Z
+2026_14_TEN_DET,TEN @ DET,Amon-Ra St. Brown,WR,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,80.5,82.5,90.25,87.01,29.69,9.75,12.1,0.328,OVER,0.6285,20.0,Strong Play,True,,,2026-12-09T22:54Z
 2026_14_BUF_GB,BUF @ GB,Dawson Knox,TE,BUF,GB,False,Active,,1.0,receptions,Receptions,1.5,1.5,2.01,1.94,1.56,0.51,34.0,0.327,OVER,0.6282,19.9,Strong Play,True,,,2026-12-10T02:20Z
 2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,carries,Carries,11.5,10.5,13.03,12.14,4.71,1.53,13.3,0.325,OVER,0.6274,19.8,Strong Play,True,,,2026-12-09T14:50Z
-2026_14_BUF_GB,BUF @ GB,Dalton Kincaid,TE,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,36.5,36.5,30.09,31.66,19.77,-6.41,-17.6,-0.324,UNDER,0.627,19.7,Strong Play,True,,,2026-12-10T18:30Z
-2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,passing_yards,Passing Yards,204.5,209.5,230.25,138.44,79.96,25.75,12.6,0.322,OVER,0.6263,19.6,Strong Play,False,,,2026-12-10T21:15Z
 2026_14_CHI_MIA,CHI @ MIA,D'Andre Swift,RB,CHI,MIA,False,Limited,Knee,0.88,receptions,Receptions,2.5,2.5,2.04,2.18,1.43,-0.46,-18.4,-0.322,UNDER,0.6263,19.6,Strong Play,True,,,2026-12-09T08:26Z
 2026_14_DEN_NYJ,DEN @ NYJ,Adonai Mitchell,WR,NYJ,DEN,True,Active,,1.0,receptions,Receptions,2.5,2.5,3.09,0.99,1.84,0.59,23.6,0.321,OVER,0.6259,19.5,Strong Play,False,,,2026-12-10T05:45Z
 2026_14_HOU_WAS,HOU @ WAS,Xavier Hutchinson,WR,HOU,WAS,False,Active,,1.0,receptions,Receptions,2.5,3.5,3.09,3.06,1.84,0.59,23.6,0.321,OVER,0.6259,19.5,Strong Play,True,,,2026-12-10T01:06Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,rushing_yards,Rushing Yards,15.5,14.5,20.41,,15.44,4.91,31.7,0.318,OVER,0.6248,19.3,Strong Play,False,,,2026-12-09T01:06Z
+2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,completions,Completions,18.5,17.5,16.29,,6.94,-2.21,-11.9,-0.318,UNDER,0.6248,19.3,Strong Play,False,,,2026-12-10T01:10Z
 2026_14_KC_CIN,KC @ CIN,Noah Gray,TE,KC,CIN,False,Active,,1.0,receptions,Receptions,1.5,2.5,1.99,2.08,1.56,0.49,32.7,0.314,OVER,0.6232,19.0,Strong Play,True,,,2026-12-09T01:01Z
 2026_14_BUF_GB,BUF @ GB,Dalton Kincaid,TE,BUF,GB,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.01,3.25,1.56,-0.49,-14.0,-0.314,UNDER,0.6232,19.0,Strong Play,True,,,2026-12-10T02:20Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,passing_yards,Passing Yards,181.5,182.5,206.49,483.49,79.96,24.99,13.8,0.313,OVER,0.6229,18.9,Strong Play,True,,,2026-12-09T13:47Z
 2026_14_KC_CIN,KC @ CIN,Jack Endries,TE,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,10.5,10.5,16.68,9.32,19.77,6.18,58.9,0.313,OVER,0.6229,18.9,Strong Play,False,,,2026-12-09T02:08Z
-2026_14_TB_BAL,TB @ BAL,Emeka Egbuka,WR,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,44.5,45.5,53.75,39.53,29.69,9.25,20.8,0.312,OVER,0.6225,18.8,Strong Play,False,,,2026-12-10T20:27Z
-2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,rushing_yards,Rushing Yards,54.5,56.5,63.36,55.7,28.45,8.86,16.3,0.311,OVER,0.6221,18.8,Strong Play,True,,,2026-12-10T22:51Z
 2026_14_TB_BAL,TB @ BAL,Derrick Henry,RB,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,11.5,10.5,16.82,7.77,17.09,5.32,46.3,0.311,OVER,0.6221,18.8,Strong Play,False,,,2026-12-09T21:14Z
-2026_14_TEN_DET,TEN @ DET,Carnell Tate,WR,TEN,DET,False,Active,Shoulder,1.0,receiving_yards,Receiving Yards,77.5,75.5,68.31,75.78,29.69,-9.19,-11.9,-0.31,UNDER,0.6217,18.7,Strong Play,True,,,2026-12-10T18:50Z
+2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,passing_yards,Passing Yards,205.5,209.5,230.25,138.44,79.96,24.75,12.0,0.31,OVER,0.6217,18.7,Strong Play,False,,,2026-12-10T21:18Z
+2026_14_BUF_GB,BUF @ GB,Keon Coleman,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,17.5,24.71,9.73,29.69,9.21,59.4,0.31,OVER,0.6217,18.7,Strong Play,False,,,2026-12-10T19:31Z
+2026_14_DEN_NYJ,DEN @ NYJ,Jonah Coleman,RB,DEN,NYJ,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,89.5,97.5,79.27,88.67,33.19,-10.23,-11.4,-0.308,UNDER,0.621,18.6,Strong Play,True,,,2026-12-10T21:18Z
 2026_14_ATL_CLE,ATL @ CLE,Jahan Dotson,WR,ATL,CLE,False,Limited,Hamstring,0.88,receiving_yards,Receiving Yards,20.5,18.5,29.65,50.39,29.69,9.15,44.6,0.308,OVER,0.621,18.6,Strong Play,True,,,2026-12-11T00:17Z
 2026_14_TEN_DET,TEN @ DET,Jared Goff,QB,DET,TEN,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.75,0.7,0.81,0.25,50.0,0.309,OVER,0.6213,18.6,Strong Play,True,,,2026-12-10T14:14Z
-2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,rushing_yards,Rushing Yards,62.5,62.5,53.78,46.69,28.45,-8.72,-14.0,-0.307,UNDER,0.6206,18.5,Strong Play,True,,,2026-12-10T23:47Z
+2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,82.5,84.5,72.38,71.72,33.19,-10.12,-12.3,-0.305,UNDER,0.6198,18.3,Value Play,True,,,2026-12-11T00:42Z
 2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,passing_tds,Passing TDs,0.5,0.5,0.82,,1.05,0.32,64.0,0.305,OVER,0.6198,18.3,Value Play,False,,,2026-12-09T08:21Z
 2026_14_NO_CAR,NO @ CAR,Travis Etienne Jr.,RB,NO,CAR,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,63.5,63.5,73.55,74.95,33.19,10.05,15.8,0.303,OVER,0.6191,18.2,Value Play,True,,,2026-12-10T19:53Z
-2026_14_TEN_DET,TEN @ DET,Xavier Restrepo,WR,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,33.5,34.5,24.51,15.91,29.69,-8.99,-26.8,-0.303,UNDER,0.6191,18.2,Value Play,True,,,2026-12-10T19:59Z
-2026_14_BUF_GB,BUF @ GB,Tucker Kraft,TE,GB,BUF,True,Active,,1.0,receiving_yards,Receiving Yards,34.5,35.5,40.51,14.78,19.77,6.01,17.4,0.304,OVER,0.6194,18.2,Value Play,False,,,2026-12-10T02:32Z
-2026_14_NO_CAR,NO @ CAR,Juwan Johnson,TE,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,12.5,11.5,18.5,7.31,19.77,6.0,48.0,0.303,OVER,0.6191,18.2,Value Play,False,,,2026-12-10T13:44Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,rushing_yards,Rushing Yards,4.5,5.5,9.18,,15.44,4.68,104.0,0.303,OVER,0.6191,18.2,Value Play,False,,,2026-12-10T23:42Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,completions,Completions,19.5,19.5,21.61,24.22,6.94,2.11,10.8,0.304,OVER,0.6194,18.2,Value Play,True,,,2026-12-09T08:27Z
 2026_14_PIT_JAX,PIT @ JAX,Germie Bernard,WR,PIT,JAX,False,Active,,1.0,receptions,Receptions,2.5,2.5,3.06,3.13,1.84,0.56,22.4,0.304,OVER,0.6194,18.2,Value Play,True,,,2026-12-09T01:23Z
@@ -221,61 +227,58 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,receiving_yards,Receiving Yards,17.5,19.5,22.61,27.88,17.09,5.11,29.2,0.299,OVER,0.6175,17.9,Value Play,True,,,2026-12-10T19:05Z
 2026_14_HOU_WAS,HOU @ WAS,Nico Collins,WR,HOU,WAS,False,Active,,1.0,receptions,Receptions,5.5,4.5,4.95,4.51,1.84,-0.55,-10.0,-0.299,UNDER,0.6175,17.9,Value Play,True,,,2026-12-10T02:20Z
 2026_14_NYG_SEA,NYG @ SEA,Cooper Kupp,WR,SEA,NYG,True,Active,,1.0,receptions,Receptions,2.5,2.5,1.95,2.44,1.84,-0.55,-22.0,-0.299,UNDER,0.6175,17.9,Value Play,True,,,2026-12-09T05:44Z
+2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,rushing_yards,Rushing Yards,45.5,43.5,53.97,40.31,28.45,8.47,18.6,0.298,OVER,0.6171,17.8,Value Play,False,,,2026-12-11T01:02Z
 2026_14_ATL_CLE,ATL @ CLE,Bijan Robinson,RB,ATL,CLE,False,Active,,1.0,receiving_yards,Receiving Yards,29.5,27.5,24.4,22.55,17.09,-5.1,-17.3,-0.298,UNDER,0.6171,17.8,Value Play,True,,,2026-12-10T23:28Z
-2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,18.5,20.5,23.57,20.68,17.09,5.07,27.4,0.297,OVER,0.6168,17.8,Value Play,True,,,2026-12-09T02:26Z
+2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,18.5,20.5,23.57,20.68,17.09,5.07,27.4,0.297,OVER,0.6168,17.8,Value Play,True,,,2026-12-11T01:13Z
 2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,completions,Completions,18.5,18.5,20.57,15.33,6.94,2.07,11.2,0.298,OVER,0.6171,17.8,Value Play,False,,,2026-12-09T04:26Z
 2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,carries,Carries,9.5,9.5,8.1,10.82,4.71,-1.4,-14.7,-0.297,UNDER,0.6168,17.8,Value Play,False,,,2026-12-07T07:25Z
 2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.74,0.49,0.81,0.24,48.0,0.296,OVER,0.6164,17.7,Value Play,False,,,2026-12-09T05:49Z
 2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,89.5,92.5,79.71,106.23,33.19,-9.79,-10.9,-0.295,UNDER,0.616,17.6,Value Play,False,,,2026-12-10T23:24Z
-2026_14_BUF_GB,BUF @ GB,Christian Watson,WR,GB,BUF,True,Limited,Rib,0.88,receiving_yards,Receiving Yards,73.5,73.5,64.73,77.98,29.69,-8.77,-11.9,-0.295,UNDER,0.616,17.6,Value Play,False,,,2026-12-10T02:31Z
-2026_14_TEN_DET,TEN @ DET,Amon-Ra St. Brown,WR,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,81.5,82.5,90.25,87.01,29.69,8.75,10.7,0.295,OVER,0.616,17.6,Value Play,True,,,2026-12-09T19:33Z
+2026_14_BUF_GB,BUF @ GB,Christian Watson,WR,GB,BUF,True,Limited,Rib,0.88,receiving_yards,Receiving Yards,73.5,73.5,64.73,77.98,29.69,-8.77,-11.9,-0.295,UNDER,0.616,17.6,Value Play,False,,,2026-12-11T02:11Z
 2026_14_KC_CIN,KC @ CIN,Travis Kelce,TE,KC,CIN,False,Active,,1.0,receptions,Receptions,3.5,4.5,3.96,4.05,1.56,0.46,13.1,0.295,OVER,0.616,17.6,Value Play,True,,,2026-12-08T20:32Z
 2026_14_NO_CAR,NO @ CAR,Travis Etienne Jr.,RB,NO,CAR,False,Active,,1.0,rushing_yards,Rushing Yards,49.5,50.5,57.86,63.48,28.45,8.36,16.9,0.294,OVER,0.6156,17.5,Value Play,True,,,2026-12-10T16:36Z
-2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,22.5,21.5,17.49,24.76,17.09,-5.01,-22.3,-0.293,UNDER,0.6152,17.4,Value Play,False,,,2026-12-10T17:52Z
-2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,rushing_yards,Rushing Yards,9.5,9.5,14.03,,15.44,4.53,47.7,0.293,OVER,0.6152,17.4,Value Play,False,,,2026-12-10T23:06Z
 2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,attempts,Pass Attempts,31.5,31.5,28.54,,10.14,-2.96,-9.4,-0.292,UNDER,0.6149,17.4,Value Play,False,,,2026-12-09T06:01Z
-2026_14_MIN_NE,MIN @ NE,Romeo Doubs,WR,NE,MIN,True,Active,,1.0,receptions,Receptions,1.5,2.5,2.04,0.72,1.84,0.54,36.0,0.293,OVER,0.6152,17.4,Value Play,False,,,2026-12-10T23:56Z
+2026_14_MIN_NE,MIN @ NE,Romeo Doubs,WR,NE,MIN,True,Active,,1.0,receptions,Receptions,1.5,2.5,2.04,0.72,1.84,0.54,36.0,0.293,OVER,0.6152,17.4,Value Play,False,,,2026-12-11T00:34Z
 2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,carries,Carries,17.5,17.5,16.13,13.68,4.71,-1.37,-7.8,-0.291,UNDER,0.6145,17.3,Value Play,True,,,2026-12-10T00:56Z
 2026_14_ATL_CLE,ATL @ CLE,KC Concepcion,WR,CLE,ATL,True,Limited,Hamstring,0.88,receiving_yards,Receiving Yards,35.5,38.5,44.09,57.15,29.69,8.59,24.2,0.289,OVER,0.6137,17.2,Value Play,True,,,2026-12-10T20:20Z
 2026_14_NO_CAR,NO @ CAR,Jonathon Brooks,RB,CAR,NO,True,Active,,1.0,rushing_yards,Rushing Yards,11.5,14.5,19.76,,28.45,8.26,71.8,0.29,OVER,0.6141,17.2,Value Play,False,,,2026-12-10T19:55Z
 2026_14_CHI_MIA,CHI @ MIA,D'Andre Swift,RB,CHI,MIA,False,Limited,Knee,0.88,rushing_yards,Rushing Yards,55.5,54.5,63.74,38.75,28.45,8.24,14.8,0.29,OVER,0.6141,17.2,Value Play,False,,,2026-12-10T05:27Z
-2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,passing_yards,Passing Yards,208.5,210.5,185.54,207.16,79.96,-22.96,-11.0,-0.287,UNDER,0.6129,17.0,Value Play,True,,,2026-12-10T22:50Z
 2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,receptions,Receptions,0.5,0.5,0.91,0.53,1.43,0.41,82.0,0.287,OVER,0.6129,17.0,Value Play,True,,,2026-12-09T20:21Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.8,3.75,1.05,0.3,20.0,0.286,OVER,0.6126,17.0,Value Play,True,,,2026-12-09T08:35Z
 2026_14_DEN_NYJ,DEN @ NYJ,Jonah Coleman,RB,DEN,NYJ,False,Active,,1.0,rushing_yards,Rushing Yards,69.5,74.5,61.38,63.23,28.45,-8.12,-11.7,-0.285,UNDER,0.6122,16.9,Value Play,True,,,2026-12-10T21:19Z
 2026_14_TB_BAL,TB @ BAL,Matthew Hibner,TE,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,10.5,10.5,16.13,8.4,19.77,5.63,53.6,0.285,OVER,0.6122,16.9,Value Play,False,,,2026-12-09T23:38Z
 2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,carries,Carries,15.5,15.5,14.16,11.14,4.71,-1.34,-8.6,-0.285,UNDER,0.6122,16.9,Value Play,True,,,2026-12-10T23:47Z
-2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,rushing_yards,Rushing Yards,27.5,25.5,23.13,,15.44,-4.37,-15.9,-0.283,UNDER,0.6114,16.7,Value Play,False,,,2026-12-10T02:30Z
 2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,97.5,96.5,88.13,79.33,33.19,-9.37,-9.6,-0.282,UNDER,0.611,16.6,Value Play,True,,,2026-12-08T06:03Z
-2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,90.5,88.5,81.23,82.5,33.19,-9.27,-10.2,-0.279,UNDER,0.6099,16.4,Value Play,True,,,2026-12-10T06:15Z
-2026_14_DEN_NYJ,DEN @ NYJ,Jonah Coleman,RB,DEN,NYJ,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,88.5,97.5,79.27,88.67,33.19,-9.23,-10.4,-0.278,UNDER,0.6095,16.4,Value Play,False,,,2026-12-10T21:19Z
+2026_14_TB_BAL,TB @ BAL,Emeka Egbuka,WR,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,45.5,45.5,53.75,39.53,29.69,8.25,18.1,0.278,OVER,0.6095,16.4,Value Play,False,,,2026-12-10T20:31Z
 2026_14_PIT_JAX,PIT @ JAX,Rico Dowdle,RB,PIT,JAX,False,Active,,1.0,rushing_yards,Rushing Yards,29.5,29.5,21.61,16.94,28.45,-7.89,-26.7,-0.277,UNDER,0.6091,16.3,Value Play,True,,,2026-12-11T00:24Z
+2026_14_TEN_DET,TEN @ DET,Isaac TeSlaa,WR,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,14.5,15.5,22.65,4.77,29.69,8.15,56.2,0.275,OVER,0.6083,16.1,Value Play,False,,,2026-12-11T02:11Z
 2026_14_TB_BAL,TB @ BAL,Bucky Irving,RB,TB,BAL,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,111.5,109.5,102.45,129.76,33.19,-9.05,-8.1,-0.273,UNDER,0.6076,16.0,Value Play,False,,,2026-12-10T00:37Z
 2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.89,3.04,1.43,0.39,15.6,0.273,OVER,0.6076,16.0,Value Play,True,,,2026-12-10T23:47Z
-2026_14_KC_CIN,KC @ CIN,Emmett Johnson,RB,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,16.5,18.5,21.14,76.48,17.09,4.64,28.1,0.272,OVER,0.6072,15.9,Value Play,True,,,2026-12-09T13:28Z
 2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,attempts,Pass Attempts,33.5,32.5,30.74,28.91,10.14,-2.76,-8.2,-0.272,UNDER,0.6072,15.9,Value Play,True,,,2026-12-09T17:31Z
 2026_14_BUF_GB,BUF @ GB,Khalil Shakir,WR,BUF,GB,False,Active,,1.0,receptions,Receptions,3.5,3.5,4.0,4.39,1.84,0.5,14.3,0.272,OVER,0.6072,15.9,Value Play,True,,,2026-12-10T02:20Z
 2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.72,0.96,0.81,0.22,44.0,0.272,OVER,0.6072,15.9,Value Play,True,,,2026-12-09T03:07Z
 2026_14_LAC_LV,LAC @ LV,Omarion Hampton,RB,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,6.5,6.5,11.12,10.16,17.09,4.62,71.1,0.27,OVER,0.6064,15.8,Value Play,True,,,2026-12-10T22:18Z
+2026_14_TEN_DET,TEN @ DET,Xavier Restrepo,WR,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,32.5,34.5,24.51,15.91,29.69,-7.99,-24.6,-0.269,UNDER,0.606,15.7,Value Play,True,,,2026-12-11T02:11Z
 2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,rushing_yards,Rushing Yards,8.5,8.5,12.66,,15.44,4.16,48.9,0.269,OVER,0.606,15.7,Value Play,False,,,2026-12-09T06:26Z
-2026_14_KC_CIN,KC @ CIN,Mike Gesicki,TE,CIN,KC,True,Active,,1.0,receptions,Receptions,2.5,2.5,2.08,2.37,1.56,-0.42,-16.8,-0.269,UNDER,0.606,15.7,Value Play,True,,,2026-12-09T02:08Z
-2026_14_IND_PHI,IND @ PHI,Makai Lemon,WR,PHI,IND,True,Active,,1.0,receiving_yards,Receiving Yards,37.5,37.5,45.47,39.31,29.69,7.97,21.3,0.268,OVER,0.6057,15.6,Value Play,True,,,2026-12-10T04:43Z
 2026_14_LA_SF,LA @ SF,Konata Mumpfield,WR,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,48.5,50.5,40.58,30.13,29.69,-7.92,-16.3,-0.267,UNDER,0.6053,15.6,Value Play,True,,,2026-12-10T17:27Z
 2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,passing_tds,Passing TDs,1.5,1.5,1.78,0.79,1.05,0.28,18.7,0.267,OVER,0.6053,15.6,Value Play,False,,,2026-12-08T08:19Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,passing_yards,Passing Yards,261.5,261.5,240.27,240.43,79.96,-21.23,-8.1,-0.266,UNDER,0.6049,15.5,Value Play,True,,,2026-12-09T01:25Z
-2026_14_ATL_CLE,ATL @ CLE,Drake London,WR,ATL,CLE,False,Active,,1.0,receiving_yards,Receiving Yards,58.5,69.5,66.41,64.87,29.69,7.91,13.5,0.266,OVER,0.6049,15.5,Value Play,True,,,2026-12-10T00:55Z
 2026_14_LAC_LV,LAC @ LV,Keaton Mitchell,RB,LAC,LV,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.12,0.91,1.43,-0.38,-25.3,-0.266,UNDER,0.6049,15.5,Value Play,True,,,2026-12-09T18:16Z
 2026_14_KC_CIN,KC @ CIN,Chase Brown,RB,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,19.5,23.5,23.97,17.47,17.09,4.47,22.9,0.262,OVER,0.6033,15.2,Value Play,False,,,2026-12-09T00:52Z
 2026_14_LA_SF,LA @ SF,CJ Daniels,WR,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,7.5,7.5,15.12,,29.69,7.62,101.6,0.257,OVER,0.6014,14.8,Value Play,False,,,2026-12-10T14:34Z
 2026_14_LAC_LV,LAC @ LV,Tre' Harris,WR,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,28.5,29.5,36.08,33.84,29.69,7.58,26.6,0.255,OVER,0.6006,14.7,Value Play,True,,,2026-12-10T02:29Z
 2026_14_TB_BAL,TB @ BAL,Zay Flowers,WR,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,77.5,68.5,69.93,53.53,29.69,-7.57,-9.8,-0.255,UNDER,0.6006,14.7,Value Play,True,,,2026-12-10T15:04Z
-2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,36.5,35.5,43.77,46.94,28.45,7.27,19.9,0.256,OVER,0.601,14.7,Value Play,True,,,2026-12-11T00:07Z
 2026_14_NYG_SEA,NYG @ SEA,Rashid Shaheed,WR,SEA,NYG,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.97,1.87,1.84,0.47,31.3,0.255,OVER,0.6006,14.7,Value Play,True,,,2026-12-09T04:26Z
 2026_14_TEN_DET,TEN @ DET,Calvin Ridley,WR,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,16.5,22.97,24.64,29.69,7.47,48.2,0.252,OVER,0.5995,14.5,Value Play,True,,,2026-12-10T18:28Z
+2026_14_BUF_GB,BUF @ GB,Tucker Kraft,TE,GB,BUF,True,Active,,1.0,receiving_yards,Receiving Yards,35.5,35.5,40.51,14.78,19.77,5.01,14.1,0.253,OVER,0.5999,14.5,Value Play,False,,,2026-12-11T02:15Z
+2026_14_NO_CAR,NO @ CAR,Juwan Johnson,TE,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,13.5,11.5,18.5,7.31,19.77,5.0,37.0,0.253,OVER,0.5999,14.5,Value Play,False,,,2026-12-10T23:20Z
 2026_14_MIN_NE,MIN @ NE,Corey Kiner,RB,NE,MIN,True,Active,,1.0,carries,Carries,5.5,5.5,6.69,7.69,4.71,1.19,21.6,0.253,OVER,0.5999,14.5,Value Play,True,,,2026-12-10T22:50Z
-2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,completions,Completions,21.5,21.5,23.23,20.91,6.94,1.73,8.0,0.249,OVER,0.5983,14.2,Value Play,False,,,2026-12-10T15:55Z
+2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,89.5,88.5,81.23,82.5,33.19,-8.27,-9.2,-0.249,UNDER,0.5983,14.2,Value Play,True,,,2026-12-10T22:50Z
+2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,passing_yards,Passing Yards,214.5,217.5,234.28,166.07,79.96,19.78,9.2,0.247,OVER,0.5975,14.1,Value Play,False,,,2026-12-09T05:45Z
 2026_14_NO_CAR,NO @ CAR,John Metchie III,WR,CAR,NO,True,Active,,1.0,receiving_yards,Receiving Yards,8.5,8.5,15.82,11.13,29.69,7.32,86.1,0.247,OVER,0.5975,14.1,Value Play,True,,,2026-12-10T19:18Z
+2026_14_NYG_SEA,NYG @ SEA,Malik Nabers,WR,NYG,SEA,False,Limited,Heel,0.88,receiving_yards,Receiving Yards,62.5,55.5,55.18,33.84,29.69,-7.32,-11.7,-0.247,UNDER,0.5975,14.1,Value Play,True,,,2026-12-11T01:29Z
 2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.7,0.53,0.81,0.2,40.0,0.247,OVER,0.5975,14.1,Value Play,True,,,2026-12-09T05:44Z
+2026_14_PIT_JAX,PIT @ JAX,Rico Dowdle,RB,PIT,JAX,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,40.5,39.5,32.39,19.48,33.19,-8.11,-20.0,-0.244,UNDER,0.5964,13.9,Value Play,True,,,2026-12-11T02:02Z
 2026_14_PIT_JAX,PIT @ JAX,Michael Pittman Jr.,WR,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,13.5,13.5,20.74,23.38,29.69,7.24,53.6,0.244,OVER,0.5964,13.9,Value Play,True,,,2026-12-10T22:44Z
 2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,completions,Completions,18.5,19.5,16.81,19.15,6.94,-1.69,-9.1,-0.244,UNDER,0.5964,13.9,Value Play,False,,,2026-12-09T20:25Z
 2026_14_KC_CIN,KC @ CIN,Chase Brown,RB,CIN,KC,True,Active,,1.0,carries,Carries,8.5,9.5,9.65,8.65,4.71,1.15,13.5,0.244,OVER,0.5964,13.9,Value Play,True,,,2026-12-08T21:06Z
@@ -286,173 +289,178 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_HOU_WAS,HOU @ WAS,Jacory Croskey-Merritt,RB,WAS,HOU,True,Active,,1.0,rushing_yards,Rushing Yards,48.5,47.5,55.3,33.62,28.45,6.8,14.0,0.239,OVER,0.5944,13.5,Value Play,False,,,2026-12-10T01:39Z
 2026_14_TB_BAL,TB @ BAL,Zay Flowers,WR,BAL,TB,True,Active,,1.0,receptions,Receptions,5.5,5.5,5.06,4.12,1.84,-0.44,-8.0,-0.239,UNDER,0.5944,13.5,Value Play,True,,,2026-12-09T21:10Z
 2026_14_BUF_GB,BUF @ GB,Savion Williams,WR,GB,BUF,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.94,1.36,1.84,0.44,29.3,0.239,OVER,0.5944,13.5,Value Play,False,,,2026-12-10T02:31Z
-2026_14_KC_CIN,KC @ CIN,Cyrus Allen,WR,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,9.5,18.52,29.23,29.69,7.02,61.0,0.236,OVER,0.5933,13.3,Value Play,True,,,2026-12-09T23:58Z
+2026_14_MIN_NE,MIN @ NE,Romeo Doubs,WR,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,21.5,22.5,28.52,22.34,29.69,7.02,32.7,0.236,OVER,0.5933,13.3,Value Play,True,,,2026-12-10T23:39Z
+2026_14_KC_CIN,KC @ CIN,Cyrus Allen,WR,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,9.5,18.52,29.23,29.69,7.02,61.0,0.236,OVER,0.5933,13.3,Value Play,True,,,2026-12-11T01:09Z
+2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,rushing_yards,Rushing Yards,60.5,62.5,53.78,46.69,28.45,-6.72,-11.1,-0.236,UNDER,0.5933,13.3,Value Play,True,,,2026-12-11T00:42Z
 2026_14_HOU_WAS,HOU @ WAS,Austin Ekeler,RB,WAS,HOU,True,Active,Knee,1.0,rushing_yards,Rushing Yards,14.5,13.5,21.2,33.29,28.45,6.7,46.2,0.236,OVER,0.5933,13.3,Value Play,True,,,2026-12-10T06:05Z
 2026_14_NO_CAR,NO @ CAR,Jordyn Tyson,WR,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,30.5,32.5,37.48,33.24,29.69,6.98,22.9,0.235,OVER,0.5929,13.2,Value Play,True,,,2026-12-09T23:32Z
+2026_14_IND_PHI,IND @ PHI,Makai Lemon,WR,PHI,IND,True,Active,,1.0,receiving_yards,Receiving Yards,38.5,37.5,45.47,39.31,29.69,6.97,18.1,0.235,OVER,0.5929,13.2,Value Play,True,,,2026-12-10T04:50Z
 2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.69,0.7,0.81,0.19,38.0,0.235,OVER,0.5929,13.2,Value Play,True,,,2026-12-10T14:14Z
-2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,passing_yards,Passing Yards,169.5,190.5,188.25,,79.96,18.75,11.1,0.234,OVER,0.5925,13.1,Value Play,False,,,2026-12-10T23:27Z
-2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,rushing_yards,Rushing Yards,71.5,71.5,64.87,77.01,28.45,-6.63,-9.3,-0.233,UNDER,0.5921,13.0,Value Play,False,,,2026-12-10T21:21Z
 2026_14_BUF_GB,BUF @ GB,Ty Johnson,RB,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,16.5,16.5,12.52,24.7,17.09,-3.98,-24.1,-0.233,UNDER,0.5921,13.0,Value Play,False,,,2026-12-10T12:50Z
 2026_14_LA_SF,LA @ SF,Christian McCaffrey,RB,SF,LA,True,Active,,1.0,receiving_yards,Receiving Yards,34.5,32.5,30.53,49.46,17.09,-3.97,-11.5,-0.232,UNDER,0.5917,13.0,Value Play,False,,,2026-12-10T01:01Z
 2026_14_TB_BAL,TB @ BAL,Ja'Kobi Lane,WR,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,15.5,24.34,15.71,29.69,6.84,39.1,0.23,OVER,0.591,12.8,Value Play,False,,,2026-12-10T00:18Z
 2026_14_LA_SF,LA @ SF,Tyler Higbee,TE,LA,SF,False,Active,,1.0,receiving_yards,Receiving Yards,28.5,27.5,33.03,16.34,19.77,4.53,15.9,0.229,OVER,0.5906,12.8,Value Play,False,,,2026-12-10T14:34Z
-2026_14_MIN_NE,MIN @ NE,Jordan Addison,WR,MIN,NE,False,Active,Thumb,1.0,receiving_yards,Receiving Yards,42.5,36.5,35.74,32.22,29.69,-6.76,-15.9,-0.228,UNDER,0.5902,12.7,Value Play,True,,,2026-12-10T23:14Z
+2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,rushing_yards,Rushing Yards,10.5,9.5,14.03,,15.44,3.53,33.6,0.229,OVER,0.5906,12.8,Value Play,False,,,2026-12-11T01:34Z
+2026_14_MIN_NE,MIN @ NE,Corey Kiner,RB,NE,MIN,True,Active,,1.0,rushing_yards,Rushing Yards,18.5,19.5,24.98,36.46,28.45,6.48,35.0,0.228,OVER,0.5902,12.7,Value Play,True,,,2026-12-11T00:08Z
 2026_14_CHI_MIA,CHI @ MIA,Rome Odunze,WR,CHI,MIA,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.92,5.26,1.84,0.42,12.0,0.228,OVER,0.5902,12.7,Value Play,True,,,2026-12-09T08:26Z
 2026_14_IND_PHI,IND @ PHI,Laquon Treadwell,WR,IND,PHI,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.92,1.02,1.84,0.42,28.0,0.228,OVER,0.5902,12.7,Value Play,False,,,2026-12-10T19:17Z
 2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,rushing_yards,Rushing Yards,15.5,15.5,18.96,,15.44,3.46,22.3,0.224,OVER,0.5886,12.4,Value Play,False,,,2026-12-09T23:56Z
 2026_14_DEN_NYJ,DEN @ NYJ,Jonah Coleman,RB,DEN,NYJ,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.82,3.65,1.43,0.32,12.8,0.224,OVER,0.5886,12.4,Value Play,True,,,2026-12-09T06:30Z
 2026_14_LAC_LV,LAC @ LV,Mike Washington Jr.,RB,LV,LAC,True,Active,,1.0,carries,Carries,8.5,9.5,7.45,8.4,4.71,-1.05,-12.4,-0.223,UNDER,0.5882,12.3,Value Play,True,,,2026-12-10T02:11Z
 2026_14_CHI_MIA,CHI @ MIA,Luther Burden III,WR,CHI,MIA,False,Active,,1.0,receptions,Receptions,4.5,4.5,4.09,4.28,1.84,-0.41,-9.1,-0.223,UNDER,0.5882,12.3,Value Play,True,,,2026-12-09T08:26Z
+2026_14_TB_BAL,TB @ BAL,Jalen McMillan,WR,TB,BAL,False,Active,Knee,1.0,receptions,Receptions,1.5,1.5,1.09,,1.84,-0.41,-27.3,-0.223,UNDER,0.5882,12.3,Value Play,False,,,2026-12-11T00:58Z
 2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,5.5,5.5,9.27,34.77,17.09,3.77,68.5,0.221,OVER,0.5875,12.2,Value Play,True,,,2026-12-08T20:41Z
-2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,rushing_yards,Rushing Yards,45.5,53.5,51.74,19.36,28.45,6.24,13.7,0.219,OVER,0.5867,12.0,Value Play,False,,,2026-12-10T21:47Z
+2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,37.5,35.5,43.77,46.94,28.45,6.27,16.7,0.22,OVER,0.5871,12.1,Value Play,True,,,2026-12-11T00:07Z
+2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,rushing_yards,Rushing Yards,26.5,25.5,23.13,,15.44,-3.37,-12.7,-0.218,UNDER,0.5863,11.9,Value Play,False,,,2026-12-10T02:30Z
 2026_14_TEN_DET,TEN @ DET,Amon-Ra St. Brown,WR,DET,TEN,True,Active,,1.0,receptions,Receptions,6.5,6.5,6.9,7.03,1.84,0.4,6.2,0.217,OVER,0.5859,11.9,Value Play,True,,,2026-12-08T22:49Z
 2026_14_HOU_WAS,HOU @ WAS,Tank Dell,WR,HOU,WAS,False,Active,,1.0,receptions,Receptions,2.5,3.5,2.9,3.16,1.84,0.4,16.0,0.217,OVER,0.5859,11.9,Value Play,True,,,2026-12-10T01:12Z
 2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,rushing_yards,Rushing Yards,29.5,30.5,26.17,,15.44,-3.33,-11.3,-0.216,UNDER,0.5855,11.8,Value Play,False,,,2026-12-08T15:40Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,completions,Completions,21.5,21.5,20.0,20.2,6.94,-1.5,-7.0,-0.216,UNDER,0.5855,11.8,Value Play,True,,,2026-12-08T03:45Z
-2026_14_PIT_JAX,PIT @ JAX,Rico Dowdle,RB,PIT,JAX,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,39.5,39.5,32.39,19.48,33.19,-7.11,-18.0,-0.214,UNDER,0.5847,11.6,Value Play,True,,,2026-12-11T00:24Z
-2026_14_KC_CIN,KC @ CIN,Ja'Marr Chase,WR,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,83.5,90.5,77.15,93.92,29.69,-6.35,-7.6,-0.214,UNDER,0.5847,11.6,Value Play,False,,,2026-12-09T02:06Z
+2026_14_KC_CIN,KC @ CIN,Ja'Marr Chase,WR,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,83.5,90.5,77.15,93.92,29.69,-6.35,-7.6,-0.214,UNDER,0.5847,11.6,Value Play,False,,,2026-12-11T01:01Z
 2026_14_KC_CIN,KC @ CIN,Rashee Rice,WR,KC,CIN,False,Active,Knee,1.0,receiving_yards,Receiving Yards,41.5,43.5,47.85,52.51,29.69,6.35,15.3,0.214,OVER,0.5847,11.6,Value Play,True,,,2026-12-10T15:07Z
-2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,94.5,95.5,87.48,104.89,33.19,-7.02,-7.4,-0.212,UNDER,0.5839,11.5,Value Play,False,,,2026-12-10T19:09Z
-2026_14_NYG_SEA,NYG @ SEA,Malik Nabers,WR,NYG,SEA,False,Limited,Heel,0.88,receiving_yards,Receiving Yards,61.5,55.5,55.18,33.84,29.69,-6.32,-10.3,-0.213,UNDER,0.5843,11.5,Value Play,True,,,2026-12-10T21:50Z
 2026_14_LAC_LV,LAC @ LV,Quentin Johnston,WR,LAC,LV,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.89,1.3,1.84,0.39,26.0,0.212,OVER,0.5839,11.5,Value Play,False,,,2026-12-09T18:16Z
-2026_14_DEN_NYJ,DEN @ NYJ,Pat Bryant,WR,DEN,NYJ,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.89,3.3,1.84,0.39,15.6,0.212,OVER,0.5839,11.5,Value Play,True,,,2026-12-09T11:38Z
 2026_14_LAC_LV,LAC @ LV,David Njoku,TE,LAC,LV,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.83,1.41,1.56,0.33,13.2,0.212,OVER,0.5839,11.5,Value Play,False,,,2026-12-09T18:16Z
-2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,passing_yards,Passing Yards,217.5,217.5,234.28,166.07,79.96,16.78,7.7,0.21,OVER,0.5832,11.3,Value Play,False,,,2026-12-10T06:15Z
+2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,passing_yards,Passing Yards,171.5,190.5,188.25,,79.96,16.75,9.8,0.209,OVER,0.5828,11.3,Value Play,False,,,2026-12-11T00:32Z
 2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.67,1.21,0.81,0.17,34.0,0.21,OVER,0.5832,11.3,Value Play,True,,,2026-12-09T06:46Z
 2026_14_NO_CAR,NO @ CAR,Travis Etienne Jr.,RB,NO,CAR,False,Active,,1.0,carries,Carries,12.5,13.5,13.48,12.69,4.71,0.98,7.8,0.208,OVER,0.5824,11.2,Value Play,True,,,2026-12-10T07:05Z
 2026_14_CHI_MIA,CHI @ MIA,Zavion Thomas,WR,CHI,MIA,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.12,1.84,1.84,-0.38,-25.3,-0.207,UNDER,0.582,11.1,Value Play,False,,,2026-12-10T04:04Z
 2026_14_NYG_SEA,NYG @ SEA,Malachi Fields,WR,NYG,SEA,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.88,2.62,1.84,0.38,15.2,0.207,OVER,0.582,11.1,Value Play,True,,,2026-12-09T05:44Z
-2026_14_MIN_NE,MIN @ NE,Romeo Doubs,WR,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,22.5,22.5,28.52,22.34,29.69,6.02,26.8,0.203,OVER,0.5804,10.8,Value Play,False,,,2026-12-10T14:11Z
-2026_14_MIN_NE,MIN @ NE,T.J. Hockenson,TE,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,40.5,46.5,36.49,40.05,19.77,-4.01,-9.9,-0.203,UNDER,0.5804,10.8,Value Play,True,,,2026-12-10T22:00Z
+2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,44.5,43.5,37.67,41.2,33.19,-6.83,-15.3,-0.206,UNDER,0.5816,11.0,Value Play,True,,,2026-12-11T01:45Z
 2026_14_HOU_WAS,HOU @ WAS,Stefon Diggs,WR,WAS,HOU,True,Active (Rest),Not injury related - resting player,1.0,receiving_yards,Receiving Yards,49.5,50.5,55.47,58.22,29.69,5.97,12.1,0.201,OVER,0.5797,10.7,Value Play,True,,,2026-12-10T02:10Z
 2026_14_DEN_NYJ,DEN @ NYJ,Garrett Wilson,WR,NYJ,DEN,True,Active,,1.0,receptions,Receptions,4.5,4.5,4.13,4.98,1.84,-0.37,-8.2,-0.201,UNDER,0.5797,10.7,Value Play,False,,,2026-12-09T19:39Z
 2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,rushing_yards,Rushing Yards,19.5,18.5,25.18,51.95,28.45,5.68,29.1,0.2,OVER,0.5793,10.6,Value Play,True,,,2026-12-10T00:38Z
-2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,23.5,20.9,43.28,17.09,3.4,19.4,0.199,OVER,0.5789,10.5,Value Play,True,,,2026-12-10T20:31Z
+2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,23.5,20.9,43.28,17.09,3.4,19.4,0.199,OVER,0.5789,10.5,Value Play,True,,,2026-12-11T00:56Z
 2026_14_LAC_LV,LAC @ LV,Mike Washington Jr.,RB,LV,LAC,True,Active,,1.0,rushing_yards,Rushing Yards,29.5,31.5,35.1,18.89,28.45,5.6,19.0,0.197,OVER,0.5781,10.4,Value Play,False,,,2026-12-10T21:51Z
 2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,passing_interceptions,Interceptions,0.5,0.5,0.66,0.4,0.81,0.16,32.0,0.198,OVER,0.5785,10.4,Value Play,False,,,2026-12-08T08:10Z
-2026_14_BUF_GB,BUF @ GB,Khalil Shakir,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,40.5,35.5,46.31,66.62,29.69,5.81,14.3,0.196,OVER,0.5777,10.3,Value Play,True,,,2026-12-10T21:03Z
 2026_14_HOU_WAS,HOU @ WAS,Dalton Schultz,TE,HOU,WAS,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,19.5,24.38,32.86,19.77,3.88,18.9,0.196,OVER,0.5777,10.3,Value Play,True,,,2026-12-10T02:20Z
 2026_14_LA_SF,LA @ SF,Blake Corum,RB,LA,SF,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.22,2.29,1.43,-0.28,-11.2,-0.196,UNDER,0.5777,10.3,Value Play,True,,,2026-12-08T06:01Z
 2026_14_HOU_WAS,HOU @ WAS,Woody Marks,RB,HOU,WAS,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,77.5,54.5,71.03,68.5,33.19,-6.47,-8.3,-0.195,UNDER,0.5773,10.2,Value Play,True,,,2026-12-10T19:52Z
-2026_14_MIN_NE,MIN @ NE,Corey Kiner,RB,NE,MIN,True,Active,,1.0,rushing_yards,Rushing Yards,19.5,19.5,24.98,36.46,28.45,5.48,28.1,0.193,OVER,0.5765,10.1,Value Play,True,,,2026-12-10T22:52Z
-2026_14_KC_CIN,KC @ CIN,Mike Gesicki,TE,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,22.5,23.5,18.67,22.56,19.77,-3.83,-17.0,-0.194,UNDER,0.5769,10.1,Value Play,False,,,2026-12-09T16:30Z
+2026_14_MIN_NE,MIN @ NE,Jordan Addison,WR,MIN,NE,False,Active,Thumb,1.0,receiving_yards,Receiving Yards,41.5,36.5,35.74,32.22,29.69,-5.76,-13.9,-0.194,UNDER,0.5769,10.1,Value Play,True,,,2026-12-11T00:16Z
+2026_14_IND_PHI,IND @ PHI,DeVonta Smith,WR,PHI,IND,True,Limited,Glute,0.88,receiving_yards,Receiving Yards,70.5,64.5,64.8,92.97,29.69,-5.7,-8.1,-0.192,UNDER,0.5761,10.0,Value Play,False,,,2026-12-10T21:40Z
 2026_14_PIT_JAX,PIT @ JAX,Rico Dowdle,RB,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,7.5,7.5,10.78,2.54,17.09,3.28,43.7,0.192,OVER,0.5761,10.0,Value Play,False,,,2026-12-11T00:24Z
-2026_14_TB_BAL,TB @ BAL,Ted Hurst III,WR,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,25.5,24.5,31.17,23.78,29.69,5.67,22.2,0.191,OVER,0.5757,9.9,Value Play,False,,,2026-12-10T20:24Z
 2026_14_LA_SF,LA @ SF,Konata Mumpfield,WR,LA,SF,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.15,2.25,1.84,-0.35,-10.0,-0.19,UNDER,0.5753,9.8,Value Play,True,,,2026-12-08T06:01Z
 2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.77,1.76,1.43,0.27,18.0,0.189,OVER,0.575,9.8,Value Play,True,,,2026-12-10T20:50Z
 2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.3,1.92,1.05,-0.2,-13.3,-0.19,UNDER,0.5753,9.8,Value Play,False,,,2026-12-09T03:07Z
 2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,attempts,Pass Attempts,29.5,29.5,27.59,,10.14,-1.91,-6.5,-0.188,UNDER,0.5746,9.7,Value Play,False,,,2026-12-10T04:27Z
-2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,rushing_yards,Rushing Yards,95.5,91.5,90.19,119.7,28.45,-5.31,-5.6,-0.187,UNDER,0.5742,9.6,Value Play,False,,,2026-12-10T04:05Z
+2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,rushing_yards,Rushing Yards,95.5,91.5,90.19,119.7,28.45,-5.31,-5.6,-0.187,UNDER,0.5742,9.6,Value Play,False,,,2026-12-11T02:15Z
 2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,completions,Completions,22.5,21.5,21.2,22.38,6.94,-1.3,-5.8,-0.187,UNDER,0.5742,9.6,Value Play,True,,,2026-12-09T19:43Z
-2026_14_MIN_NE,MIN @ NE,Hunter Henry,TE,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,21.5,29.5,25.18,32.08,19.77,3.68,17.1,0.186,OVER,0.5738,9.5,Value Play,True,,,2026-12-10T23:40Z
+2026_14_ATL_CLE,ATL @ CLE,Denzel Boston,WR,CLE,ATL,True,Limited,Quadricep,0.88,receiving_yards,Receiving Yards,29.5,29.5,35.03,33.28,29.69,5.53,18.7,0.186,OVER,0.5738,9.5,Value Play,True,,,2026-12-10T23:31Z
 2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,rushing_yards,Rushing Yards,17.5,19.5,20.35,,15.44,2.85,16.3,0.185,OVER,0.5734,9.5,Value Play,False,,,2026-12-10T21:51Z
-2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,carries,Carries,18.5,17.5,17.63,17.27,4.71,-0.87,-4.7,-0.185,UNDER,0.5734,9.5,Value Play,True,,,2026-12-10T18:29Z
+2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,rushing_yards,Rushing Yards,46.5,53.5,51.74,19.36,28.45,5.24,11.3,0.184,OVER,0.573,9.4,Value Play,False,,,2026-12-10T21:47Z
 2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,completions,Completions,21.5,22.5,22.78,25.46,6.94,1.28,6.0,0.184,OVER,0.573,9.4,Value Play,True,,,2026-12-08T15:33Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,attempts,Pass Attempts,32.5,31.5,34.36,34.07,10.14,1.86,5.7,0.183,OVER,0.5726,9.3,Value Play,True,,,2026-12-09T01:25Z
-2026_14_DEN_NYJ,DEN @ NYJ,Pat Bryant,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,32.5,29.5,37.89,49.02,29.69,5.39,16.6,0.182,OVER,0.5722,9.2,Value Play,True,,,2026-12-10T19:04Z
 2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,rushing_yards,Rushing Yards,16.5,17.5,13.71,,15.44,-2.79,-16.9,-0.181,UNDER,0.5718,9.2,Value Play,False,,,2026-12-09T01:17Z
-2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,passing_yards,Passing Yards,209.5,205.5,195.13,,79.96,-14.37,-6.9,-0.18,UNDER,0.5714,9.1,Value Play,False,,,2026-12-10T19:08Z
+2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,passing_yards,Passing Yards,209.5,205.5,195.13,,79.96,-14.37,-6.9,-0.18,UNDER,0.5714,9.1,Value Play,False,,,2026-12-11T00:55Z
 2026_14_LAC_LV,LAC @ LV,Keaton Mitchell,RB,LAC,LV,False,Active,,1.0,rushing_yards,Rushing Yards,11.5,12.5,16.63,11.47,28.45,5.13,44.6,0.18,OVER,0.5714,9.1,Value Play,False,,,2026-12-10T22:18Z
 2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,completions,Completions,21.5,21.5,20.25,17.11,6.94,-1.25,-5.8,-0.18,UNDER,0.5714,9.1,Value Play,True,,,2026-12-09T05:51Z
 2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,completions,Completions,17.5,17.5,18.75,17.73,6.94,1.25,7.1,0.18,OVER,0.5714,9.1,Value Play,True,,,2026-12-09T05:44Z
-2026_14_TEN_DET,TEN @ DET,Jameson Williams,WR,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,61.5,60.5,56.28,75.14,29.69,-5.22,-8.5,-0.176,UNDER,0.5699,8.8,Lean,False,,,2026-12-10T18:27Z
+2026_14_TEN_DET,TEN @ DET,Jameson Williams,WR,DET,TEN,True,Active,,1.0,receiving_yards,Receiving Yards,61.5,60.5,56.28,75.14,29.69,-5.22,-8.5,-0.176,UNDER,0.5699,8.8,Lean,False,,,2026-12-11T01:48Z
 2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,rushing_yards,Rushing Yards,2.5,2.5,5.21,,15.44,2.71,108.4,0.176,OVER,0.5699,8.8,Lean,False,,,2026-12-09T23:04Z
+2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,passing_yards,Passing Yards,201.5,202.5,187.59,,79.96,-13.91,-6.9,-0.174,UNDER,0.5691,8.6,Lean,False,,,2026-12-09T04:01Z
 2026_14_NYG_SEA,NYG @ SEA,Cooper Kupp,WR,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,21.5,19.5,26.64,27.0,29.69,5.14,23.9,0.173,OVER,0.5687,8.6,Lean,True,,,2026-12-09T07:37Z
-2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,completions,Completions,17.5,17.5,16.29,,6.94,-1.21,-6.9,-0.174,UNDER,0.5691,8.6,Lean,False,,,2026-12-09T23:20Z
 2026_14_LAC_LV,LAC @ LV,Tre Tucker,WR,LV,LAC,True,Active,,1.0,receptions,Receptions,2.5,2.5,2.82,2.06,1.84,0.32,12.8,0.174,OVER,0.5691,8.6,Lean,False,,,2026-12-10T12:01Z
 2026_14_LA_SF,LA @ SF,Colby Parkinson,TE,LA,SF,False,Active,,1.0,receptions,Receptions,3.5,2.5,3.23,4.35,1.56,-0.27,-7.7,-0.173,UNDER,0.5687,8.6,Lean,False,,,2026-12-09T01:05Z
 2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,passing_interceptions,Interceptions,0.5,0.5,0.64,0.48,0.81,0.14,28.0,0.173,OVER,0.5687,8.6,Lean,False,,,2026-12-09T05:51Z
 2026_14_NO_CAR,NO @ CAR,Chris Olave,WR,NO,CAR,False,Active,,1.0,receiving_yards,Receiving Yards,56.5,53.5,61.61,60.38,29.69,5.11,9.0,0.172,OVER,0.5683,8.5,Lean,True,,,2026-12-10T23:20Z
 2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,attempts,Pass Attempts,36.5,35.5,34.77,40.08,10.14,-1.73,-4.7,-0.171,UNDER,0.5679,8.4,Lean,False,,,2026-12-08T22:35Z
-2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,40.5,45.5,46.08,95.22,33.19,5.58,13.8,0.168,OVER,0.5667,8.2,Lean,True,,,2026-12-10T01:00Z
+2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,40.5,45.5,46.08,95.22,33.19,5.58,13.8,0.168,OVER,0.5667,8.2,Lean,True,,,2026-12-11T00:56Z
 2026_14_IND_PHI,IND @ PHI,Laquon Treadwell,WR,IND,PHI,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,19.5,25.49,13.27,29.69,4.99,24.3,0.168,OVER,0.5667,8.2,Lean,False,,,2026-12-10T18:16Z
 2026_14_ATL_CLE,ATL @ CLE,Denzel Boston,WR,CLE,ATL,True,Limited,Quadricep,0.88,receptions,Receptions,2.5,2.5,2.19,2.58,1.84,-0.31,-12.4,-0.168,UNDER,0.5667,8.2,Lean,False,,,2026-12-10T01:24Z
 2026_14_LA_SF,LA @ SF,Brock Purdy,QB,SF,LA,True,Active,,1.0,attempts,Pass Attempts,32.5,32.5,30.81,30.66,10.14,-1.69,-5.2,-0.167,UNDER,0.5663,8.1,Lean,True,,,2026-12-09T17:36Z
 2026_14_TEN_DET,TEN @ DET,Gunnar Helm,TE,TEN,DET,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.76,2.58,1.56,0.26,10.4,0.167,OVER,0.5663,8.1,Lean,True,,,2026-12-09T11:59Z
-2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,passing_yards,Passing Yards,262.5,263.5,249.28,203.91,79.96,-13.22,-5.0,-0.165,UNDER,0.5655,8.0,Lean,True,,,2026-12-10T05:34Z
+2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,passing_yards,Passing Yards,198.5,210.5,185.54,207.16,79.96,-12.96,-6.5,-0.162,UNDER,0.5643,7.7,Lean,False,,,2026-12-11T02:31Z
+2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,passing_yards,Passing Yards,170.5,184.5,183.42,301.26,79.96,12.92,7.6,0.162,OVER,0.5643,7.7,Lean,True,,,2026-12-11T00:35Z
 2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,66.5,69.5,71.86,54.46,33.19,5.36,8.1,0.161,OVER,0.564,7.7,Lean,False,,,2026-12-10T11:32Z
+2026_14_BUF_GB,BUF @ GB,Khalil Shakir,WR,BUF,GB,False,Active,,1.0,receiving_yards,Receiving Yards,41.5,35.5,46.31,66.62,29.69,4.81,11.6,0.162,OVER,0.5643,7.7,Lean,True,,,2026-12-11T02:40Z
 2026_14_LA_SF,LA @ SF,Christian McCaffrey,RB,SF,LA,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,97.5,95.5,92.19,93.62,33.19,-5.31,-5.4,-0.16,UNDER,0.5636,7.6,Lean,True,,,2026-12-10T01:01Z
+2026_14_NYG_SEA,NYG @ SEA,Rashid Shaheed,WR,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,18.5,22.26,16.55,29.69,4.76,27.2,0.16,OVER,0.5636,7.6,Lean,False,,,2026-12-11T00:26Z
 2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.63,0.18,0.81,0.13,26.0,0.16,OVER,0.5636,7.6,Lean,False,,,2026-12-07T07:21Z
 2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.63,,0.81,0.13,26.0,0.16,OVER,0.5636,7.6,Lean,False,,,2026-12-09T06:01Z
 2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.63,,0.81,0.13,26.0,0.16,OVER,0.5636,7.6,Lean,False,,,2026-12-09T08:21Z
 2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.63,1.3,0.81,0.13,26.0,0.16,OVER,0.5636,7.6,Lean,True,,,2026-12-09T04:26Z
 2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,57.5,57.5,62.7,71.09,33.19,5.2,9.0,0.157,OVER,0.5624,7.4,Lean,True,,,2026-12-10T17:02Z
 2026_14_CHI_MIA,CHI @ MIA,Luther Burden III,WR,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,56.5,54.5,51.8,61.8,29.69,-4.7,-8.3,-0.158,UNDER,0.5628,7.4,Lean,False,,,2026-12-10T17:49Z
-2026_14_IND_PHI,IND @ PHI,DeVonta Smith,WR,PHI,IND,True,Limited,Glute,0.88,receiving_yards,Receiving Yards,69.5,64.5,64.8,92.97,29.69,-4.7,-6.8,-0.158,UNDER,0.5628,7.4,Lean,False,,,2026-12-10T21:23Z
+2026_14_TB_BAL,TB @ BAL,Ted Hurst III,WR,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,26.5,24.5,31.17,23.78,29.69,4.67,17.6,0.157,OVER,0.5624,7.4,Lean,False,,,2026-12-10T21:28Z
 2026_14_TEN_DET,TEN @ DET,Carnell Tate,WR,TEN,DET,False,Active,Shoulder,1.0,receptions,Receptions,5.5,5.5,5.21,5.04,1.84,-0.29,-5.3,-0.158,UNDER,0.5628,7.4,Lean,True,,,2026-12-08T22:51Z
+2026_14_TB_BAL,TB @ BAL,Ted Hurst III,WR,TB,BAL,False,Active,,1.0,receptions,Receptions,2.5,1.5,2.21,1.6,1.84,-0.29,-11.6,-0.158,UNDER,0.5628,7.4,Lean,True,,,2026-12-10T21:28Z
 2026_14_HOU_WAS,HOU @ WAS,Treylon Burks,WR,WAS,HOU,True,Active,Hip,1.0,receptions,Receptions,2.5,2.5,2.21,1.74,1.84,-0.29,-11.6,-0.158,UNDER,0.5628,7.4,Lean,True,,,2026-12-10T01:10Z
+2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,passing_yards,Passing Yards,246.5,243.5,234.06,209.31,79.96,-12.44,-5.0,-0.156,UNDER,0.562,7.3,Lean,True,,,2026-12-10T23:20Z
+2026_14_LAC_LV,LAC @ LV,Quentin Johnston,WR,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,21.5,22.5,26.13,22.79,29.69,4.63,21.5,0.156,OVER,0.562,7.3,Lean,True,,,2026-12-10T14:12Z
 2026_14_TB_BAL,TB @ BAL,Bucky Irving,RB,TB,BAL,False,Active,,1.0,rushing_yards,Rushing Yards,87.5,86.5,83.05,113.33,28.45,-4.45,-5.1,-0.156,UNDER,0.562,7.3,Lean,False,,,2026-12-10T00:37Z
 2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,completions,Completions,19.5,19.5,20.58,17.37,6.94,1.08,5.5,0.156,OVER,0.562,7.3,Lean,False,,,2026-12-09T05:49Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,passing_yards,Passing Yards,261.5,258.5,249.28,214.38,79.96,-12.22,-4.7,-0.153,UNDER,0.5608,7.1,Lean,True,,,2026-12-10T00:41Z
-2026_14_ATL_CLE,ATL @ CLE,Denzel Boston,WR,CLE,ATL,True,Limited,Quadricep,0.88,receiving_yards,Receiving Yards,30.5,29.5,35.03,33.28,29.69,4.53,14.9,0.153,OVER,0.5608,7.1,Lean,True,,,2026-12-10T23:30Z
+2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,passing_yards,Passing Yards,261.5,263.5,249.28,203.91,79.96,-12.22,-4.7,-0.153,UNDER,0.5608,7.1,Lean,True,,,2026-12-11T01:12Z
 2026_14_MIN_NE,MIN @ NE,T.J. Hockenson,TE,MIN,NE,False,Active,,1.0,receptions,Receptions,4.5,4.5,4.26,4.25,1.56,-0.24,-5.3,-0.154,UNDER,0.5612,7.1,Lean,True,,,2026-12-07T07:29Z
 2026_14_KC_CIN,KC @ CIN,Chase Brown,RB,CIN,KC,True,Active,,1.0,receptions,Receptions,3.5,3.5,3.72,3.66,1.43,0.22,6.3,0.154,OVER,0.5612,7.1,Lean,True,,,2026-12-08T08:41Z
-2026_14_TB_BAL,TB @ BAL,Ja'Kobi Lane,WR,BAL,TB,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.78,0.57,1.84,0.28,18.7,0.152,OVER,0.5604,7.0,Lean,False,,,2026-12-09T21:10Z
+2026_14_MIN_NE,MIN @ NE,T.J. Hockenson,TE,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,39.5,46.5,36.49,40.05,19.77,-3.01,-7.6,-0.152,UNDER,0.5604,7.0,Lean,False,,,2026-12-11T00:25Z
 2026_14_ATL_CLE,ATL @ CLE,Jahan Dotson,WR,ATL,CLE,False,Limited,Hamstring,0.88,receptions,Receptions,1.5,1.5,1.78,1.48,1.84,0.28,18.7,0.152,OVER,0.5604,7.0,Lean,False,,,2026-12-10T23:25Z
+2026_14_TB_BAL,TB @ BAL,Ja'Kobi Lane,WR,BAL,TB,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.78,0.57,1.84,0.28,18.7,0.152,OVER,0.5604,7.0,Lean,False,,,2026-12-09T21:10Z
 2026_14_KC_CIN,KC @ CIN,Josh Downs,WR,KC,CIN,False,Active,,1.0,receptions,Receptions,3.5,4.5,3.22,3.8,1.84,-0.28,-8.0,-0.152,UNDER,0.5604,7.0,Lean,False,,,2026-12-08T15:40Z
 2026_14_IND_PHI,IND @ PHI,Deion Burks,WR,IND,PHI,False,Active,,1.0,receiving_yards,Receiving Yards,13.5,13.5,17.99,3.67,29.69,4.49,33.3,0.151,OVER,0.56,6.9,Lean,False,,,2026-12-10T18:12Z
 2026_14_NO_CAR,NO @ CAR,Jalen Coker,WR,CAR,NO,True,Active,,1.0,receiving_yards,Receiving Yards,47.5,46.5,51.97,21.43,29.69,4.47,9.4,0.151,OVER,0.56,6.9,Lean,False,,,2026-12-10T17:33Z
 2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,completions,Completions,16.5,18.5,17.55,,6.94,1.05,6.4,0.151,OVER,0.56,6.9,Lean,False,,,2026-12-10T20:53Z
-2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,passing_yards,Passing Yards,171.5,184.5,183.42,301.26,79.96,11.92,7.0,0.149,OVER,0.5592,6.8,Lean,True,,,2026-12-11T00:17Z
-2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,passing_yards,Passing Yards,199.5,202.5,187.59,,79.96,-11.91,-6.0,-0.149,UNDER,0.5592,6.8,Lean,False,,,2026-12-10T21:47Z
-2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,52.5,47.5,57.42,53.51,33.19,4.92,9.4,0.148,OVER,0.5588,6.7,Lean,True,,,2026-12-10T15:40Z
+2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,passing_yards,Passing Yards,241.5,238.5,229.47,242.94,79.96,-12.03,-5.0,-0.15,UNDER,0.5596,6.8,Lean,False,,,2026-12-09T19:21Z
+2026_14_IND_PHI,IND @ PHI,Saquon Barkley,RB,PHI,IND,True,Active,Neck,1.0,scrimmage_yards,Rush + Rec Yards,68.5,69.5,63.53,60.38,33.19,-4.97,-7.3,-0.15,UNDER,0.5596,6.8,Lean,True,,,2026-12-10T23:49Z
 2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,passing_interceptions,Interceptions,0.5,0.5,0.62,0.34,0.81,0.12,24.0,0.148,OVER,0.5588,6.7,Lean,False,,,2026-12-08T08:19Z
-2026_14_MIN_NE,MIN @ NE,Justin Jefferson,WR,MIN,NE,False,Active,,1.0,receptions,Receptions,6.5,6.5,6.23,9.11,1.84,-0.27,-4.2,-0.147,UNDER,0.5584,6.6,Lean,False,,,2026-12-10T23:14Z
-2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,42.5,43.5,37.67,41.2,33.19,-4.83,-11.4,-0.146,UNDER,0.558,6.5,Lean,True,,,2026-12-10T05:07Z
-2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,rushing_yards,Rushing Yards,68.5,69.5,64.34,79.22,28.45,-4.16,-6.1,-0.146,UNDER,0.558,6.5,Lean,False,,,2026-12-10T18:27Z
+2026_14_IND_PHI,IND @ PHI,Darius Cooper,WR,PHI,IND,True,Active,,1.0,receiving_yards,Receiving Yards,29.5,31.5,33.8,41.47,29.69,4.3,14.6,0.145,OVER,0.5576,6.5,Lean,True,,,2026-12-11T00:55Z
 2026_14_DEN_NYJ,DEN @ NYJ,Evan Engram,TE,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,18.5,19.5,21.38,32.32,19.77,2.88,15.6,0.146,OVER,0.558,6.5,Lean,True,,,2026-12-09T11:41Z
 2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,attempts,Pass Attempts,29.5,29.5,30.97,26.93,10.14,1.47,5.0,0.145,OVER,0.5576,6.5,Lean,False,,,2026-12-09T06:08Z
 2026_14_KC_CIN,KC @ CIN,Kenneth Walker III,RB,KC,CIN,False,Active,,1.0,carries,Carries,19.5,18.5,18.81,15.79,4.71,-0.69,-3.5,-0.146,UNDER,0.558,6.5,Lean,True,,,2026-12-08T21:04Z
-2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,passing_yards,Passing Yards,245.5,243.5,234.06,209.31,79.96,-11.44,-4.7,-0.143,UNDER,0.5569,6.3,Lean,True,,,2026-12-10T23:20Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.65,2.17,1.05,0.15,10.0,0.143,OVER,0.5569,6.3,Lean,True,,,2026-12-09T08:26Z
 2026_14_MIN_NE,MIN @ NE,Cody White,WR,MIN,NE,False,Active,,1.0,receptions,Receptions,1.5,0.5,1.24,0.3,1.84,-0.26,-17.3,-0.141,UNDER,0.5561,6.2,Lean,True,,,2026-12-10T19:32Z
 2026_14_KC_CIN,KC @ CIN,Tee Higgins,WR,CIN,KC,True,Limited,Hamstring,0.88,receptions,Receptions,4.5,4.5,4.76,5.0,1.84,0.26,5.8,0.141,OVER,0.5561,6.2,Lean,True,,,2026-12-08T20:41Z
-2026_14_NO_CAR,NO @ CAR,Tommy Tremble,TE,CAR,NO,True,Active,Knee,1.0,receptions,Receptions,2.5,2.5,2.72,2.23,1.56,0.22,8.8,0.141,OVER,0.5561,6.2,Lean,False,,,2026-12-09T17:58Z
 2026_14_TEN_DET,TEN @ DET,Daniel Bellinger,TE,TEN,DET,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.72,2.1,1.56,0.22,14.7,0.141,OVER,0.5561,6.2,Lean,True,,,2026-12-09T11:59Z
+2026_14_NO_CAR,NO @ CAR,Tommy Tremble,TE,CAR,NO,True,Active,Knee,1.0,receptions,Receptions,2.5,2.5,2.72,2.23,1.56,0.22,8.8,0.141,OVER,0.5561,6.2,Lean,False,,,2026-12-09T17:58Z
 2026_14_DEN_NYJ,DEN @ NYJ,Jonah Coleman,RB,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,18.5,17.89,25.45,17.09,2.39,15.4,0.14,OVER,0.5557,6.1,Lean,True,,,2026-12-10T19:04Z
 2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,attempts,Pass Attempts,28.5,28.5,29.92,21.83,10.14,1.42,5.0,0.14,OVER,0.5557,6.1,Lean,False,,,2026-12-10T01:10Z
 2026_14_TEN_DET,TEN @ DET,Jared Goff,QB,DET,TEN,True,Active,,1.0,passing_yards,Passing Yards,282.5,279.5,271.49,331.44,79.96,-11.01,-3.9,-0.138,UNDER,0.5549,5.9,Lean,False,,,2026-12-10T18:29Z
+2026_14_MIN_NE,MIN @ NE,Hunter Henry,TE,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,22.5,29.5,25.18,32.08,19.77,2.68,11.9,0.136,OVER,0.5541,5.8,Lean,True,,,2026-12-10T23:40Z
 2026_14_ATL_CLE,ATL @ CLE,Drake London,WR,ATL,CLE,False,Active,,1.0,receptions,Receptions,4.5,5.5,4.25,5.07,1.84,-0.25,-5.6,-0.136,UNDER,0.5541,5.8,Lean,False,,,2026-12-10T23:25Z
 2026_14_TEN_DET,TEN @ DET,Elic Ayomanor,WR,TEN,DET,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.75,3.7,1.84,0.25,10.0,0.136,OVER,0.5541,5.8,Lean,True,,,2026-12-09T11:59Z
 2026_14_NO_CAR,NO @ CAR,Juwan Johnson,TE,NO,CAR,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.71,0.88,1.56,0.21,14.0,0.135,OVER,0.5537,5.7,Lean,False,,,2026-12-09T06:01Z
-2026_14_MIN_NE,MIN @ NE,Cody White,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,6.5,14.48,6.19,29.69,3.98,37.9,0.134,OVER,0.5533,5.6,Lean,False,,,2026-12-10T23:54Z
+2026_14_MIN_NE,MIN @ NE,Cody White,WR,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,6.5,14.48,6.19,29.69,3.98,37.9,0.134,OVER,0.5533,5.6,Lean,False,,,2026-12-11T02:29Z
 2026_14_NYG_SEA,NYG @ SEA,Zach Charbonnet,RB,SEA,NYG,True,Active,,1.0,receptions,Receptions,2.5,2.5,2.31,1.36,1.43,-0.19,-7.6,-0.133,UNDER,0.5529,5.6,Lean,True,,,2026-12-09T04:26Z
 2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,attempts,Pass Attempts,32.5,30.5,31.17,36.78,10.14,-1.33,-4.1,-0.131,UNDER,0.5521,5.4,Lean,False,,,2026-12-09T03:56Z
 2026_14_IND_PHI,IND @ PHI,Deion Burks,WR,IND,PHI,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.26,0.65,1.84,-0.24,-16.0,-0.13,UNDER,0.5517,5.3,Lean,True,,,2026-12-10T18:12Z
 2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,rushing_yards,Rushing Yards,16.5,15.5,20.18,16.45,28.45,3.68,22.3,0.129,OVER,0.5513,5.2,Lean,False,,,2026-12-10T01:51Z
+2026_14_KC_CIN,KC @ CIN,Noah Gray,TE,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,15.5,18.5,18.03,25.44,19.77,2.53,16.3,0.128,OVER,0.5509,5.2,Lean,True,,,2026-12-11T01:01Z
+2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,receiving_yards,Receiving Yards,28.5,26.5,26.31,39.06,17.09,-2.19,-7.7,-0.128,UNDER,0.5509,5.2,Lean,False,,,2026-12-10T22:33Z
 2026_14_HOU_WAS,HOU @ WAS,Treylon Burks,WR,WAS,HOU,True,Active,Hip,1.0,receiving_yards,Receiving Yards,30.5,28.5,34.27,42.01,29.69,3.77,12.4,0.127,OVER,0.5505,5.1,Lean,True,,,2026-12-10T01:49Z
-2026_14_NYG_SEA,NYG @ SEA,Rashid Shaheed,WR,SEA,NYG,True,Active,,1.0,receiving_yards,Receiving Yards,18.5,18.5,22.26,16.55,29.69,3.76,20.3,0.127,OVER,0.5505,5.1,Lean,False,,,2026-12-10T06:15Z
-2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,8.5,13.65,6.58,17.09,2.15,18.7,0.126,OVER,0.5501,5.0,Lean,False,,,2026-12-11T00:18Z
+2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,8.5,13.65,6.58,17.09,2.15,18.7,0.126,OVER,0.5501,5.0,Lean,False,,,2026-12-11T01:33Z
 2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,17.5,18.5,15.37,27.0,17.09,-2.13,-12.2,-0.125,UNDER,0.5497,4.9,Lean,False,,,2026-12-10T18:27Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,attempts,Pass Attempts,30.5,29.5,31.77,40.74,10.14,1.27,4.2,0.125,OVER,0.5497,4.9,Lean,True,,,2026-12-09T01:23Z
 2026_14_KC_CIN,KC @ CIN,Joe Burrow,QB,CIN,KC,True,Limited,Ankle,0.88,passing_tds,Passing TDs,1.5,1.5,1.37,1.28,1.05,-0.13,-8.7,-0.124,UNDER,0.5493,4.9,Lean,True,,,2026-12-08T08:10Z
 2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,attempts,Pass Attempts,32.5,32.5,33.75,29.76,10.14,1.25,3.8,0.123,OVER,0.5489,4.8,Lean,False,,,2026-12-10T21:46Z
 2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.6,0.0,0.81,0.1,20.0,0.123,OVER,0.5489,4.8,Lean,False,,,2026-12-09T03:32Z
-2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.6,,0.81,0.1,20.0,0.123,OVER,0.5489,4.8,Lean,False,,,2026-12-09T03:44Z
 2026_14_IND_PHI,IND @ PHI,Joe Milton III,QB,PHI,IND,True,Active,Quadricep,1.0,passing_interceptions,Interceptions,0.5,0.5,0.6,,0.81,0.1,20.0,0.123,OVER,0.5489,4.8,Lean,False,,,2026-12-09T08:42Z
+2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.6,,0.81,0.1,20.0,0.123,OVER,0.5489,4.8,Lean,False,,,2026-12-09T03:44Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.6,2.43,0.81,0.1,20.0,0.123,OVER,0.5489,4.8,Lean,True,,,2026-12-09T02:52Z
 2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,scrimmage_yards,Rush + Rec Yards,113.5,110.5,117.51,185.45,33.19,4.01,3.5,0.121,OVER,0.5482,4.7,Lean,True,,,2026-12-10T19:54Z
-2026_14_LAC_LV,LAC @ LV,Quentin Johnston,WR,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,22.5,22.5,26.13,22.79,29.69,3.63,16.1,0.122,OVER,0.5486,4.7,Lean,True,,,2026-12-09T18:20Z
 2026_14_CHI_MIA,CHI @ MIA,Kalif Raymond,WR,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,19.5,24.1,12.34,29.69,3.6,17.6,0.121,OVER,0.5482,4.7,Lean,False,,,2026-12-10T21:05Z
-2026_14_IND_PHI,IND @ PHI,Saquon Barkley,RB,PHI,IND,True,Active,Neck,1.0,scrimmage_yards,Rush + Rec Yards,67.5,69.5,63.53,60.38,33.19,-3.97,-5.9,-0.12,UNDER,0.5478,4.6,Lean,True,,,2026-12-10T22:26Z
 2026_14_CHI_MIA,CHI @ MIA,Kalif Raymond,WR,CHI,MIA,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.28,1.68,1.84,-0.22,-8.8,-0.12,UNDER,0.5478,4.6,Lean,True,,,2026-12-10T03:55Z
+2026_14_MIN_NE,MIN @ NE,Aaron Jones Sr.,RB,MIN,NE,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,53.5,47.5,57.42,53.51,33.19,3.92,7.3,0.118,OVER,0.547,4.4,Lean,True,,,2026-12-11T01:03Z
+2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,attempts,Pass Attempts,29.5,30.5,30.7,25.13,10.14,1.2,4.1,0.118,OVER,0.547,4.4,Lean,False,,,2026-12-11T02:28Z
 2026_14_PIT_JAX,PIT @ JAX,Pat Freiermuth,TE,PIT,JAX,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.68,3.33,1.56,0.18,7.2,0.115,OVER,0.5458,4.2,Lean,True,,,2026-12-09T01:23Z
 2026_14_BUF_GB,BUF @ GB,Josh Jacobs,RB,GB,BUF,True,Limited,Finger,0.88,receiving_yards,Receiving Yards,17.5,18.5,15.55,,17.09,-1.95,-11.1,-0.114,UNDER,0.5454,4.1,Lean,False,,,2026-12-10T02:32Z
 2026_14_HOU_WAS,HOU @ WAS,Stefon Diggs,WR,WAS,HOU,True,Active (Rest),Not injury related - resting player,1.0,receptions,Receptions,4.5,4.5,4.71,4.6,1.84,0.21,4.7,0.114,OVER,0.5454,4.1,Lean,True,,,2026-12-10T01:10Z
+2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,scrimmage_yards,Rush + Rec Yards,78.5,81.5,82.25,93.1,33.19,3.75,4.8,0.113,OVER,0.545,4.0,Lean,True,,,2026-12-11T00:44Z
 2026_14_IND_PHI,IND @ PHI,Anthony Gould,WR,IND,PHI,False,Active,,1.0,receiving_yards,Receiving Yards,18.5,19.5,21.86,94.78,29.69,3.36,18.2,0.113,OVER,0.545,4.0,Lean,True,,,2026-12-10T21:21Z
 2026_14_NO_CAR,NO @ CAR,Tetairoa McMillan,WR,CAR,NO,True,Active,,1.0,receiving_yards,Receiving Yards,67.5,64.5,64.15,52.98,29.69,-3.35,-5.0,-0.113,UNDER,0.545,4.0,Lean,True,,,2026-12-10T05:47Z
 2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,carries,Carries,14.5,14.5,13.97,11.9,4.71,-0.53,-3.7,-0.113,UNDER,0.545,4.0,Lean,True,,,2026-12-10T22:50Z
+2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,rushing_yards,Rushing Yards,67.5,69.5,64.34,79.22,28.45,-3.16,-4.7,-0.111,UNDER,0.5442,3.9,Lean,False,,,2026-12-10T23:24Z
 2026_14_LA_SF,LA @ SF,Christian McCaffrey,RB,SF,LA,True,Active,,1.0,rushing_yards,Rushing Yards,58.5,56.5,61.66,44.16,28.45,3.16,5.4,0.111,OVER,0.5442,3.9,Lean,False,,,2026-12-10T08:12Z
 2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.59,0.62,0.81,0.09,18.0,0.111,OVER,0.5442,3.9,Lean,True,,,2026-12-09T06:08Z
 2026_14_HOU_WAS,HOU @ WAS,Jayden Daniels,QB,WAS,HOU,True,Limited,Ankle,0.88,passing_interceptions,Interceptions,0.5,0.5,0.59,0.24,0.81,0.09,18.0,0.111,OVER,0.5442,3.9,Lean,False,,,2026-12-10T13:15Z
 2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.59,1.89,0.81,0.09,18.0,0.111,OVER,0.5442,3.9,Lean,True,,,2026-12-09T23:02Z
+2026_14_TEN_DET,TEN @ DET,Isaac TeSlaa,WR,DET,TEN,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.7,0.78,1.84,0.2,13.3,0.109,OVER,0.5434,3.7,Lean,False,,,2026-12-11T01:48Z
 2026_14_NO_CAR,NO @ CAR,Jordyn Tyson,WR,NO,CAR,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.3,2.2,1.84,-0.2,-5.7,-0.109,UNDER,0.5434,3.7,Lean,True,,,2026-12-09T06:01Z
 2026_14_HOU_WAS,HOU @ WAS,Dalton Schultz,TE,HOU,WAS,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.33,2.44,1.56,-0.17,-6.8,-0.109,UNDER,0.5434,3.7,Lean,True,,,2026-12-09T08:41Z
 2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,attempts,Pass Attempts,29.5,30.5,30.59,33.28,10.14,1.09,3.7,0.107,OVER,0.5426,3.6,Lean,True,,,2026-12-08T15:40Z
 2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,completions,Completions,18.5,18.5,17.76,,6.94,-0.74,-4.0,-0.107,UNDER,0.5426,3.6,Lean,False,,,2026-12-09T06:01Z
 2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,rushing_yards,Rushing Yards,17.5,17.5,19.13,,15.44,1.63,9.3,0.106,OVER,0.5422,3.5,Lean,False,,,2026-12-09T00:51Z
 2026_14_TEN_DET,TEN @ DET,Jared Goff,QB,DET,TEN,True,Active,,1.0,attempts,Pass Attempts,33.5,33.5,32.43,30.3,10.14,-1.07,-3.2,-0.106,UNDER,0.5422,3.5,Lean,True,,,2026-12-08T22:31Z
-2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,carries,Carries,17.5,17.5,17.0,17.34,4.71,-0.5,-2.9,-0.106,UNDER,0.5422,3.5,Lean,True,,,2026-12-09T08:21Z
+2026_14_IND_PHI,IND @ PHI,Jonathan Taylor,RB,IND,PHI,False,Active,,1.0,carries,Carries,17.5,17.5,17.0,17.34,4.71,-0.5,-2.9,-0.106,UNDER,0.5422,3.5,Lean,True,,,2026-12-11T01:41Z
+2026_14_DEN_NYJ,DEN @ NYJ,Jaylen Waddle,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,39.5,36.5,42.59,25.95,29.69,3.09,7.8,0.104,OVER,0.5414,3.4,Lean,False,,,2026-12-10T19:04Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,rushing_yards,Rushing Yards,10.5,12.5,12.12,,15.44,1.62,15.4,0.105,OVER,0.5418,3.4,Lean,False,,,2026-12-09T23:51Z
 2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.61,2.12,1.05,0.11,7.3,0.105,OVER,0.5418,3.4,Lean,True,,,2026-12-08T09:36Z
 2026_14_LAC_LV,LAC @ LV,Omarion Hampton,RB,LAC,LV,False,Active,,1.0,rushing_yards,Rushing Yards,71.5,59.5,74.43,68.87,28.45,2.93,4.1,0.103,OVER,0.541,3.3,Lean,False,,,2026-12-10T22:14Z
@@ -460,12 +468,9 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_DEN_NYJ,DEN @ NYJ,Courtland Sutton,WR,DEN,NYJ,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.31,3.29,1.84,-0.19,-7.6,-0.103,UNDER,0.541,3.3,Lean,False,,,2026-12-09T11:38Z
 2026_14_PIT_JAX,PIT @ JAX,Mason Rudolph,QB,PIT,JAX,False,Active,,1.0,completions,Completions,18.5,18.5,19.21,31.94,6.94,0.71,3.8,0.102,OVER,0.5406,3.2,Lean,True,,,2026-12-09T01:22Z
 2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,attempts,Pass Attempts,27.5,32.5,28.52,,10.14,1.02,3.7,0.101,OVER,0.5402,3.1,Lean,False,,,2026-12-10T20:20Z
-2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,passing_yards,Passing Yards,185.5,200.5,177.49,269.41,79.96,-8.01,-4.3,-0.1,UNDER,0.5398,3.1,Pass,False,,,2026-12-11T00:17Z
-2026_14_LAC_LV,LAC @ LV,Keaton Mitchell,RB,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,10.5,8.5,12.21,9.05,17.09,1.71,16.3,0.1,OVER,0.5398,3.1,Pass,False,,,2026-12-10T22:23Z
 2026_14_ATL_CLE,ATL @ CLE,Andy Dalton,QB,ATL,CLE,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.58,,0.81,0.08,16.0,0.099,OVER,0.5394,3.0,Pass,False,,,2026-12-09T03:29Z
 2026_14_TEN_DET,TEN @ DET,Calvin Ridley,WR,TEN,DET,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.68,1.67,1.84,0.18,12.0,0.098,OVER,0.539,2.9,Pass,True,,,2026-12-09T14:04Z
 2026_14_BUF_GB,BUF @ GB,Christian Watson,WR,GB,BUF,True,Limited,Rib,0.88,receptions,Receptions,4.5,4.5,4.32,4.39,1.84,-0.18,-4.0,-0.098,UNDER,0.539,2.9,Pass,True,,,2026-12-10T02:31Z
-2026_14_NYG_SEA,NYG @ SEA,Isaiah Likely,TE,NYG,SEA,False,Active,Ankle,1.0,receiving_yards,Receiving Yards,48.5,50.5,50.37,50.15,19.77,1.87,3.9,0.095,OVER,0.5378,2.7,Pass,True,,,2026-12-10T20:20Z
 2026_14_MIN_NE,MIN @ NE,Hunter Henry,TE,NE,MIN,True,Active,,1.0,receptions,Receptions,2.5,3.5,2.65,2.79,1.56,0.15,6.0,0.096,OVER,0.5382,2.7,Pass,True,,,2026-12-09T22:52Z
 2026_14_NO_CAR,NO @ CAR,Mitchell Evans,TE,CAR,NO,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.65,2.47,1.56,0.15,10.0,0.096,OVER,0.5382,2.7,Pass,True,,,2026-12-10T19:18Z
 2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.4,1.06,1.05,-0.1,-6.7,-0.095,UNDER,0.5378,2.7,Pass,True,,,2026-12-09T06:18Z
@@ -476,11 +481,13 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_HOU_WAS,HOU @ WAS,Marvin Harrison Jr.,WR,HOU,WAS,False,Active,,1.0,receiving_yards,Receiving Yards,31.5,34.5,34.18,37.09,29.69,2.68,8.5,0.09,OVER,0.5359,2.3,Pass,True,,,2026-12-10T01:49Z
 2026_14_CHI_MIA,CHI @ MIA,D'Andre Swift,RB,CHI,MIA,False,Limited,Knee,0.88,receiving_yards,Receiving Yards,14.5,14.5,12.96,11.19,17.09,-1.54,-10.6,-0.09,UNDER,0.5359,2.3,Pass,True,,,2026-12-10T21:05Z
 2026_14_KC_CIN,KC @ CIN,Jack Endries,TE,CIN,KC,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.64,1.3,1.56,0.14,9.3,0.09,OVER,0.5359,2.3,Pass,False,,,2026-12-09T02:08Z
+2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,passing_yards,Passing Yards,205.5,209.5,198.37,167.99,79.96,-7.13,-3.5,-0.089,UNDER,0.5355,2.2,Pass,True,,,2026-12-10T21:56Z
+2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,passing_yards,Passing Yards,184.5,200.5,177.49,269.41,79.96,-7.01,-3.8,-0.088,UNDER,0.5351,2.2,Pass,False,,,2026-12-11T00:17Z
 2026_14_BUF_GB,BUF @ GB,DJ Moore,WR,BUF,GB,False,Active,,1.0,receptions,Receptions,4.5,4.5,4.34,5.97,1.84,-0.16,-3.6,-0.087,UNDER,0.5347,2.1,Pass,False,,,2026-12-10T02:20Z
 2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,completions,Completions,19.5,19.5,18.91,20.16,6.94,-0.59,-3.0,-0.085,UNDER,0.5339,1.9,Pass,False,,,2026-12-08T09:24Z
 2026_14_TB_BAL,TB @ BAL,Justice Hill,RB,BAL,TB,True,Active,,1.0,carries,Carries,5.5,5.5,5.9,7.46,4.71,0.4,7.3,0.085,OVER,0.5339,1.9,Pass,True,,,2026-12-09T19:53Z
-2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,scrimmage_yards,Rush + Rec Yards,79.5,81.5,82.25,93.1,33.19,2.75,3.5,0.083,OVER,0.5331,1.8,Pass,True,,,2026-12-10T02:01Z
-2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,rushing_yards,Rushing Yards,46.5,47.5,48.87,61.23,28.45,2.37,5.1,0.083,OVER,0.5331,1.8,Pass,True,,,2026-12-09T05:55Z
+2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,40.5,42.5,43.29,71.58,33.19,2.79,6.9,0.084,OVER,0.5335,1.8,Pass,True,,,2026-12-11T01:12Z
+2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,rushing_yards,Rushing Yards,46.5,47.5,48.87,61.23,28.45,2.37,5.1,0.083,OVER,0.5331,1.8,Pass,True,,,2026-12-11T02:14Z
 2026_14_HOU_WAS,HOU @ WAS,Austin Ekeler,RB,WAS,HOU,True,Active,Knee,1.0,receiving_yards,Receiving Yards,13.5,14.5,12.07,19.84,17.09,-1.43,-10.6,-0.084,UNDER,0.5335,1.8,Pass,False,,,2026-12-10T02:10Z
 2026_14_HOU_WAS,HOU @ WAS,Woody Marks,RB,HOU,WAS,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.38,2.19,1.43,-0.12,-4.8,-0.084,UNDER,0.5335,1.8,Pass,True,,,2026-12-09T19:48Z
 2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,completions,Completions,22.5,23.5,23.07,20.66,6.94,0.57,2.5,0.082,OVER,0.5327,1.7,Pass,False,,,2026-12-08T15:16Z
@@ -489,30 +496,27 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_PIT_JAX,PIT @ JAX,Michael Pittman Jr.,WR,PIT,JAX,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.65,1.78,1.84,0.15,10.0,0.082,OVER,0.5327,1.7,Pass,True,,,2026-12-10T22:44Z
 2026_14_BUF_GB,BUF @ GB,Ray Davis,RB,BUF,GB,False,Active,,1.0,rushing_yards,Rushing Yards,4.5,4.5,6.8,10.0,28.45,2.3,51.1,0.081,OVER,0.5323,1.6,Pass,True,,,2026-12-10T01:56Z
 2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,16.5,20.5,17.89,14.14,17.09,1.39,8.4,0.081,OVER,0.5323,1.6,Pass,False,,,2026-12-10T05:06Z
+2026_14_DEN_NYJ,DEN @ NYJ,Pat Bryant,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,35.5,29.5,37.89,49.02,29.69,2.39,6.7,0.08,OVER,0.5319,1.5,Pass,True,,,2026-12-11T02:38Z
 2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,carries,Carries,19.5,19.5,19.87,29.29,4.71,0.37,1.9,0.079,OVER,0.5315,1.5,Pass,True,,,2026-12-09T17:31Z
-2026_14_MIN_NE,MIN @ NE,Eli Raridon,TE,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,18.5,21.5,20.05,33.15,19.77,1.55,8.4,0.078,OVER,0.5311,1.4,Pass,True,,,2026-12-11T00:19Z
+2026_14_MIN_NE,MIN @ NE,Eli Raridon,TE,NE,MIN,True,Active,,1.0,receiving_yards,Receiving Yards,18.5,21.5,20.05,33.15,19.77,1.55,8.4,0.078,OVER,0.5311,1.4,Pass,True,,,2026-12-11T00:31Z
 2026_14_HOU_WAS,HOU @ WAS,Jacory Croskey-Merritt,RB,WAS,HOU,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,62.5,64.5,65.07,40.8,33.19,2.57,4.1,0.077,OVER,0.5307,1.3,Pass,False,,,2026-12-10T02:07Z
-2026_14_IND_PHI,IND @ PHI,Darius Cooper,WR,PHI,IND,True,Active,,1.0,receiving_yards,Receiving Yards,31.5,31.5,33.8,41.47,29.69,2.3,7.3,0.077,OVER,0.5307,1.3,Pass,True,,,2026-12-10T18:48Z
-2026_14_KC_CIN,KC @ CIN,Noah Gray,TE,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,16.5,18.5,18.03,25.44,19.77,1.53,9.3,0.077,OVER,0.5307,1.3,Pass,True,,,2026-12-09T23:58Z
-2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,passing_yards,Passing Yards,235.5,238.5,229.47,242.94,79.96,-6.03,-2.6,-0.075,UNDER,0.5299,1.2,Pass,False,,,2026-12-11T00:07Z
-2026_14_TEN_DET,TEN @ DET,Elic Ayomanor,WR,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,31.5,33.5,33.75,43.85,29.69,2.25,7.1,0.076,OVER,0.5303,1.2,Pass,True,,,2026-12-10T23:01Z
+2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,54.5,55.5,57.01,47.61,33.19,2.51,4.6,0.076,OVER,0.5303,1.2,Pass,False,,,2026-12-11T02:10Z
 2026_14_TB_BAL,TB @ BAL,Bucky Irving,RB,TB,BAL,False,Active,,1.0,carries,Carries,20.5,20.5,20.86,23.8,4.71,0.36,1.8,0.076,OVER,0.5303,1.2,Pass,True,,,2026-12-10T21:28Z
-2026_14_NO_CAR,NO @ CAR,John Metchie III,WR,CAR,NO,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.36,0.96,1.84,-0.14,-9.3,-0.076,UNDER,0.5303,1.2,Pass,True,,,2026-12-10T19:18Z
 2026_14_TEN_DET,TEN @ DET,Jameson Williams,WR,DET,TEN,True,Active,,1.0,receptions,Receptions,3.5,3.5,3.64,3.35,1.84,0.14,4.0,0.076,OVER,0.5303,1.2,Pass,False,,,2026-12-08T22:49Z
+2026_14_NO_CAR,NO @ CAR,John Metchie III,WR,CAR,NO,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.36,0.96,1.84,-0.14,-9.3,-0.076,UNDER,0.5303,1.2,Pass,True,,,2026-12-10T19:18Z
 2026_14_BUF_GB,BUF @ GB,Keon Coleman,WR,BUF,GB,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.64,1.36,1.84,0.14,9.3,0.076,OVER,0.5303,1.2,Pass,False,,,2026-12-10T02:20Z
 2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.42,1.42,1.05,-0.08,-5.3,-0.076,UNDER,0.5303,1.2,Pass,True,,,2026-12-08T09:20Z
+2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,80.5,82.5,78.05,58.42,33.19,-2.45,-3.0,-0.074,UNDER,0.5295,1.1,Pass,True,,,2026-12-11T02:04Z
 2026_14_LAC_LV,LAC @ LV,Keaton Mitchell,RB,LAC,LV,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,26.5,25.5,28.84,20.52,33.19,2.34,8.8,0.071,OVER,0.5283,0.9,Pass,False,,,2026-12-10T01:33Z
-2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,completions,Completions,18.5,18.5,18.01,14.8,6.94,-0.49,-2.6,-0.071,UNDER,0.5283,0.9,Pass,True,,,2026-12-09T04:08Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,completions,Completions,23.5,22.5,23.01,20.59,6.94,-0.49,-2.1,-0.071,UNDER,0.5283,0.9,Pass,True,,,2026-12-10T00:41Z
-2026_14_DEN_NYJ,DEN @ NYJ,Jaylen Waddle,WR,DEN,NYJ,False,Active,,1.0,receiving_yards,Receiving Yards,40.5,36.5,42.59,25.95,29.69,2.09,5.2,0.07,OVER,0.5279,0.8,Pass,False,,,2026-12-10T13:37Z
-2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,receiving_yards,Receiving Yards,27.5,26.5,26.31,39.06,17.09,-1.19,-4.3,-0.07,UNDER,0.5279,0.8,Pass,False,,,2026-12-10T22:23Z
+2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,completions,Completions,18.5,18.5,18.01,14.8,6.94,-0.49,-2.6,-0.071,UNDER,0.5283,0.9,Pass,True,,,2026-12-09T04:08Z
 2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,rushing_yards,Rushing Yards,8.5,8.5,9.55,,15.44,1.05,12.4,0.068,OVER,0.5271,0.6,Pass,False,,,2026-12-09T22:27Z
-2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,rushing_yards,Rushing Yards,15.5,15.5,14.48,,15.44,-1.02,-6.6,-0.066,UNDER,0.5263,0.5,Pass,False,,,2026-12-10T22:50Z
 2026_14_DEN_NYJ,DEN @ NYJ,Braelon Allen,RB,NYJ,DEN,True,Active,,1.0,carries,Carries,11.5,11.5,11.81,11.61,4.71,0.31,2.7,0.066,OVER,0.5263,0.5,Pass,True,,,2026-12-09T05:53Z
 2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,passing_yards,Passing Yards,167.5,163.5,162.32,,79.96,-5.18,-3.1,-0.065,UNDER,0.5259,0.4,Pass,False,,,2026-12-10T04:43Z
 2026_14_IND_PHI,IND @ PHI,Darius Cooper,WR,PHI,IND,True,Active,,1.0,receptions,Receptions,2.5,2.5,2.38,2.27,1.84,-0.12,-4.8,-0.065,UNDER,0.5259,0.4,Pass,True,,,2026-12-10T07:34Z
 2026_14_PIT_JAX,PIT @ JAX,DK Metcalf,WR,PIT,JAX,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.38,3.16,1.84,-0.12,-3.4,-0.065,UNDER,0.5259,0.4,Pass,True,,,2026-12-09T01:23Z
-2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,passing_yards,Passing Yards,203.5,209.5,198.37,167.99,79.96,-5.13,-2.5,-0.064,UNDER,0.5255,0.3,Pass,True,,,2026-12-10T22:22Z
+2026_14_TB_BAL,TB @ BAL,Jalen McMillan,WR,TB,BAL,False,Active,Knee,1.0,receiving_yards,Receiving Yards,12.5,12.5,14.41,,29.69,1.91,15.3,0.064,OVER,0.5255,0.3,Pass,False,,,2026-12-11T00:58Z
+2026_14_TB_BAL,TB @ BAL,Bucky Irving,RB,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,20.5,17.5,19.4,16.43,17.09,-1.1,-5.4,-0.064,UNDER,0.5255,0.3,Pass,True,,,2026-12-10T20:31Z
 2026_14_PIT_JAX,PIT @ JAX,Jaylen Warren,RB,PIT,JAX,False,Active,,1.0,receiving_yards,Receiving Yards,17.5,17.5,18.6,25.04,17.09,1.1,6.3,0.064,OVER,0.5255,0.3,Pass,True,,,2026-12-10T23:47Z
 2026_14_TB_BAL,TB @ BAL,Matthew Hibner,TE,BAL,TB,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.6,1.11,1.56,0.1,6.7,0.064,OVER,0.5255,0.3,Pass,False,,,2026-12-09T21:10Z
 2026_14_DEN_NYJ,DEN @ NYJ,Evan Engram,TE,DEN,NYJ,False,Active,,1.0,receptions,Receptions,2.5,2.5,2.4,3.06,1.56,-0.1,-4.0,-0.064,UNDER,0.5255,0.3,Pass,False,,,2026-12-09T11:38Z
@@ -520,75 +524,80 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_NO_CAR,NO @ CAR,Mitchell Evans,TE,CAR,NO,True,Active,,1.0,receiving_yards,Receiving Yards,13.5,13.5,14.72,32.95,19.77,1.22,9.0,0.062,OVER,0.5247,0.2,Pass,True,,,2026-12-10T19:18Z
 2026_14_PIT_JAX,PIT @ JAX,Rico Dowdle,RB,PIT,JAX,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.59,1.4,1.43,0.09,6.0,0.063,OVER,0.5251,0.2,Pass,False,,,2026-12-11T00:24Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.55,1.52,0.81,0.05,10.0,0.062,OVER,0.5247,0.2,Pass,True,,,2026-12-09T08:26Z
-2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,passing_yards,Passing Yards,221.5,225.5,226.37,241.0,79.96,4.87,2.2,0.061,OVER,0.5243,0.1,Pass,True,,,2026-12-08T15:54Z
 2026_14_TB_BAL,TB @ BAL,Derrick Henry,RB,BAL,TB,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,77.5,78.5,79.54,61.04,33.19,2.04,2.6,0.061,OVER,0.5243,0.1,Pass,False,,,2026-12-10T02:14Z
 2026_14_PIT_JAX,PIT @ JAX,Trevor Lawrence,QB,JAX,PIT,True,Active,,1.0,completions,Completions,20.5,20.5,20.09,24.38,6.94,-0.41,-2.0,-0.059,UNDER,0.5235,-0.1,Pass,False,,,2026-12-09T03:56Z
 2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,completions,Completions,20.5,19.5,20.9,15.75,6.94,0.4,2.0,0.058,OVER,0.5231,-0.1,Pass,False,,,2026-12-09T06:26Z
 2026_14_NO_CAR,NO @ CAR,Chuba Hubbard,RB,CAR,NO,True,Active (Rest),Not injury related - resting player,1.0,receiving_yards,Receiving Yards,21.5,23.5,20.52,50.08,17.09,-0.98,-4.6,-0.057,UNDER,0.5227,-0.2,Pass,False,,,2026-12-10T16:23Z
-2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.44,0.47,1.05,-0.06,-4.0,-0.057,UNDER,0.5227,-0.2,Pass,True,,,2026-12-09T06:46Z
 2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.44,1.72,1.05,-0.06,-4.0,-0.057,UNDER,0.5227,-0.2,Pass,False,,,2026-12-08T22:22Z
-2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,passing_yards,Passing Yards,259.5,260.5,263.79,308.82,79.96,4.29,1.7,0.054,OVER,0.5215,-0.4,Pass,True,,,2026-12-10T00:36Z
-2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,41.5,42.5,43.29,71.58,33.19,1.79,4.3,0.054,OVER,0.5215,-0.4,Pass,True,,,2026-12-09T13:26Z
+2026_14_TB_BAL,TB @ BAL,Jacoby Brissett,QB,BAL,TB,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.44,0.47,1.05,-0.06,-4.0,-0.057,UNDER,0.5227,-0.2,Pass,True,,,2026-12-09T06:46Z
 2026_14_HOU_WAS,HOU @ WAS,Austin Ekeler,RB,WAS,HOU,True,Active,Knee,1.0,scrimmage_yards,Rush + Rec Yards,31.5,32.5,33.27,53.13,33.19,1.77,5.6,0.053,OVER,0.5211,-0.5,Pass,True,,,2026-12-10T06:05Z
+2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,rushing_yards,Rushing Yards,32.5,31.5,34.02,36.81,28.45,1.52,4.7,0.053,OVER,0.5211,-0.5,Pass,True,,,2026-12-09T15:37Z
 2026_14_NO_CAR,NO @ CAR,Spencer Rattler,QB,NO,CAR,False,Active,,1.0,passing_yards,Passing Yards,188.5,194.5,192.48,,79.96,3.98,2.1,0.05,OVER,0.5199,-0.7,Pass,False,,,2026-12-10T23:20Z
 2026_14_CHI_MIA,CHI @ MIA,Zavion Thomas,WR,CHI,MIA,False,Active,,1.0,receiving_yards,Receiving Yards,16.5,18.5,17.96,28.34,29.69,1.46,8.8,0.049,OVER,0.5195,-0.8,Pass,True,,,2026-12-10T21:05Z
-2026_14_BUF_GB,BUF @ GB,Matthew Golden,WR,GB,BUF,True,Limited,Ankle,0.88,receptions,Receptions,4.5,5.5,4.59,4.93,1.84,0.09,2.0,0.049,OVER,0.5195,-0.8,Pass,True,,,2026-12-10T22:17Z
-2026_14_LAC_LV,LAC @ LV,Omarion Hampton,RB,LAC,LV,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.43,2.2,1.43,-0.07,-4.7,-0.049,UNDER,0.5195,-0.8,Pass,False,,,2026-12-09T04:20Z
 2026_14_DEN_NYJ,DEN @ NYJ,Breece Hall,RB,NYJ,DEN,True,Active,,1.0,receptions,Receptions,2.5,2.5,2.43,1.34,1.43,-0.07,-2.8,-0.049,UNDER,0.5195,-0.8,Pass,True,,,2026-12-09T06:04Z
+2026_14_LAC_LV,LAC @ LV,Omarion Hampton,RB,LAC,LV,False,Active,,1.0,receptions,Receptions,1.5,1.5,1.43,2.2,1.43,-0.07,-4.7,-0.049,UNDER,0.5195,-0.8,Pass,False,,,2026-12-09T04:20Z
 2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.54,0.18,0.81,0.04,8.0,0.049,OVER,0.5195,-0.8,Pass,False,,,2026-12-09T06:18Z
 2026_14_TEN_DET,TEN @ DET,Cam Ward,QB,TEN,DET,False,Active,,1.0,completions,Completions,22.5,23.5,22.17,27.18,6.94,-0.33,-1.5,-0.048,UNDER,0.5191,-0.9,Pass,False,,,2026-12-08T22:29Z
 2026_14_NO_CAR,NO @ CAR,Bryce Young,QB,CAR,NO,True,Active,Foot,1.0,passing_tds,Passing TDs,1.5,1.5,1.55,1.07,1.05,0.05,3.3,0.048,OVER,0.5191,-0.9,Pass,False,,,2026-12-09T05:51Z
 2026_14_DEN_NYJ,DEN @ NYJ,Bo Nix,QB,DEN,NYJ,False,Active,,1.0,attempts,Pass Attempts,31.5,31.5,31.02,26.68,10.14,-0.48,-1.5,-0.047,UNDER,0.5187,-1.0,Pass,True,,,2026-12-09T06:18Z
-2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,55.5,55.5,57.01,47.61,33.19,1.51,2.7,0.045,OVER,0.5179,-1.1,Pass,False,,,2026-12-11T00:07Z
 2026_14_DEN_NYJ,DEN @ NYJ,Kenyon Sadiq,TE,NYJ,DEN,True,Active,,1.0,receiving_yards,Receiving Yards,17.5,18.5,16.61,14.15,19.77,-0.89,-5.1,-0.045,UNDER,0.5179,-1.1,Pass,True,,,2026-12-10T01:03Z
 2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,rushing_yards,Rushing Yards,25.5,23.5,24.81,,15.44,-0.69,-2.7,-0.045,UNDER,0.5179,-1.1,Pass,False,,,2026-12-10T02:32Z
+2026_14_NYG_SEA,NYG @ SEA,Isaiah Likely,TE,NYG,SEA,False,Active,Ankle,1.0,receiving_yards,Receiving Yards,49.5,50.5,50.37,50.15,19.77,0.87,1.8,0.044,OVER,0.5175,-1.2,Pass,True,,,2026-12-10T21:49Z
+2026_14_TEN_DET,TEN @ DET,Elic Ayomanor,WR,TEN,DET,False,Active,,1.0,receiving_yards,Receiving Yards,32.5,33.5,33.75,43.85,29.69,1.25,3.8,0.042,OVER,0.5168,-1.3,Pass,True,,,2026-12-11T00:15Z
 2026_14_IND_PHI,IND @ PHI,Saquon Barkley,RB,PHI,IND,True,Active,Neck,1.0,rushing_yards,Rushing Yards,57.5,57.5,56.27,46.41,28.45,-1.23,-2.1,-0.043,UNDER,0.5171,-1.3,Pass,True,,,2026-12-10T14:51Z
 2026_14_TB_BAL,TB @ BAL,Derrick Henry,RB,BAL,TB,True,Active,,1.0,rushing_yards,Rushing Yards,61.5,63.5,62.72,53.27,28.45,1.22,2.0,0.043,OVER,0.5171,-1.3,Pass,False,,,2026-12-10T00:29Z
+2026_14_KC_CIN,KC @ CIN,Mike Gesicki,TE,CIN,KC,True,Active,,1.0,receiving_yards,Receiving Yards,19.5,23.5,18.67,22.56,19.77,-0.83,-4.3,-0.042,UNDER,0.5168,-1.3,Pass,False,,,2026-12-11T01:13Z
+2026_14_LAC_LV,LAC @ LV,Keaton Mitchell,RB,LAC,LV,False,Active,,1.0,receiving_yards,Receiving Yards,11.5,8.5,12.21,9.05,17.09,0.71,6.2,0.042,OVER,0.5168,-1.3,Pass,False,,,2026-12-10T22:23Z
 2026_14_NO_CAR,NO @ CAR,Jalen Coker,WR,CAR,NO,True,Active,,1.0,receptions,Receptions,3.5,3.5,3.42,1.83,1.84,-0.08,-2.3,-0.043,UNDER,0.5171,-1.3,Pass,True,,,2026-12-09T05:51Z
-2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,passing_yards,Passing Yards,203.5,206.5,206.6,192.86,79.96,3.1,1.5,0.039,OVER,0.5156,-1.6,Pass,False,,,2026-12-10T21:29Z
-2026_14_KC_CIN,KC @ CIN,Travis Kelce,TE,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,45.5,42.5,44.75,61.08,19.77,-0.75,-1.6,-0.038,UNDER,0.5152,-1.6,Pass,False,,,2026-12-10T15:07Z
+2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,passing_yards,Passing Yards,203.5,206.5,206.6,192.86,79.96,3.1,1.5,0.039,OVER,0.5156,-1.6,Pass,False,,,2026-12-11T00:55Z
+2026_14_KC_CIN,KC @ CIN,Travis Kelce,TE,KC,CIN,False,Active,,1.0,receiving_yards,Receiving Yards,45.5,42.5,44.75,61.08,19.77,-0.75,-1.6,-0.038,UNDER,0.5152,-1.6,Pass,False,,,2026-12-11T01:12Z
 2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.54,1.56,1.05,0.04,2.7,0.038,OVER,0.5152,-1.6,Pass,True,,,2026-12-07T07:20Z
 2026_14_CHI_MIA,CHI @ MIA,D'Andre Swift,RB,CHI,MIA,False,Limited,Knee,0.88,scrimmage_yards,Rush + Rec Yards,75.5,75.5,76.7,49.94,33.19,1.2,1.6,0.036,OVER,0.5144,-1.8,Pass,False,,,2026-12-10T21:05Z
-2026_14_KC_CIN,KC @ CIN,Tee Higgins,WR,CIN,KC,True,Limited,Hamstring,0.88,receiving_yards,Receiving Yards,62.5,62.5,61.42,74.0,29.69,-1.08,-1.7,-0.036,UNDER,0.5144,-1.8,Pass,False,,,2026-12-09T13:26Z
-2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,receiving_yards,Receiving Yards,19.5,19.5,18.89,37.4,17.09,-0.61,-3.1,-0.036,UNDER,0.5144,-1.8,Pass,False,,,2026-12-11T00:00Z
+2026_14_MIN_NE,MIN @ NE,Rhamondre Stevenson,RB,NE,MIN,True,Active (Rest),Not injury related - resting player,1.0,receiving_yards,Receiving Yards,19.5,19.5,18.89,37.4,17.09,-0.61,-3.1,-0.036,UNDER,0.5144,-1.8,Pass,False,,,2026-12-11T00:35Z
 2026_14_CHI_MIA,CHI @ MIA,D'Andre Swift,RB,CHI,MIA,False,Limited,Knee,0.88,carries,Carries,13.5,12.5,13.67,15.16,4.71,0.17,1.3,0.036,OVER,0.5144,-1.8,Pass,True,,,2026-12-09T08:28Z
 2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,attempts,Pass Attempts,35.5,34.5,35.17,32.98,10.14,-0.33,-0.9,-0.033,UNDER,0.5132,-2.0,Pass,True,,,2026-12-09T00:45Z
 2026_14_HOU_WAS,HOU @ WAS,Jacory Croskey-Merritt,RB,WAS,HOU,True,Active,,1.0,carries,Carries,14.5,14.5,14.65,11.71,4.71,0.15,1.0,0.032,OVER,0.5128,-2.1,Pass,False,,,2026-12-10T01:10Z
 2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,attempts,Pass Attempts,35.5,35.5,35.19,37.79,10.14,-0.31,-0.9,-0.031,UNDER,0.5124,-2.2,Pass,False,,,2026-12-08T09:36Z
-2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,49.5,47.5,48.65,45.89,28.45,-0.85,-1.7,-0.03,UNDER,0.512,-2.3,Pass,True,,,2026-12-11T00:07Z
 2026_14_HOU_WAS,HOU @ WAS,Woody Marks,RB,HOU,WAS,False,Active,,1.0,rushing_yards,Rushing Yards,55.5,34.5,54.67,53.58,28.45,-0.83,-1.5,-0.029,UNDER,0.5116,-2.3,Pass,True,,,2026-12-10T19:52Z
 2026_14_LA_SF,LA @ SF,George Kittle,TE,SF,LA,True,Active,,1.0,receiving_yards,Receiving Yards,49.5,48.5,48.93,48.73,19.77,-0.57,-1.2,-0.029,UNDER,0.5116,-2.3,Pass,True,,,2026-12-09T01:06Z
 2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,attempts,Pass Attempts,27.5,29.5,27.2,29.19,10.14,-0.3,-1.1,-0.03,UNDER,0.512,-2.3,Pass,False,,,2026-12-10T18:17Z
 2026_14_MIN_NE,MIN @ NE,Tommy DeVito,QB,NE,MIN,True,Active,Chest,1.0,completions,Completions,17.5,18.5,17.3,21.13,6.94,-0.2,-1.1,-0.029,UNDER,0.5116,-2.3,Pass,False,,,2026-12-10T20:47Z
 2026_14_KC_CIN,KC @ CIN,Patrick Mahomes,QB,KC,CIN,False,Active,Elbow,1.0,rushing_yards,Rushing Yards,12.5,12.5,12.07,,15.44,-0.43,-3.4,-0.028,UNDER,0.5112,-2.4,Pass,False,,,2026-12-08T11:20Z
+2026_14_TEN_DET,TEN @ DET,Tony Pollard,RB,TEN,DET,False,Active,,1.0,carries,Carries,17.5,17.5,17.63,17.27,4.71,0.13,0.7,0.028,OVER,0.5112,-2.4,Pass,False,,,2026-12-10T18:29Z
 2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,attempts,Pass Attempts,31.5,31.5,31.77,29.09,10.14,0.27,0.9,0.027,OVER,0.5108,-2.5,Pass,False,,,2026-12-09T06:26Z
 2026_14_DEN_NYJ,DEN @ NYJ,Jaylen Waddle,WR,DEN,NYJ,False,Active,,1.0,receptions,Receptions,3.5,3.5,3.55,2.77,1.84,0.05,1.4,0.027,OVER,0.5108,-2.5,Pass,False,,,2026-12-09T06:29Z
-2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,105.5,104.5,104.77,131.2,33.19,-0.73,-0.7,-0.022,UNDER,0.5088,-2.9,Pass,False,,,2026-12-10T04:05Z
+2026_14_BUF_GB,BUF @ GB,James Cook III,RB,BUF,GB,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,105.5,104.5,104.77,131.2,33.19,-0.73,-0.7,-0.022,UNDER,0.5088,-2.9,Pass,False,,,2026-12-11T02:15Z
 2026_14_HOU_WAS,HOU @ WAS,Jacory Croskey-Merritt,RB,WAS,HOU,True,Active,,1.0,receptions,Receptions,1.5,1.5,1.53,0.94,1.43,0.03,2.0,0.021,OVER,0.5084,-2.9,Pass,False,,,2026-12-10T01:10Z
-2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,attempts,Pass Attempts,30.5,30.5,30.7,25.13,10.14,0.2,0.7,0.02,OVER,0.508,-3.0,Pass,False,,,2026-12-09T23:28Z
+2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,passing_yards,Passing Yards,236.5,235.5,237.99,229.13,79.96,1.49,0.6,0.019,OVER,0.5076,-3.1,Pass,False,,,2026-12-11T01:03Z
 2026_14_LAC_LV,LAC @ LV,Fernando Mendoza,QB,LV,LAC,True,Active,,1.0,attempts,Pass Attempts,28.5,26.5,28.31,,10.14,-0.19,-0.7,-0.019,UNDER,0.5076,-3.1,Pass,False,,,2026-12-09T17:13Z
 2026_14_DEN_NYJ,DEN @ NYJ,RJ Harvey,RB,DEN,NYJ,False,Active,,1.0,carries,Carries,4.5,4.5,4.59,3.97,4.71,0.09,2.0,0.019,OVER,0.5076,-3.1,Pass,False,,,2026-12-09T06:26Z
 2026_14_NYG_SEA,NYG @ SEA,Sam Darnold,QB,SEA,NYG,True,Active,,1.0,passing_tds,Passing TDs,1.5,1.5,1.52,1.43,1.05,0.02,1.3,0.019,OVER,0.5076,-3.1,Pass,False,,,2026-12-09T04:26Z
-2026_14_KC_CIN,KC @ CIN,Samaje Perine,RB,CIN,KC,True,Active,,1.0,rushing_yards,Rushing Yards,33.5,31.5,34.02,36.81,28.45,0.52,1.6,0.018,OVER,0.5072,-3.2,Pass,True,,,2026-12-09T15:14Z
+2026_14_BUF_GB,BUF @ GB,Ty Johnson,RB,BUF,GB,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,22.5,23.5,21.89,25.75,33.19,-0.61,-2.7,-0.018,UNDER,0.5072,-3.2,Pass,False,,,2026-12-10T18:11Z
 2026_14_HOU_WAS,HOU @ WAS,Jacory Croskey-Merritt,RB,WAS,HOU,True,Active,,1.0,receiving_yards,Receiving Yards,9.5,12.5,9.77,7.18,17.09,0.27,2.8,0.016,OVER,0.5064,-3.3,Pass,False,,,2026-12-10T02:37Z
 2026_14_DEN_NYJ,DEN @ NYJ,Geno Smith,QB,NYJ,DEN,True,Active,,1.0,rushing_yards,Rushing Yards,4.5,4.5,4.74,,15.44,0.24,5.3,0.016,OVER,0.5064,-3.3,Pass,False,,,2026-12-09T05:54Z
-2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,scrimmage_yards,Rush + Rec Yards,78.5,82.5,78.05,58.42,33.19,-0.45,-0.6,-0.014,UNDER,0.5056,-3.5,Pass,True,,,2026-12-10T21:47Z
-2026_14_BUF_GB,BUF @ GB,Ty Johnson,RB,BUF,GB,False,Active,,1.0,scrimmage_yards,Rush + Rec Yards,21.5,23.5,21.89,25.75,33.19,0.39,1.8,0.012,OVER,0.5048,-3.6,Pass,True,,,2026-12-10T18:11Z
 2026_14_TB_BAL,TB @ BAL,Baker Mayfield,QB,TB,BAL,False,Active,,1.0,completions,Completions,19.5,18.5,19.59,16.86,6.94,0.09,0.5,0.013,OVER,0.5052,-3.6,Pass,False,,,2026-12-09T21:03Z
 2026_14_NYG_SEA,NYG @ SEA,Isaiah Likely,TE,NYG,SEA,False,Active,Ankle,1.0,receptions,Receptions,4.5,4.5,4.52,4.88,1.56,0.02,0.4,0.013,OVER,0.5052,-3.6,Pass,True,,,2026-12-09T05:44Z
 2026_14_LAC_LV,LAC @ LV,Justin Herbert,QB,LAC,LV,False,Active,,1.0,passing_interceptions,Interceptions,0.5,0.5,0.51,0.62,0.81,0.01,2.0,0.012,OVER,0.5048,-3.6,Pass,True,,,2026-12-09T04:08Z
+2026_14_BUF_GB,BUF @ GB,Josh Allen,QB,BUF,GB,False,Active,,1.0,passing_yards,Passing Yards,225.5,225.5,226.37,241.0,79.96,0.87,0.4,0.011,OVER,0.5044,-3.7,Pass,True,,,2026-12-09T17:34Z
 2026_14_CHI_MIA,CHI @ MIA,Caleb Williams,QB,CHI,MIA,False,Active,,1.0,attempts,Pass Attempts,30.5,28.5,30.6,31.82,10.14,0.1,0.3,0.01,OVER,0.504,-3.8,Pass,True,,,2026-12-10T02:40Z
 2026_14_LA_SF,LA @ SF,Matthew Stafford,QB,LA,SF,False,Active,Elbow,1.0,passing_tds,Passing TDs,1.5,1.5,1.49,2.03,1.05,-0.01,-0.7,-0.01,UNDER,0.504,-3.8,Pass,False,,,2026-12-08T06:01Z
 2026_14_HOU_WAS,HOU @ WAS,Woody Marks,RB,HOU,WAS,False,Active,,1.0,receiving_yards,Receiving Yards,16.5,14.5,16.36,14.91,17.09,-0.14,-0.8,-0.008,UNDER,0.5032,-3.9,Pass,True,,,2026-12-09T08:43Z
 2026_14_LAC_LV,LAC @ LV,Ashton Jeanty,RB,LV,LAC,True,Active,,1.0,receptions,Receptions,3.5,3.5,3.51,4.5,1.43,0.01,0.3,0.007,OVER,0.5028,-4.0,Pass,True,,,2026-12-09T03:56Z
-2026_14_MIN_NE,MIN @ NE,Kirk Cousins,QB,MIN,NE,False,Active,,1.0,passing_yards,Passing Yards,238.5,235.5,237.99,229.13,79.96,-0.51,-0.2,-0.006,UNDER,0.5024,-4.1,Pass,True,,,2026-12-10T23:06Z
-2026_14_TB_BAL,TB @ BAL,Bucky Irving,RB,TB,BAL,False,Active,,1.0,receiving_yards,Receiving Yards,19.5,17.5,19.4,16.43,17.09,-0.1,-0.5,-0.006,UNDER,0.5024,-4.1,Pass,True,,,2026-12-10T20:28Z
 2026_14_ATL_CLE,ATL @ CLE,Shedeur Sanders,QB,CLE,ATL,True,Active,,1.0,attempts,Pass Attempts,28.5,30.5,28.44,19.76,10.14,-0.06,-0.2,-0.006,UNDER,0.5024,-4.1,Pass,True,,,2026-12-10T20:19Z
 2026_14_IND_PHI,IND @ PHI,Anthony Richardson Sr.,QB,IND,PHI,False,Active,,1.0,completions,Completions,14.5,14.5,14.46,,6.94,-0.04,-0.3,-0.006,UNDER,0.5024,-4.1,Pass,False,,,2026-12-10T04:43Z
+2026_14_BUF_GB,BUF @ GB,Jordan Love,QB,GB,BUF,True,Active,,1.0,passing_yards,Passing Yards,263.5,260.5,263.79,308.82,79.96,0.29,0.1,0.004,OVER,0.5016,-4.2,Pass,True,,,2026-12-11T02:15Z
+2026_14_MIN_NE,MIN @ NE,Jordan Mason,RB,MIN,NE,False,Active,,1.0,rushing_yards,Rushing Yards,48.5,47.5,48.65,45.89,28.45,0.15,0.3,0.005,OVER,0.502,-4.2,Pass,False,,,2026-12-11T01:56Z
 2026_14_HOU_WAS,HOU @ WAS,C.J. Stroud,QB,HOU,WAS,False,Active,,1.0,attempts,Pass Attempts,35.5,35.5,35.45,33.4,10.14,-0.05,-0.1,-0.005,UNDER,0.502,-4.2,Pass,True,,,2026-12-09T08:35Z
+2026_14_KC_CIN,KC @ CIN,Tee Higgins,WR,CIN,KC,True,Limited,Hamstring,0.88,receiving_yards,Receiving Yards,61.5,62.5,61.42,74.0,29.69,-0.08,-0.1,-0.003,UNDER,0.5012,-4.3,Pass,False,,,2026-12-10T05:29Z
+2026_14_NYG_SEA,NYG @ SEA,J.J. McCarthy,QB,NYG,SEA,False,Active,,1.0,rushing_yards,Rushing Yards,14.5,15.5,14.48,,15.44,-0.02,-0.1,-0.001,UNDER,0.5004,-4.5,Pass,False,,,2026-12-10T23:00Z
 2026_14_ATL_CLE,ATL @ CLE,KC Concepcion,WR,CLE,ATL,True,Limited,Hamstring,0.88,receptions,Receptions,3.5,3.5,3.5,4.21,1.84,0.0,0.0,0.0,OVER,0.5,-4.5,Pass,True,,,2026-12-09T20:08Z
+2026_14_TEN_DET,TEN @ DET,Jahmyr Gibbs,RB,DET,TEN,True,DNP (Practice),Ankle,0.6,scrimmage_yards,Rush + Rec Yards,123.5,131.5,69.79,123.5,33.19,-53.71,-43.5,-1.618,UNDER,0.9472,80.8,Injury Risk,False,,,2026-12-11T02:11Z
+2026_14_TEN_DET,TEN @ DET,Jahmyr Gibbs,RB,DET,TEN,True,DNP (Practice),Ankle,0.6,rushing_yards,Rushing Yards,89.5,95.5,53.8,88.14,28.45,-35.7,-39.9,-1.255,UNDER,0.8953,70.9,Injury Risk,True,,,2026-12-11T02:11Z
+2026_14_TEN_DET,TEN @ DET,Jahmyr Gibbs,RB,DET,TEN,True,DNP (Practice),Ankle,0.6,carries,Carries,17.5,19.5,12.08,17.05,4.71,-5.42,-31.0,-1.151,UNDER,0.8751,67.1,Injury Risk,True,,,2026-12-11T02:11Z
+2026_14_TEN_DET,TEN @ DET,Jahmyr Gibbs,RB,DET,TEN,True,DNP (Practice),Ankle,0.6,receptions,Receptions,3.5,3.5,2.3,3.13,1.43,-1.2,-34.3,-0.839,UNDER,0.7993,52.6,Injury Risk,True,,,2026-12-10T22:57Z
+2026_14_TEN_DET,TEN @ DET,Jahmyr Gibbs,RB,DET,TEN,True,DNP (Practice),Ankle,0.6,receiving_yards,Receiving Yards,28.5,31.5,15.99,35.36,17.09,-12.51,-43.9,-0.732,UNDER,0.7679,46.6,Injury Risk,False,,,2026-12-11T02:11Z
 2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,carries,Carries,11.5,11.5,8.12,9.25,4.71,-3.38,-29.4,-0.718,UNDER,0.7636,45.8,Injury Risk,True,,,2026-12-09T05:44Z
-2026_14_ATL_CLE,ATL @ CLE,Harold Fannin Jr.,TE,CLE,ATL,True,DNP (Practice),Groin,0.6,receiving_yards,Receiving Yards,42.5,43.5,30.8,42.58,19.77,-11.7,-27.5,-0.592,UNDER,0.7231,38.0,Injury Risk,False,,,2026-12-10T00:13Z
+2026_14_ATL_CLE,ATL @ CLE,Harold Fannin Jr.,TE,CLE,ATL,True,DNP (Practice),Groin,0.6,receiving_yards,Receiving Yards,42.5,43.5,30.8,42.58,19.77,-11.7,-27.5,-0.592,UNDER,0.7231,38.0,Injury Risk,False,,,2026-12-11T00:33Z
 2026_14_LA_SF,LA @ SF,Kyren Williams,RB,LA,SF,False,DNP (Practice),Toe,0.6,carries,Carries,6.5,7.5,4.02,4.95,4.71,-2.48,-38.2,-0.527,UNDER,0.7009,33.8,Injury Risk,True,,,2026-12-09T07:44Z
 2026_14_LA_SF,LA @ SF,Kyren Williams,RB,LA,SF,False,DNP (Practice),Toe,0.6,receptions,Receptions,2.5,2.5,1.8,1.29,1.43,-0.7,-28.0,-0.49,UNDER,0.6879,31.3,Injury Risk,True,,,2026-12-08T06:01Z
 2026_14_TB_BAL,TB @ BAL,Chris Godwin Jr.,WR,TB,BAL,False,DNP (Practice),Shoulder,0.6,receptions,Receptions,2.5,2.5,1.65,1.46,1.84,-0.85,-34.0,-0.462,UNDER,0.678,29.4,Injury Risk,True,,,2026-12-09T06:08Z
@@ -597,15 +606,15 @@ gameId,matchup,name,pos,team,opp,isHome,injuryStatus,injury,av,statKey,statLabel
 2026_14_LA_SF,LA @ SF,Mike Evans,WR,SF,LA,True,DNP (Practice),Achilles,0.6,receptions,Receptions,3.5,3.5,2.81,2.02,1.84,-0.69,-19.7,-0.375,UNDER,0.6462,23.4,Injury Risk,True,,,2026-12-09T22:58Z
 2026_14_LA_SF,LA @ SF,Kyren Williams,RB,LA,SF,False,DNP (Practice),Toe,0.6,receiving_yards,Receiving Yards,14.5,13.5,8.24,5.25,17.09,-6.26,-43.2,-0.366,UNDER,0.6428,22.7,Injury Risk,True,,,2026-12-09T01:06Z
 2026_14_NO_CAR,NO @ CAR,Darren Waller,TE,CAR,NO,True,DNP (Practice),Knee,0.6,receptions,Receptions,2.5,2.5,1.93,1.02,1.56,-0.57,-22.8,-0.365,UNDER,0.6424,22.6,Injury Risk,True,,,2026-12-09T17:58Z
-2026_14_TB_BAL,TB @ BAL,Rashod Bateman,WR,BAL,TB,True,DNP (Practice),Illness,0.6,receiving_yards,Receiving Yards,23.5,26.5,15.72,17.77,29.69,-7.78,-33.1,-0.262,UNDER,0.6033,15.2,Injury Risk,True,,,2026-12-10T01:14Z
+2026_14_TB_BAL,TB @ BAL,Rashod Bateman,WR,BAL,TB,True,DNP (Practice),Illness,0.6,receiving_yards,Receiving Yards,23.5,26.5,15.72,17.77,29.69,-7.78,-33.1,-0.262,UNDER,0.6033,15.2,Injury Risk,True,,,2026-12-11T00:57Z
 2026_14_TB_BAL,TB @ BAL,Rashod Bateman,WR,BAL,TB,True,DNP (Practice),Illness,0.6,receptions,Receptions,1.5,2.5,1.04,1.41,1.84,-0.46,-30.7,-0.25,UNDER,0.5987,14.3,Injury Risk,True,,,2026-12-09T22:22Z
-2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,scrimmage_yards,Rush + Rec Yards,46.5,48.5,38.56,43.04,33.19,-7.94,-17.1,-0.239,UNDER,0.5944,13.5,Injury Risk,True,,,2026-12-10T19:54Z
+2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,scrimmage_yards,Rush + Rec Yards,46.5,48.5,38.56,43.04,33.19,-7.94,-17.1,-0.239,UNDER,0.5944,13.5,Injury Risk,True,,,2026-12-11T02:13Z
 2026_14_LA_SF,LA @ SF,Tutu Atwell,WR,LA,SF,False,DNP (Practice),Illness,0.6,receiving_yards,Receiving Yards,6.5,5.5,11.67,8.11,29.69,5.17,79.5,0.174,OVER,0.5691,8.6,Injury Risk,True,,,2026-12-10T14:34Z
 2026_14_LA_SF,LA @ SF,Kyren Williams,RB,LA,SF,False,DNP (Practice),Toe,0.6,rushing_yards,Rushing Yards,23.5,25.5,19.22,16.77,28.45,-4.28,-18.2,-0.15,UNDER,0.5596,6.8,Injury Risk,True,,,2026-12-09T17:36Z
 2026_14_LA_SF,LA @ SF,Tutu Atwell,WR,LA,SF,False,DNP (Practice),Illness,0.6,receptions,Receptions,0.5,0.5,0.76,0.77,1.84,0.26,52.0,0.141,OVER,0.5561,6.2,Injury Risk,True,,,2026-12-08T06:01Z
 2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,rushing_yards,Rushing Yards,33.5,35.5,29.63,38.02,28.45,-3.87,-11.6,-0.136,UNDER,0.5541,5.8,Injury Risk,False,,,2026-12-10T06:44Z
 2026_14_ATL_CLE,ATL @ CLE,Harold Fannin Jr.,TE,CLE,ATL,True,DNP (Practice),Groin,0.6,receptions,Receptions,3.5,4.5,3.33,3.15,1.56,-0.17,-4.9,-0.109,UNDER,0.5434,3.7,Injury Risk,True,,,2026-12-10T08:04Z
 2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,receptions,Receptions,1.5,1.5,1.61,1.04,1.43,0.11,7.3,0.077,OVER,0.5307,1.3,Injury Risk,False,,,2026-12-09T05:44Z
-2026_14_TB_BAL,TB @ BAL,Chris Godwin Jr.,WR,TB,BAL,False,DNP (Practice),Shoulder,0.6,receiving_yards,Receiving Yards,19.5,23.5,18.51,14.82,29.69,-0.99,-5.1,-0.033,UNDER,0.5132,-2.0,Injury Risk,True,,,2026-12-10T20:31Z
+2026_14_TB_BAL,TB @ BAL,Chris Godwin Jr.,WR,TB,BAL,False,DNP (Practice),Shoulder,0.6,receiving_yards,Receiving Yards,20.5,23.5,18.51,14.82,29.69,-1.99,-9.7,-0.067,UNDER,0.5267,0.6,Injury Risk,True,,,2026-12-10T20:31Z
 2026_14_NYG_SEA,NYG @ SEA,Cam Skattebo,RB,NYG,SEA,False,DNP (Practice),Calf,0.6,receiving_yards,Receiving Yards,8.5,9.5,8.93,5.02,17.09,0.43,5.1,0.025,OVER,0.51,-2.6,Injury Risk,False,,,2026-12-10T21:50Z
 2026_14_NO_CAR,NO @ CAR,Darren Waller,TE,CAR,NO,True,DNP (Practice),Knee,0.6,receiving_yards,Receiving Yards,22.5,22.5,22.46,17.91,19.77,-0.04,-0.2,-0.002,UNDER,0.5008,-4.4,Injury Risk,True,,,2026-12-09T17:58Z
