@@ -357,6 +357,11 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
         merged["_has_v1"] = True
         merged["_has_lgbm"] = False
 
+    vegas_path = week_dir / "vegas_lines.json"
+    has_vegas = vegas_path.exists()
+    vegas_bundle = json.loads(vegas_path.read_text(encoding="utf-8")) if has_vegas else None
+    vegas_games = (vegas_bundle or {}).get("games", {})
+
     def_mult_df = ns["get_defensive_multipliers"](season, max(1, week - 1))
     games_df = ns["get_nfl_games"](season, week)
     nfl_teams = ns["nfl_teams"]
@@ -372,6 +377,23 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
         gid = str(g["game_id"])
         if is_final:
             final_game_ids.add(gid)
+        vg = vegas_games.get(gid)
+        v_obj = None
+        if vg:
+            v_obj = {
+                "sl": vg.get("spreadLabel"),
+                "hs": vg.get("homeSpread"),
+                "tot": vg.get("total"),
+                "hml": vg.get("homeMl"),
+                "aml": vg.get("awayMl"),
+                "oo": vg.get("overOdds"),
+                "uo": vg.get("underOdds"),
+                "os": vg.get("openHomeSpread"),
+                "ot": vg.get("openTotal"),
+                "hi": vg.get("homeImplied"),
+                "ai": vg.get("awayImplied"),
+                "pv": vg.get("provider") or "DraftKings",
+            }
         games_list.append({
             "id": gid,
             "day": str(g["gameday"]),
@@ -381,6 +403,7 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
             "awayScore": away_sc,
             "homeScore": home_sc,
             "final": is_final,
+            "v": v_obj,
         })
 
     # Load depth chart + player stats for any completed games in this week
@@ -410,6 +433,28 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
                     if pid:
                         actual_by_id[pid] = r
                     actual_by_team_clean[(r["team"], r["clean_name"])] = r
+
+    props_by_player_key: dict[tuple[str, str, str], list[dict]] = {}
+    player_id_by_key: dict[tuple[str, str, str], int] = {}
+    if vegas_bundle:
+        for pr in vegas_bundle.get("recommendations", []):
+            pkey = (str(pr["gameId"]), str(pr["team"]), str(pr["name"]))
+            props_by_player_key.setdefault(pkey, []).append({
+                "k": pr["statKey"],
+                "lb": pr["statLabel"],
+                "ln": pr["line"],
+                "ol": pr.get("openLine"),
+                "pd": pr["lgbmPred"],
+                "ed": pr["edge"],
+                "z": pr["z"],
+                "pk": pr["pick"],
+                "wp": pr["winProb"],
+                "ev": pr["evPct"],
+                "tr": pr["tier"],
+                "ag": 1 if pr.get("v1Agree") else 0,
+                "ac": pr.get("actual"),
+                "rs": pr.get("result"),
+            })
 
     players_list = []
     for idx, r in merged.iterrows():
@@ -458,9 +503,13 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
                 played_flag = 0
                 a_arr = [0.0 for _ in full_cols]
 
+        pid_int = int(idx)
+        player_name_str = str(r["Name"])
+        pkey = (game_id, team, player_name_str)
+        player_id_by_key[pkey] = pid_int
         players_list.append({
-            "id": int(idx),
-            "n": str(r["Name"]),
+            "id": pid_int,
+            "n": player_name_str,
             "p": pos,
             "t": team,
             "o": opp_abbr,
@@ -476,7 +525,55 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
             "lg": lg_arr,
             "a": a_arr,
             "pl": played_flag,
+            "pr": props_by_player_key.get(pkey),
         })
+
+    vegas_payload = None
+    if vegas_bundle:
+        compact_recs = []
+        for pr in vegas_bundle.get("recommendations", []):
+            pkey = (str(pr["gameId"]), str(pr["team"]), str(pr["name"]))
+            compact_recs.append({
+                "pid": player_id_by_key.get(pkey),
+                "gid": pr["gameId"],
+                "mu": pr["matchup"],
+                "n": pr["name"],
+                "p": pr["pos"],
+                "t": pr["team"],
+                "o": pr["opp"],
+                "h": 1 if pr.get("isHome") else 0,
+                "st": pr["injuryStatus"],
+                "av": pr["av"],
+                "k": pr["statKey"],
+                "lb": pr["statLabel"],
+                "ln": pr["line"],
+                "ol": pr.get("openLine"),
+                "pd": pr["lgbmPred"],
+                "v1": pr.get("v1Avg"),
+                "sg": pr["sigma"],
+                "ed": pr["edge"],
+                "ep": pr["edgePct"],
+                "z": pr["z"],
+                "pk": pr["pick"],
+                "wp": pr["winProb"],
+                "ev": pr["evPct"],
+                "tr": pr["tier"],
+                "ag": 1 if pr.get("v1Agree") else 0,
+                "ac": pr.get("actual"),
+                "rs": pr.get("result"),
+            })
+        vegas_payload = {
+            "provider": vegas_bundle.get("provider"),
+            "updatedAt": vegas_bundle.get("updatedAt"),
+            "sigmas": vegas_bundle.get("sigmas"),
+            "totalProps": vegas_bundle.get("totalProps", 0),
+            "strongCount": vegas_bundle.get("strongCount", 0),
+            "valueCount": vegas_bundle.get("valueCount", 0),
+            "leanCount": vegas_bundle.get("leanCount", 0),
+            "injuryRiskCount": vegas_bundle.get("injuryRiskCount", 0),
+            "propBacktest": vegas_bundle.get("propBacktest"),
+            "recommendations": compact_recs,
+        }
 
     completed_games = len(final_game_ids)
     has_actuals = completed_games > 0
@@ -492,8 +589,10 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
         "games": games_list,
         "hasActuals": has_actuals,
         "hasLgbm": has_lgbm,
+        "hasVegas": has_vegas,
         "completedGames": completed_games,
         "backtest": backtest,
+        "vegas": vegas_payload,
         "players": players_list,
     }
 
@@ -508,6 +607,7 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
         "players": len(players_list),
         "hasActuals": has_actuals,
         "hasLgbm": has_lgbm,
+        "hasVegas": has_vegas,
     }
     return payload, meta
 

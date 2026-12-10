@@ -63,3 +63,13 @@ Automated weekly backtest across **14 completed games** and **332 v1 players** (
 | `KC @ LA` | KC 17 – LA 10 | 19 | 4.20 | 3.61 | 3.50 | Kenneth Walker III (KC RB: 19.0 act vs 8.2 L / 9.8 R) |
 | `DAL @ SEA` | DAL 10 – SEA 36 | 13 | 5.77 | 5.68 | 5.65 | CeeDee Lamb (DAL WR: 20.9 act vs 15.2 L / 14.3 R) |
 | `HOU @ PIT` | HOU 10 – PIT 13 | 18 | 4.07 | 4.17 | 4.12 | Pat Freiermuth (PIT TE: 12.8 act vs 4.9 L / 3.3 R) |
+
+## 5. DraftKings / Vegas Prop Betting Backtest (`-110` Standard Juice)
+
+| Tier | Graded | `W–L–P` | Win % | Profit (Units) | ROI % |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Value+ (Recommended) | 410 | 222-188-0 | 54.1% | +13.82u | +3.4% |
+| Strong Plays | 275 | 145-130-0 | 52.7% | +1.82u | +0.7% |
+| Lean+ | 517 | 278-239-0 | 53.8% | +13.73u | +2.7% |
+| LGBM+V1 Agree Value+ | 236 | 127-109-0 | 53.8% | +6.45u | +2.7% |
+| All Props | 651 | 347-304-0 | 53.3% | +11.45u | +1.8% |

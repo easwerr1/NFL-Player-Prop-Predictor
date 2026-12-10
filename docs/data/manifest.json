@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:22:29Z",
+  "generatedAt": "2026-12-10T21:37:49Z",
   "defaultWeekId": "2026-14",
   "weeks": [
     {
@@ -12,7 +12,8 @@
       "completedGames": 0,
       "players": 527,
       "hasActuals": false,
-      "hasLgbm": true
+      "hasLgbm": true,
+      "hasVegas": true
     },
     {
       "id": "2026-13",
@@ -24,7 +25,8 @@
       "completedGames": 14,
       "players": 485,
       "hasActuals": true,
-      "hasLgbm": true
+      "hasLgbm": true,
+      "hasVegas": true
     },
     {
       "id": "2026-12",
@@ -36,7 +38,8 @@
       "completedGames": 16,
       "players": 548,
       "hasActuals": true,
-      "hasLgbm": true
+      "hasLgbm": true,
+      "hasVegas": true
     }
   ]
 }

@@ -393,6 +393,38 @@ def run_backtest_for_week(
             f"{sub_g['abs_err_fpts_lstm'].mean():.2f} | {sub_g['abs_err_fpts_rnn'].mean():.2f} | {sub_g['abs_err_fpts_avg'].mean():.2f} | {top_txt} |"
         )
 
+    vegas_json = week_dir / "vegas_lines.json"
+    if has_lgbm and not vegas_json.exists():
+        try:
+            subprocess.run(
+                [sys.executable, str(PROJECT_DIR / "vegas_lines.py"), "--season", str(season), "--week", str(week)],
+                check=True,
+            )
+        except Exception as exc:
+            print(f"Warning: vegas_lines.py skipped for backtest ({exc})")
+
+    if vegas_json.exists():
+        import json as _json
+        vdata = _json.loads(vegas_json.read_text(encoding="utf-8"))
+        vbt = vdata.get("propBacktest")
+        if vbt:
+            md.extend([
+                "",
+                "## 5. DraftKings / Vegas Prop Betting Backtest (`-110` Standard Juice)",
+                "",
+                "| Tier | Graded | `W–L–P` | Win % | Profit (Units) | ROI % |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: |",
+            ])
+            for key_name in ("valuePlus", "strong", "leanPlus", "agreeValue", "allGraded"):
+                row_b = vbt.get(key_name)
+                if not row_b:
+                    continue
+                wr = f"{row_b['winRate']:.1f}%" if row_b.get("winRate") is not None else "—"
+                roi = f"{row_b['roiPct']:+.1f}%" if row_b.get("roiPct") is not None else "—"
+                md.append(
+                    f"| {row_b['label']} | {row_b['graded']} | {row_b['wins']}-{row_b['losses']}-{row_b['pushes']} | {wr} | {row_b['profitUnits']:+.2f}u | {roi} |"
+                )
+
     md_path = week_dir / f"week_{week}_{season}_backtest_comparison.md"
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
 
@@ -490,6 +522,17 @@ def main() -> None:
                 )
             else:
                 print(f"LightGBM predictions for {season} Week {next_week} already exist in {next_dir / 'lgbm'}; skipping rerun.")
+
+            print(f"Fetching Vegas/DraftKings lines & scoring prop bets for {season} Week {next_week}...")
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(PROJECT_DIR / "vegas_lines.py"),
+                    "--season", str(season),
+                    "--week", str(next_week),
+                ],
+                check=True,
+            )
 
     print("Rebuilding GitHub Pages dashboard data via build_site.py...")
     subprocess.run([sys.executable, str(PROJECT_DIR / "build_site.py")], check=True)

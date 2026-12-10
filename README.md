@@ -1,6 +1,6 @@
 # NFL Player Prop Predictor
 
-Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) powered by a multi-season **Global LightGBM (v2)** pipeline (`lgbm_model.py`, 2021–2026) alongside per-player **LSTM** and **SimpleRNN** sequence models (`Keras` / `TensorFlow` in `FinalProject.ipynb`), live **nflverse** data via [`nflreadpy`](https://github.com/nflverse/nflreadpy), Vegas lines &amp; weather, shrunk position-specific opponent defense multipliers, vacated teammate workload, **QB rushing props**, and weekly roster/injury availability scaling.
+Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) powered by a multi-season **Global LightGBM (v2)** default primary model (`lgbm_model.py` + `FinalProject.ipynb`, trained across 2021–2026) alongside per-player **LSTM** and **SimpleRNN** sequence models (`Keras` / `TensorFlow`), live **nflverse** data via [`nflreadpy`](https://github.com/nflverse/nflreadpy), live **DraftKings / Vegas** game &amp; player prop lines (`vegas_lines.py`), calibrated Over/Under bet recommendations, and weekly roster/injury availability scaling.
 
 - **Live Week-by-Week Dashboard (GitHub Pages):** [https://easwerr1.github.io/NFL-Player-Prop-Predictor/](https://easwerr1.github.io/NFL-Player-Prop-Predictor/)
 
@@ -8,8 +8,12 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 
 ## Features
 
-- **Global LightGBM (v2, `lgbm_model.py`):** Trained globally per position &amp; stat across **2021–2026** strictly prior to the target week (`time_idx < target`), adding usage/opportunity features (snap share `offense_pct`, `target_share`, `carry_share`, `air_yards_share`, `wopr`), Vegas implied totals/spreads &amp; weather, shrunk position-specific opponent defense (`k = 4`), vacated teammate targets/carries from injured players, returning `<5`-game player coverage, and **QB rushing stats** (`rushing_yards`, `rushing_tds`).
-- **Dual Neural Architectures (`FinalProject.ipynb` — preserved untouched):** Trains per-player **LSTM** and **SimpleRNN** models strictly on prior regular-season weeks (`week <= N - 1`, `time_steps = 4`).
+- **Global LightGBM (v2, Default Model):** Integrated into both `lgbm_model.py` and `FinalProject.ipynb` (`process_nfl_games_predictions(..., model_type="lgbm")` + `run_lgbm_week_predictions`). Trains across **2021–2026** strictly prior to the target week using rolling/EWMA usage (snap %, target share, carry share, air yards, WOPR), Vegas implied totals/spreads &amp; weather, shrunk position-specific opponent defense (`k = 4`), vacated teammate workload from injured players, returning `<5`-game player coverage, and **QB rushing props** (`rushing_yards`, `rushing_tds`).
+- **Dual Neural Architectures (`FinalProject.ipynb`):** Retains per-player **LSTM** and **SimpleRNN** sequence models (`week <= N - 1`, `time_steps = 4`) for side-by-side comparison.
+- **Vegas / DraftKings Game &amp; Player Prop Lines (`vegas_lines.py`):**
+  - Displays live **Spread**, **Over/Under Total** (with opening-line movement), **Moneyline**, and **Implied Team Scores** on every matchup card.
+  - Scores DraftKings offensive player props (`Passing Yards/TDs/INTs/Cmp/Att`, `Rushing Yards/Carries`, `Receiving Yards/Receptions`, `Rush + Rec Yards`) against calibrated out-of-sample benchmark RMSEs (`sigma`) with injury guardrails (`Availability_Mult >= 0.85`), ranking **Strong Plays** (`>=62%` win prob), **Value Plays** (`>=57%`), and **Leans** (`>=54%`) in the dedicated **Best Bets (Vegas)** tab plus an interactive **Manual Sportsbook Line Calculator**.
+  - **Graded DraftKings `Value+` Backtest (`2026 Weeks 12–13`, `-110` juice):** **Week 12: `255–215–0` (`54.3%`, `+3.6% ROI`)** | **Week 13: `222–188–0` (`54.1%`, `+3.4% ROI`)**.
 - **Leak-Free 8-Week Benchmark (`benchmark_models.py`):**
   - **2026 Weeks 6–13 (`n = 2,421`):** Global LightGBM improved PPR Fantasy Points MAE from **`4.52`** (`r = 0.6278`, Rolling Baseline) to **`4.40`** (`r = 0.6622`), winning all 8 weeks and all 4 positions.
   - **2026 Weeks 12–13 4-Model Shared Cohort (`n = 535`, passing-only QB for parity):** **LightGBM `4.38` MAE (`r = 0.6554`)** vs. Rolling Baseline `4.54` (`r = 0.6202`), V1 Consensus Avg `4.80` (`r = 0.5375`), LSTM `4.84` (`r = 0.5242`), and SimpleRNN `4.85` (`r = 0.5371`), plus `101` extra returning/`<=4`-game players covered (`4.08` MAE).
@@ -25,12 +29,13 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 
 ```text
 nfl-stats-predictor/
-├── FinalProject.ipynb         # Original v1 notebook & model definitions (preserved untouched)
+├── FinalProject.ipynb         # Main notebook (LightGBM v2 default + LSTM/SimpleRNN + Vegas bet helpers)
 ├── lgbm_model.py              # v2 Global LightGBM (2021-2026) & Rolling Baseline CLI predictor
+├── vegas_lines.py             # Live DraftKings/Vegas game & player prop fetcher + EV bet scorer
 ├── benchmark_models.py        # Strict point-in-time W6-W13 & 4-model W12-W13 benchmark runner
 ├── run_week_predictions.py    # CLI runner to generate full-slate LSTM or SimpleRNN CSVs
-├── weekly_rollover.py         # Post-week backtest generator, next-week runner & site rebuilder
-├── update_injuries.py         # Incremental daily injury/roster diff & prediction updater (v1 + v2)
+├── weekly_rollover.py         # Post-week backtest generator, next-week runner, Vegas sync & rebuilder
+├── update_injuries.py         # Incremental daily injury/roster + Vegas line sync (v1 + v2)
 ├── build_site.py              # Builds docs/data/week_<W>_<Y>.json + manifest.json from outputs/
 ├── requirements.txt           # Python dependencies (including lightgbm>=4.0.0)
 ├── .github/workflows/         # Scheduled GitHub Actions (weekly rollover & daily + Sun 11:45 AM ET sync)

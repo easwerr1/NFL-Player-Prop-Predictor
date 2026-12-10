@@ -233,6 +233,28 @@ def main() -> None:
 
     if not changes:
         print(f"No injury or roster status changes detected for {season} Week {week}.")
+        if not args.dry_run and (week_dir / "lgbm" / "all_predictions.csv").exists():
+            from vegas_lines import build_vegas_bundle, save_vegas_bundle
+            vegas_file = week_dir / "vegas_lines.json"
+            old_sig = None
+            if vegas_file.exists():
+                prev_v = json.loads(vegas_file.read_text(encoding="utf-8"))
+                old_sig = (
+                    {gid: (g.get("spreadLabel"), g.get("total"), g.get("homeMl"), g.get("awayMl")) for gid, g in prev_v.get("games", {}).items()},
+                    [(r.get("gameId"), r.get("name"), r.get("statKey"), r.get("line"), r.get("pick"), r.get("tier")) for r in prev_v.get("recommendations", [])],
+                )
+            new_bundle = build_vegas_bundle(season, week, week_dir, ns)
+            new_sig = (
+                {gid: (g.get("spreadLabel"), g.get("total"), g.get("homeMl"), g.get("awayMl")) for gid, g in new_bundle.get("games", {}).items()},
+                [(r.get("gameId"), r.get("name"), r.get("statKey"), r.get("line"), r.get("pick"), r.get("tier")) for r in new_bundle.get("recommendations", [])],
+            )
+            if new_sig != old_sig:
+                save_vegas_bundle(new_bundle, week_dir)
+                print(f"Updated Vegas/DraftKings lines for {season} Week {week} ({new_bundle['totalProps']} props).")
+                if not args.skip_build:
+                    subprocess.run([sys.executable, str(PROJECT_DIR / "build_site.py")], check=True)
+            else:
+                print("DraftKings/Vegas lines unchanged.")
         return
 
     print(f"Detected {len(changes)} player status change(s):")
@@ -316,6 +338,16 @@ def main() -> None:
                 "--week", str(week),
                 "--seed", str(args.seed),
                 "--output-dir", str(week_dir / "lgbm"),
+            ],
+            check=True,
+        )
+        print(f"Refreshing DraftKings/Vegas lines & picks for {season} Week {week}...")
+        subprocess.run(
+            [
+                sys.executable,
+                str(PROJECT_DIR / "vegas_lines.py"),
+                "--season", str(season),
+                "--week", str(week),
             ],
             check=True,
         )

@@ -65,3 +65,13 @@ Automated weekly backtest across **16 completed games** and **375 v1 players** (
 | `CAR @ TB` | CAR 38 – TB 20 | 21 | 6.92 | 6.91 | 6.86 | Chuba Hubbard (CAR RB: 44.0 act vs 14.8 L / 15.5 R) |
 | `KC @ BUF` | KC 10 – BUF 13 | 21 | 3.37 | 3.34 | 3.17 | Emmett Johnson (KC RB: 19.6 act vs 17.1 L / 22.3 R) |
 | `LV @ CLE` | LV 16 – CLE 13 | 19 | 3.45 | 3.63 | 3.38 | Michael Mayer (LV TE: 18.3 act vs 6.4 L / 6.4 R) |
+
+## 5. DraftKings / Vegas Prop Betting Backtest (`-110` Standard Juice)
+
+| Tier | Graded | `W–L–P` | Win % | Profit (Units) | ROI % |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Value+ (Recommended) | 470 | 255-215-0 | 54.3% | +16.82u | +3.6% |
+| Strong Plays | 300 | 161-139-0 | 53.7% | +7.36u | +2.5% |
+| Lean+ | 602 | 325-277-0 | 54.0% | +18.45u | +3.1% |
+| LGBM+V1 Agree Value+ | 244 | 128-116-0 | 52.5% | +0.36u | +0.1% |
+| All Props | 753 | 407-346-0 | 54.1% | +24.00u | +3.2% |

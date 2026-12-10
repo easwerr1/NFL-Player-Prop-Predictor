@@ -252,9 +252,9 @@
     </footer>
   </div>
 
-  <!-- Player Detail Modal (LSTM vs RNN + Actuals if Game is Final) -->
+  <!-- Player Detail Modal (LightGBM + LSTM/RNN + Vegas Props + Actuals) -->
   <div id="player-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.55);">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full p-5 space-y-4 shadow-xl" role="dialog" aria-modal="true">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-xl" role="dialog" aria-modal="true">
       <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
@@ -289,18 +289,90 @@
         gamesMap: {},
         playersMap: {},
         tab: "matchups",
-        modelMode: "compare", // compare | actual | lgbm | avg | lstm | rnn
+        modelMode: "lgbm", // lgbm | compare | actual | avg | lstm | rnn
         availFilter: "ACTIVE_Q",
         search: "",
         keyOnly: true,
         gameId: "ALL",
         diff: "ALL",
-        sortCol: "lgbm_ppr",
+        sortCol: "ppr",
         sortDir: "desc",
         expandedGames: new Set(),
         backtestExpanded: true,
         backtestPosFilter: "ALL",
+        betTier: "VALUE_PLUS", // VALUE_PLUS | STRONG | LEAN_PLUS | ALL | INJURY
+        betPick: "ALL", // ALL | OVER | UNDER
+        betPos: "ALL",
+        betMarket: "ALL",
+        betAgreeOnly: false,
+        betSortCol: "ev",
+        betSortDir: "desc",
+        calcPlayerId: null,
+        calcStat: "passing_yards",
+        calcLine: "",
+        calcOdds: "-110",
       };
+
+      const FALLBACK_SIGMAS = {
+        QB: { completions: 6.94, attempts: 10.14, passing_yards: 79.96, passing_tds: 1.07, passing_interceptions: 0.87, rushing_yards: 16.92 },
+        RB: { carries: 4.69, rushing_yards: 28.08, receptions: 1.48, receiving_yards: 15.65, scrimmage_yards: 32.15 },
+        WR: { receptions: 1.79, receiving_yards: 28.60 },
+        TE: { receptions: 1.62, receiving_yards: 20.69 },
+      };
+
+      const POS_PROP_MARKETS = {
+        QB: [
+          ["passing_yards", "Passing Yards", "pass_yds"],
+          ["completions", "Completions", "cmp"],
+          ["attempts", "Pass Attempts", "att"],
+          ["passing_tds", "Passing TDs", "pass_td"],
+          ["passing_interceptions", "Interceptions", "pass_int"],
+          ["rushing_yards", "Rushing Yards", "rush_yds"],
+        ],
+        RB: [
+          ["rushing_yards", "Rushing Yards", "rush_yds"],
+          ["carries", "Carries", "carries"],
+          ["scrimmage_yards", "Rush + Rec Yards", "tot_yds"],
+          ["receptions", "Receptions", "rec"],
+          ["receiving_yards", "Receiving Yards", "rec_yds"],
+        ],
+        WR: [
+          ["receiving_yards", "Receiving Yards", "rec_yds"],
+          ["receptions", "Receptions", "rec"],
+        ],
+        TE: [
+          ["receiving_yards", "Receiving Yards", "rec_yds"],
+          ["receptions", "Receptions", "rec"],
+        ],
+      };
+
+      function erfApprox(x) {
+        const sign = x < 0 ? -1 : 1;
+        const ax = Math.abs(x);
+        const t = 1 / (1 + 0.3275911 * ax);
+        const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+        return sign * y;
+      }
+
+      function computeCustomBet(pred, line, pos, statKey, odds = -110, availMult = 1.0) {
+        const sigMap = (state.weekData && state.weekData.vegas && state.weekData.vegas.sigmas) || FALLBACK_SIGMAS;
+        const sigma = Math.max(0.25, Number((sigMap[pos] && sigMap[pos][statKey]) || Math.max(1.0, line * 0.35)));
+        const edge = Number((pred - line).toFixed(2));
+        const z = edge / sigma;
+        const pOver = 0.5 * (1 + erfApprox(z / Math.SQRT2));
+        const pick = edge >= 0 ? "OVER" : "UNDER";
+        const winProb = Math.max(pOver, 1 - pOver);
+        const numOdds = Number(odds) || -110;
+        const decProfit = numOdds < 0 ? (100 / Math.abs(numOdds)) : (numOdds / 100);
+        const breakeven = numOdds < 0 ? (Math.abs(numOdds) / (Math.abs(numOdds) + 100)) : (100 / (numOdds + 100));
+        const evPct = (winProb * decProfit - (1 - winProb)) * 100;
+        let tier = "Pass";
+        if (availMult < 0.85) tier = "Injury Risk";
+        else if (winProb >= 0.62) tier = "Strong Play";
+        else if (winProb >= 0.57) tier = "Value Play";
+        else if (winProb >= 0.54) tier = "Lean";
+        return { sigma, edge, z, pick, winProb, breakeven, evPct, tier };
+      }
 
       const LGBM_SINGLE_QB_COLS = [
         { key: "name", label: "Player", align: "left" },
@@ -1045,8 +1117,11 @@
 
       function renderTabs() {
         const nGames = state.weekData ? state.weekData.games.length : 0;
+        const vData = state.weekData ? state.weekData.vegas : null;
+        const recCnt = vData ? (Number(vData.strongCount || 0) + Number(vData.valueCount || 0)) : 0;
         const tabs = [
           { id: "matchups", label: `Matchups (${nGames})` },
+          ...(state.weekData && state.weekData.hasVegas ? [{ id: "bets", label: `Best Bets (${recCnt})` }] : []),
           { id: "QB", label: "QBs" },
           { id: "RB", label: "RBs" },
           { id: "WR", label: "WRs" },
@@ -1065,14 +1140,14 @@
       function renderModelSwitcher() {
         const hasLg = Boolean(state.weekData && state.weekData.hasLgbm);
         const modes = [
-          { id: "compare", label: hasLg ? "Compare (All)" : "Compare (Both)" },
           ...(hasLg ? [{ id: "lgbm", label: "LightGBM (v2)" }] : []),
+          { id: "compare", label: hasLg ? "Compare (All)" : "Compare (Both)" },
           { id: "avg", label: hasLg ? "V1 Consensus" : "Consensus Avg" },
           { id: "lstm", label: "LSTM Only" },
           { id: "rnn", label: "RNN Only" },
         ];
         if (state.weekData && state.weekData.hasActuals) {
-          modes.splice(1, 0, { id: "actual", label: "Actual vs Pred" });
+          modes.splice(hasLg ? 2 : 1, 0, { id: "actual", label: "Actual vs Pred" });
         }
         document.getElementById("model-switcher").innerHTML = modes.map(m => {
           const active = state.modelMode === m.id;
@@ -1106,9 +1181,16 @@
 
         const nGames = state.weekData ? state.weekData.games.length : 0;
         document.getElementById("games-count-pill").textContent = `${nGames} Games`;
-        const posFilter = ["QB", "RB", "WR", "TE"].includes(state.tab) ? state.tab : null;
-        const filtered = filterPlayers(posFilter);
-        document.getElementById("visible-count-pill").textContent = `${filtered.length} Shown / ${state.players.length} Total`;
+        if (state.tab === "bets") {
+          const vData = state.weekData ? state.weekData.vegas : null;
+          const totalProps = vData ? Number(vData.totalProps || 0) : 0;
+          const shownProps = getFilteredBets().length;
+          document.getElementById("visible-count-pill").textContent = `${shownProps} Props / ${totalProps} Total`;
+        } else {
+          const posFilter = ["QB", "RB", "WR", "TE"].includes(state.tab) ? state.tab : null;
+          const filtered = filterPlayers(posFilter);
+          document.getElementById("visible-count-pill").textContent = `${filtered.length} Shown / ${state.players.length} Total`;
+        }
       }
 
       function renderPlayerCardRow(p) {
@@ -1249,6 +1331,29 @@
           ? `<span class="text-xs px-2 py-0.5 rounded font-semibold tabular-nums" style="background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);">FINAL · ${esc(game.away)} ${game.awayScore} – ${esc(game.home)} ${game.homeScore}</span>`
           : "";
 
+        const fmtMl = ml => (ml === null || ml === undefined) ? "—" : (Number(ml) > 0 ? `+${ml}` : String(ml));
+        const vg = game.v;
+        const vegasBarHtml = vg ? (() => {
+          const spMove = (vg.os !== null && vg.os !== undefined && vg.hs !== null && Math.abs(vg.os - vg.hs) >= 0.5)
+            ? ` <span class="text-[11px] text-[var(--muted-foreground)]">(open ${vg.os > 0 ? `+${vg.os}` : vg.os})</span>`
+            : "";
+          const totMove = (vg.ot !== null && vg.ot !== undefined && vg.tot !== null && Math.abs(vg.ot - vg.tot) >= 0.5)
+            ? ` <span class="text-[11px] text-[var(--muted-foreground)]">(open ${vg.ot})</span>`
+            : "";
+          const impTxt = (vg.ai !== null && vg.hi !== null)
+            ? `Implied: <strong class="text-[var(--foreground)]">${esc(game.away)} ${vg.ai}</strong> – <strong class="text-[var(--foreground)]">${esc(game.home)} ${vg.hi}</strong>`
+            : "";
+          return `
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs tabular-nums">
+              <span class="font-semibold" style="color: var(--chart-2);">${esc(vg.pv || "Vegas")}</span>
+              <span class="text-[var(--muted-foreground)]">Spread: <strong class="text-[var(--foreground)]">${esc(vg.sl || "PK")}</strong>${spMove}</span>
+              <span class="text-[var(--muted-foreground)]">O/U: <strong class="text-[var(--foreground)]">${vg.tot ?? "—"}</strong>${totMove}</span>
+              <span class="text-[var(--muted-foreground)]">ML: <strong class="text-[var(--foreground)]">${esc(game.away)} ${fmtMl(vg.aml)}</strong> / <strong class="text-[var(--foreground)]">${esc(game.home)} ${fmtMl(vg.hml)}</strong></span>
+              ${impTxt ? `<span class="text-[var(--muted-foreground)]">${impTxt}</span>` : ""}
+            </div>
+          `;
+        })() : "";
+
         return `
           <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1261,6 +1366,7 @@
                 ${esc(expandLabel)}
               </button>
             </div>
+            ${vegasBarHtml}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${renderTeamColumn(game.away, false, gamePlayers, isExpanded)}
               ${renderTeamColumn(game.home, true, gamePlayers, isExpanded)}
@@ -1457,6 +1563,310 @@
         `;
       }
 
+      function betPickBadgeHtml(pk) {
+        const isOver = pk === "OVER";
+        const color = isOver ? "var(--success)" : "var(--warning)";
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold whitespace-nowrap" style="background: color-mix(in srgb, ${color} 16%, transparent); color: ${color}; border: 1px solid color-mix(in srgb, ${color} 35%, transparent);">${esc(pk)}</span>`;
+      }
+
+      function betTierBadgeHtml(tr) {
+        let color = "var(--muted-foreground)";
+        if (tr === "Strong Play") color = "var(--success)";
+        else if (tr === "Value Play") color = "var(--chart-2)";
+        else if (tr === "Lean") color = "var(--chart-1)";
+        else if (tr === "Injury Risk") color = "var(--error)";
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap" style="background: color-mix(in srgb, ${color} 15%, transparent); color: ${color}; border: 1px solid color-mix(in srgb, ${color} 32%, transparent);">${esc(tr)}</span>`;
+      }
+
+      function betResultBadgeHtml(rs) {
+        if (!rs) return `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
+        let color = "var(--muted-foreground)";
+        if (rs === "WIN") color = "var(--success)";
+        else if (rs === "LOSS") color = "var(--error)";
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold whitespace-nowrap" style="background: color-mix(in srgb, ${color} 15%, transparent); color: ${color};">${esc(rs)}</span>`;
+      }
+
+      function getFilteredBets() {
+        const vData = state.weekData ? state.weekData.vegas : null;
+        if (!vData || !vData.recommendations) return [];
+        const q = state.search.trim().toLowerCase();
+        const teamsMap = state.weekData ? state.weekData.teams : {};
+        return vData.recommendations.filter(r => {
+          if (state.betTier === "STRONG" && r.tr !== "Strong Play") return false;
+          if (state.betTier === "VALUE_PLUS" && r.tr !== "Strong Play" && r.tr !== "Value Play") return false;
+          if (state.betTier === "LEAN_PLUS" && r.tr !== "Strong Play" && r.tr !== "Value Play" && r.tr !== "Lean") return false;
+          if (state.betTier === "INJURY" && r.tr !== "Injury Risk") return false;
+          if (state.betPick !== "ALL" && r.pk !== state.betPick) return false;
+          if (state.betPos !== "ALL" && r.p !== state.betPos) return false;
+          if (state.betMarket !== "ALL" && r.k !== state.betMarket) return false;
+          if (state.betAgreeOnly && !r.ag) return false;
+          if (state.gameId !== "ALL" && r.gid !== state.gameId) return false;
+          if (q) {
+            const teamName = (teamsMap[r.t] || "").toLowerCase();
+            const oppName = (teamsMap[r.o] || "").toLowerCase();
+            if (!`${r.n.toLowerCase()} ${r.t.toLowerCase()} ${teamName} ${r.o.toLowerCase()} ${oppName} ${r.lb.toLowerCase()}`.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getCalcPred(player, statKey) {
+        if (!player) return null;
+        const m = player.lgbm || player.avg || player.lstm || player.rnn;
+        if (!m) return null;
+        const meta = (POS_PROP_MARKETS[player.pos] || []).find(([k]) => k === statKey);
+        if (!meta) return null;
+        const val = m[meta[2]];
+        return (val === null || val === undefined || isNaN(val)) ? null : Number(val);
+      }
+
+      function renderManualCalcResult() {
+        const outEl = document.getElementById("manual-calc-result");
+        if (!outEl) return;
+        const p = state.playersMap[state.calcPlayerId];
+        if (!p) {
+          outEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">Select a player to calculate edge.</span>`;
+          return;
+        }
+        const pred = getCalcPred(p, state.calcStat);
+        const lineNum = parseFloat(state.calcLine);
+        const oddsNum = parseInt(state.calcOdds, 10) || -110;
+        if (pred === null) {
+          outEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">Projection unavailable for this stat.</span>`;
+          return;
+        }
+        if (isNaN(lineNum)) {
+          outEl.innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)]">
+              LightGBM Proj: <strong class="text-[var(--foreground)] tabular-nums">${pred.toFixed(2)}</strong> &mdash; enter a sportsbook line to compute Over/Under edge &amp; EV%.
+            </div>
+          `;
+          return;
+        }
+        const res = computeCustomBet(pred, lineNum, p.pos, state.calcStat, oddsNum, p.av);
+        outEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-3 text-xs tabular-nums">
+            <span>LGBM Proj: <strong class="text-[var(--foreground)]">${pred.toFixed(2)}</strong></span>
+            <span>Edge: <strong style="color: ${res.edge >= 0 ? "var(--success)" : "var(--warning)"};">${res.edge >= 0 ? "+" : ""}${res.edge.toFixed(2)}</strong> <span class="text-[var(--muted-foreground)]">(z=${res.z.toFixed(2)}, &sigma;=${res.sigma.toFixed(1)})</span></span>
+            ${betPickBadgeHtml(res.pick)}
+            <span>Win Prob: <strong class="text-[var(--foreground)]">${(res.winProb * 100).toFixed(1)}%</strong> <span class="text-[var(--muted-foreground)]">(BE ${(res.breakeven * 100).toFixed(1)}%)</span></span>
+            <span>EV: <strong style="color: ${res.evPct > 0 ? "var(--success)" : "var(--error)"};">${res.evPct >= 0 ? "+" : ""}${res.evPct.toFixed(1)}%</strong></span>
+            ${betTierBadgeHtml(res.tier)}
+          </div>
+        `;
+      }
+
+      function exportBetsCsv() {
+        const rows = getFilteredBets();
+        if (!state.weekData) return;
+        const csvCell = v => {
+          const s = v === undefined || v === null ? "" : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const headers = [
+          "Week", "Name", "Pos", "Team", "Opp", "Matchup", "Injury_Status", "Availability_Mult",
+          "Market", "DK_Line", "Open_Line", "LGBM_Pred", "V1_Avg", "Edge", "Edge_Pct", "Z_Score",
+          "Pick", "Win_Prob", "EV_Pct", "Tier", "V1_Agree", "Actual", "Result",
+        ];
+        const lines = [headers.join(",")];
+        for (const r of rows) {
+          lines.push([
+            state.weekData.label, r.n, r.p, r.t, r.o, r.mu, r.st, r.av,
+            r.lb, r.ln, r.ol ?? "", r.pd, r.v1 ?? "", r.ed, r.ep, r.z,
+            r.pk, r.wp, r.ev, r.tr, r.ag ? "Yes" : "No", r.ac ?? "", r.rs ?? "",
+          ].map(csvCell).join(","));
+        }
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `week_${state.weekData.week}_${state.weekData.season}_vegas_best_bets.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function renderBetsView() {
+        const container = document.getElementById("main-content");
+        const wd = state.weekData;
+        const vData = wd ? wd.vegas : null;
+        if (!vData) {
+          container.innerHTML = `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">
+              No DraftKings / Vegas lines found for this week. Run <code>python vegas_lines.py --season ${wd ? wd.season : 2026} --week ${wd ? wd.week : 14}</code>.
+            </div>
+          `;
+          return;
+        }
+
+        // Initialize manual calculator default player & market
+        const activePlayers = [...state.players].filter(p => p.av > 0 && (p.lgbm || p.avg)).sort((a, b) => (b.lgbm?.ppr || b.avg?.ppr || 0) - (a.lgbm?.ppr || a.avg?.ppr || 0));
+        if (!state.playersMap[state.calcPlayerId] && activePlayers.length > 0) {
+          state.calcPlayerId = activePlayers[0].id;
+        }
+        const calcPlayer = state.playersMap[state.calcPlayerId];
+        const calcMarkets = calcPlayer ? (POS_PROP_MARKETS[calcPlayer.pos] || []) : [];
+        if (calcMarkets.length > 0 && !calcMarkets.some(([k]) => k === state.calcStat)) {
+          state.calcStat = calcMarkets[0][0];
+        }
+
+        const bt = vData.propBacktest;
+        const btHtml = bt ? `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${[bt.valuePlus, bt.strong, bt.agreeValue, bt.allGraded].map(item => `
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-0.5">
+                <div class="text-xs text-[var(--muted-foreground)] font-medium">${esc(item.label)}</div>
+                <div class="text-sm font-semibold tabular-nums text-[var(--foreground)]">${item.wins}&ndash;${item.losses}${item.pushes ? `&ndash;${item.pushes}` : ""} <span style="color: ${(item.roiPct || 0) >= 0 ? "var(--success)" : "var(--error)"};">(${item.winRate !== null ? `${item.winRate}%` : "—"})</span></div>
+                <div class="text-[11px] tabular-nums text-[var(--muted-foreground)]">${item.profitUnits >= 0 ? "+" : ""}${item.profitUnits}u · ROI ${item.roiPct !== null ? `${item.roiPct >= 0 ? "+" : ""}${item.roiPct}%` : "—"} at -110</div>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        const rows = getFilteredBets();
+        const sortCol = state.betSortCol;
+        const sortDir = state.betSortDir;
+        const sorted = [...rows].sort((a, b) => {
+          const va = a[sortCol];
+          const vb = b[sortCol];
+          if (va === null || va === undefined) return 1;
+          if (vb === null || vb === undefined) return -1;
+          if (typeof va === "string" || typeof vb === "string") {
+            const cmp = String(va).localeCompare(String(vb));
+            return sortDir === "asc" ? cmp : -cmp;
+          }
+          return sortDir === "asc" ? (va - vb) : (vb - va);
+        });
+
+        const uniqueMarkets = Array.from(new Map((vData.recommendations || []).map(r => [r.k, r.lb])).entries());
+        const showActualCol = Boolean(bt);
+        const betCols = [
+          { key: "n", label: "Player", align: "left" },
+          { key: "p", label: "Pos", align: "left" },
+          { key: "mu", label: "Matchup", align: "left" },
+          { key: "lb", label: "Prop / Market", align: "left" },
+          { key: "ln", label: "DK Line", align: "right" },
+          { key: "pd", label: "LGBM Pred", align: "right" },
+          { key: "v1", label: "V1 Avg", align: "right" },
+          { key: "ed", label: "Edge", align: "right" },
+          { key: "pk", label: "Pick", align: "center" },
+          { key: "wp", label: "Win Prob", align: "right" },
+          { key: "ev", label: "EV %", align: "right" },
+          { key: "tr", label: "Tier", align: "center" },
+          ...(showActualCol ? [
+            { key: "ac", label: "Actual", align: "right" },
+            { key: "rs", label: "Result", align: "center" },
+          ] : []),
+        ];
+
+        const thHtml = betCols.map(c => {
+          const arrow = sortCol === c.key ? (sortDir === "asc" ? " ▲" : " ▼") : "";
+          const alignCls = c.align === "right" ? "text-right" : (c.align === "center" ? "text-center" : "text-left");
+          return `<th scope="col" data-bet-sort="${c.key}" class="px-2.5 py-2.5 text-xs font-semibold text-[var(--muted-foreground)] ${alignCls} whitespace-nowrap cursor-pointer select-none hover:text-[var(--foreground)]">${esc(c.label)}${arrow}</th>`;
+        }).join("");
+
+        const trHtml = sorted.length === 0
+          ? `<tr><td colspan="${betCols.length}" class="px-4 py-8 text-center text-xs text-[var(--muted-foreground)]">No DraftKings props match the current filters.</td></tr>`
+          : sorted.map(r => {
+            const lineMove = (r.ol !== null && r.ol !== undefined && Math.abs(r.ol - r.ln) >= 0.5)
+              ? `<span class="text-[11px] text-[var(--muted-foreground)] block">(op ${r.ol})</span>`
+              : "";
+            const agreeDot = r.ag ? `<span title="LGBM & V1 Consensus Agree" class="inline-block w-1.5 h-1.5 rounded-full ml-1" style="background: var(--success);"></span>` : "";
+            return `
+              <tr ${r.pid !== null && r.pid !== undefined ? `data-player-id="${r.pid}" class="border-t border-[var(--border)] hover:bg-[var(--content)]/70 transition-colors cursor-pointer"` : `class="border-t border-[var(--border)]"`}>
+                <td class="px-2.5 py-2 text-xs font-medium text-[var(--foreground)] whitespace-nowrap">${esc(r.n)}${r.av < 1.0 ? ` <span class="text-[11px]" style="color: var(--warning);">(${esc(r.st)})</span>` : ""}</td>
+                <td class="px-2.5 py-2 text-xs whitespace-nowrap">${posBadgeHtml(r.p)}</td>
+                <td class="px-2.5 py-2 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${esc(r.t)} ${r.h ? "vs" : "@"} ${esc(r.o)}</td>
+                <td class="px-2.5 py-2 text-xs text-[var(--foreground)] whitespace-nowrap">${esc(r.lb)}</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)] whitespace-nowrap">${r.ln}${lineMove}</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums font-semibold" style="color: var(--chart-2);">${Number(r.pd).toFixed(2)}</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${r.v1 !== null && r.v1 !== undefined ? Number(r.v1).toFixed(2) : "—"}</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums font-semibold" style="color: ${r.ed >= 0 ? "var(--success)" : "var(--warning)"};">${r.ed >= 0 ? "+" : ""}${Number(r.ed).toFixed(2)}</td>
+                <td class="px-2.5 py-2 text-xs text-center whitespace-nowrap">${betPickBadgeHtml(r.pk)}${agreeDot}</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--foreground)]">${(Number(r.wp) * 100).toFixed(1)}%</td>
+                <td class="px-2.5 py-2 text-xs text-right tabular-nums font-semibold" style="color: ${r.ev > 0 ? "var(--success)" : "var(--muted-foreground)"};">${r.ev >= 0 ? "+" : ""}${Number(r.ev).toFixed(1)}%</td>
+                <td class="px-2.5 py-2 text-xs text-center whitespace-nowrap">${betTierBadgeHtml(r.tr)}</td>
+                ${showActualCol ? `
+                  <td class="px-2.5 py-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${r.ac !== null && r.ac !== undefined ? r.ac : "—"}</td>
+                  <td class="px-2.5 py-2 text-xs text-center whitespace-nowrap">${betResultBadgeHtml(r.rs)}</td>
+                ` : ""}
+              </tr>
+            `;
+          }).join("");
+
+        container.innerHTML = `
+          <section class="space-y-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-semibold text-[var(--foreground)]">DraftKings / Vegas Player Prop Recommendations</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Matched ${vData.totalProps} live lines · <strong>${vData.strongCount}</strong> Strong Plays (&ge;62% Win Prob) · <strong>${vData.valueCount}</strong> Value Plays (&ge;57%) · <strong>${vData.injuryRiskCount}</strong> Injury-Guarded</p>
+                </div>
+                <button type="button" id="export-bets-csv-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+                  Export Best Bets CSV
+                </button>
+              </div>
+              ${btHtml}
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Interactive Manual Sportsbook Line Calculator</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <select id="calc-player-select" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${activePlayers.slice(0, 200).map(p => `<option value="${p.id}" ${p.id === state.calcPlayerId ? "selected" : ""}>${esc(p.name)} (${esc(p.pos)} · ${esc(p.team)})</option>`).join("")}
+                </select>
+                <select id="calc-stat-select" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${calcMarkets.map(([k, lb]) => `<option value="${esc(k)}" ${k === state.calcStat ? "selected" : ""}>${esc(lb)}</option>`).join("")}
+                </select>
+                <input id="calc-line-input" type="number" step="0.5" placeholder="Book Line (e.g. 64.5)" value="${esc(state.calcLine)}" class="w-40 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+                <input id="calc-odds-input" type="number" step="5" placeholder="-110" value="${esc(state.calcOdds)}" class="w-24 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+              </div>
+              <div id="manual-calc-result"></div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
+              <div class="p-3 border-b border-[var(--border)] bg-[var(--content)]/40 flex flex-wrap items-center gap-2 text-xs">
+                <select id="bet-tier-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="VALUE_PLUS" ${state.betTier === "VALUE_PLUS" ? "selected" : ""}>Tier: Value+ (Recommended)</option>
+                  <option value="STRONG" ${state.betTier === "STRONG" ? "selected" : ""}>Tier: Strong Plays Only</option>
+                  <option value="LEAN_PLUS" ${state.betTier === "LEAN_PLUS" ? "selected" : ""}>Tier: Lean+ (&ge;54%)</option>
+                  <option value="ALL" ${state.betTier === "ALL" ? "selected" : ""}>Tier: All Props</option>
+                  <option value="INJURY" ${state.betTier === "INJURY" ? "selected" : ""}>Tier: Injury Risk Watch</option>
+                </select>
+                <select id="bet-pick-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="ALL" ${state.betPick === "ALL" ? "selected" : ""}>Side: Over &amp; Under</option>
+                  <option value="OVER" ${state.betPick === "OVER" ? "selected" : ""}>Side: OVER Only</option>
+                  <option value="UNDER" ${state.betPick === "UNDER" ? "selected" : ""}>Side: UNDER Only</option>
+                </select>
+                <select id="bet-pos-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="ALL" ${state.betPos === "ALL" ? "selected" : ""}>Pos: All</option>
+                  <option value="QB" ${state.betPos === "QB" ? "selected" : ""}>Pos: QB</option>
+                  <option value="RB" ${state.betPos === "RB" ? "selected" : ""}>Pos: RB</option>
+                  <option value="WR" ${state.betPos === "WR" ? "selected" : ""}>Pos: WR</option>
+                  <option value="TE" ${state.betPos === "TE" ? "selected" : ""}>Pos: TE</option>
+                </select>
+                <select id="bet-market-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="ALL" ${state.betMarket === "ALL" ? "selected" : ""}>Market: All Stats</option>
+                  ${uniqueMarkets.map(([k, lb]) => `<option value="${esc(k)}" ${state.betMarket === k ? "selected" : ""}>${esc(lb)}</option>`).join("")}
+                </select>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] cursor-pointer select-none">
+                  <input id="bet-agree-toggle" type="checkbox" ${state.betAgreeOnly ? "checked" : ""} />
+                  <span>LGBM + V1 Agree Only</span>
+                </label>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                  <thead class="bg-[var(--content)] border-b border-[var(--border)]"><tr>${thHtml}</tr></thead>
+                  <tbody>${trHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        `;
+        renderManualCalcResult();
+      }
+
       function render() {
         updateThemeButtonLabel();
         if (!state.weekData) return;
@@ -1468,6 +1878,8 @@
         updateControls();
         if (state.tab === "matchups") {
           renderMatchupsView();
+        } else if (state.tab === "bets") {
+          renderBetsView();
         } else {
           renderTableView(state.tab);
         }
@@ -1598,6 +2010,52 @@
               </tbody>
             </table>
           </div>
+          ${(p.props && p.props.length > 0) ? `
+            <div class="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--content)]/40 px-3 py-2 space-y-2">
+              <div class="text-xs font-semibold text-[var(--foreground)]">DraftKings / Vegas Prop Lines &amp; Model Picks</div>
+              <table class="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th class="py-1.5 pr-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Market</th>
+                    <th class="py-1.5 px-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">Line</th>
+                    <th class="py-1.5 px-2 text-right text-xs font-semibold" style="color: var(--chart-2);">LGBM</th>
+                    <th class="py-1.5 px-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">Edge</th>
+                    <th class="py-1.5 px-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">Pick</th>
+                    <th class="py-1.5 px-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">Win %</th>
+                    <th class="py-1.5 px-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">EV %</th>
+                    <th class="py-1.5 pl-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">${hasAct ? "Result" : "Tier"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${p.props.map(pr => `
+                    <tr class="border-t border-[var(--border)]/70">
+                      <td class="py-1.5 pr-2 text-xs text-[var(--foreground)] whitespace-nowrap">${esc(pr.lb)}</td>
+                      <td class="py-1.5 px-2 text-xs text-right tabular-nums text-[var(--foreground)]">${pr.ln}</td>
+                      <td class="py-1.5 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--chart-2);">${Number(pr.pd).toFixed(2)}</td>
+                      <td class="py-1.5 px-2 text-xs text-right tabular-nums font-medium" style="color: ${pr.ed >= 0 ? "var(--success)" : "var(--warning)"};">${pr.ed >= 0 ? "+" : ""}${Number(pr.ed).toFixed(2)}</td>
+                      <td class="py-1.5 px-2 text-xs text-center">${betPickBadgeHtml(pr.pk)}</td>
+                      <td class="py-1.5 px-2 text-xs text-right tabular-nums text-[var(--foreground)]">${(Number(pr.wp) * 100).toFixed(1)}%</td>
+                      <td class="py-1.5 px-2 text-xs text-right tabular-nums font-semibold" style="color: ${pr.ev > 0 ? "var(--success)" : "var(--muted-foreground)"};">${pr.ev >= 0 ? "+" : ""}${Number(pr.ev).toFixed(1)}%</td>
+                      <td class="py-1.5 pl-2 text-xs text-center">${hasAct && pr.rs ? `${pr.ac ?? "—"} · ${betResultBadgeHtml(pr.rs)}` : betTierBadgeHtml(pr.tr)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : ""}
+          ${(POS_PROP_MARKETS[p.pos] && (p.lgbm || p.avg)) ? `
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--content)]/40 p-3 space-y-2" data-modal-calc-player="${p.id}">
+              <div class="text-xs font-semibold text-[var(--foreground)]">Check Custom Sportsbook Line</div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <select id="modal-calc-stat" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${POS_PROP_MARKETS[p.pos].map(([k, lb]) => `<option value="${esc(k)}">${esc(lb)}</option>`).join("")}
+                </select>
+                <input id="modal-calc-line" type="number" step="0.5" placeholder="Enter Line" class="w-32 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+                <input id="modal-calc-odds" type="number" step="5" value="-110" class="w-20 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+              </div>
+              <div id="modal-calc-out" class="text-xs text-[var(--muted-foreground)]">Enter a line to calculate LightGBM Over/Under edge &amp; EV%.</div>
+            </div>
+          ` : ""}
         `;
 
         document.getElementById("player-modal").classList.remove("hidden");
@@ -1801,6 +2259,7 @@
             lgbm: lg,
             avg,
             act,
+            props: raw.pr || [],
             hasActual,
             played: raw.pl === null || raw.pl === undefined ? null : Number(raw.pl),
             deltaPpr: (l && r) ? Number((l.ppr - r.ppr).toFixed(1)) : null,
@@ -1810,12 +2269,17 @@
         });
         state.gamesMap = Object.fromEntries(wd.games.map(g => [g.id, g]));
         state.playersMap = Object.fromEntries(state.players.map(p => [p.id, p]));
+        state.calcPlayerId = null;
+        state.calcLine = "";
 
         if (!wd.hasActuals && state.modelMode === "actual") {
-          state.modelMode = "compare";
+          state.modelMode = wd.hasLgbm ? "lgbm" : "compare";
         }
         if (!wd.hasLgbm && state.modelMode === "lgbm") {
           state.modelMode = "compare";
+        }
+        if (!wd.hasVegas && state.tab === "bets") {
+          state.tab = "matchups";
         }
         document.getElementById("page-title").textContent = `${wd.label} Stat Predictions`;
         document.getElementById("page-subtitle").textContent = wd.hasLgbm
@@ -1897,11 +2361,18 @@
         }
       });
 
+      function defaultSortForState() {
+        if (state.modelMode === "compare") return (state.weekData && state.weekData.hasLgbm) ? "lgbm_ppr" : "avg_ppr";
+        if (state.modelMode === "actual") return "act_ppr";
+        if (state.modelMode === "lgbm" && state.tab === "QB") return "ppr_full";
+        return "ppr";
+      }
+
       document.getElementById("tabs-bar").addEventListener("click", e => {
         const btn = e.target.closest("[data-tab]");
         if (!btn) return;
         state.tab = btn.getAttribute("data-tab");
-        state.sortCol = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        state.sortCol = defaultSortForState();
         state.sortDir = "desc";
         render();
       });
@@ -1910,7 +2381,7 @@
         const btn = e.target.closest("[data-model-mode]");
         if (!btn) return;
         state.modelMode = btn.getAttribute("data-model-mode");
-        state.sortCol = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        state.sortCol = defaultSortForState();
         state.sortDir = "desc";
         render();
       });
@@ -1968,6 +2439,22 @@
       });
 
       document.getElementById("main-content").addEventListener("click", e => {
+        if (e.target.closest("#export-bets-csv-btn")) {
+          exportBetsCsv();
+          return;
+        }
+        const betSortHdr = e.target.closest("[data-bet-sort]");
+        if (betSortHdr) {
+          const col = betSortHdr.getAttribute("data-bet-sort");
+          if (state.betSortCol === col) {
+            state.betSortDir = state.betSortDir === "desc" ? "asc" : "desc";
+          } else {
+            state.betSortCol = col;
+            state.betSortDir = ["n", "p", "mu", "lb", "pk", "tr", "rs"].includes(col) ? "asc" : "desc";
+          }
+          renderBetsView();
+          return;
+        }
         const sortHeader = e.target.closest("[data-sort-col]");
         if (sortHeader) {
           const col = sortHeader.getAttribute("data-sort-col");
@@ -1993,6 +2480,58 @@
           openPlayerModal(Number(playerBtn.getAttribute("data-player-id")));
         }
       });
+
+      document.getElementById("main-content").addEventListener("change", e => {
+        const id = e.target.id;
+        if (id === "bet-tier-filter") { state.betTier = e.target.value; updateControls(); renderBetsView(); }
+        else if (id === "bet-pick-filter") { state.betPick = e.target.value; updateControls(); renderBetsView(); }
+        else if (id === "bet-pos-filter") { state.betPos = e.target.value; updateControls(); renderBetsView(); }
+        else if (id === "bet-market-filter") { state.betMarket = e.target.value; updateControls(); renderBetsView(); }
+        else if (id === "bet-agree-toggle") { state.betAgreeOnly = e.target.checked; updateControls(); renderBetsView(); }
+        else if (id === "calc-player-select") { state.calcPlayerId = Number(e.target.value); renderBetsView(); }
+        else if (id === "calc-stat-select") { state.calcStat = e.target.value; renderManualCalcResult(); }
+      });
+
+      document.getElementById("main-content").addEventListener("input", e => {
+        const id = e.target.id;
+        if (id === "calc-line-input") { state.calcLine = e.target.value; renderManualCalcResult(); }
+        else if (id === "calc-odds-input") { state.calcOdds = e.target.value; renderManualCalcResult(); }
+      });
+
+      function updateModalCalc() {
+        const box = document.querySelector("[data-modal-calc-player]");
+        const out = document.getElementById("modal-calc-out");
+        if (!box || !out) return;
+        const p = state.playersMap[Number(box.getAttribute("data-modal-calc-player"))];
+        const statEl = document.getElementById("modal-calc-stat");
+        const lineEl = document.getElementById("modal-calc-line");
+        const oddsEl = document.getElementById("modal-calc-odds");
+        if (!p || !statEl || !lineEl) return;
+        const statKey = statEl.value;
+        const pred = getCalcPred(p, statKey);
+        const lineVal = parseFloat(lineEl.value);
+        const oddsVal = parseInt(oddsEl ? oddsEl.value : "-110", 10) || -110;
+        if (pred === null || isNaN(lineVal)) {
+          out.innerHTML = pred !== null
+            ? `LGBM Proj: <strong class="text-[var(--foreground)]">${pred.toFixed(2)}</strong> &mdash; enter a line to calculate edge &amp; EV%.`
+            : "Projection unavailable.";
+          return;
+        }
+        const res = computeCustomBet(pred, lineVal, p.pos, statKey, oddsVal, p.av);
+        out.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2.5 tabular-nums">
+            <span>LGBM: <strong class="text-[var(--foreground)]">${pred.toFixed(2)}</strong></span>
+            <span>Edge: <strong style="color: ${res.edge >= 0 ? "var(--success)" : "var(--warning)"};">${res.edge >= 0 ? "+" : ""}${res.edge.toFixed(2)}</strong></span>
+            ${betPickBadgeHtml(res.pick)}
+            <span>Win: <strong class="text-[var(--foreground)]">${(res.winProb * 100).toFixed(1)}%</strong></span>
+            <span>EV: <strong style="color: ${res.evPct > 0 ? "var(--success)" : "var(--error)"};">${res.evPct >= 0 ? "+" : ""}${res.evPct.toFixed(1)}%</strong></span>
+            ${betTierBadgeHtml(res.tier)}
+          </div>
+        `;
+      }
+
+      document.getElementById("modal-body").addEventListener("change", updateModalCalc);
+      document.getElementById("modal-body").addEventListener("input", updateModalCalc);
 
       document.getElementById("modal-close-btn").addEventListener("click", closeModal);
       document.getElementById("player-modal").addEventListener("click", e => {
