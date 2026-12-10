@@ -132,6 +132,7 @@ def main() -> None:
         dc_by_clean.setdefault((r["team"], strip_name(r["full_name"])), gid)
 
     changes = []
+    seen_keys = set()
     for l_idx, row in lstm_df.iterrows():
         game_id = str(row["game_id"])
         if game_id not in unplayed_game_ids:
@@ -140,6 +141,7 @@ def main() -> None:
         name = clean_str(row["Name"])
         pos = clean_str(row["Position"])
         team = clean_str(row["Team"])
+        seen_keys.add((name, pos, team, game_id))
         opp_abbr = ns["team_name_to_abbr"](clean_str(row["Opponent"]))
         gsis_id = dc_by_exact.get((team, pos, name)) or dc_by_clean.get((team, strip_name(name)), "")
 
@@ -173,6 +175,7 @@ def main() -> None:
         changes.append({
             "l_idx": l_idx,
             "r_idx": r_idx,
+            "v1_present": True,
             "Name": name,
             "Position": pos,
             "Team": team,
@@ -184,6 +187,49 @@ def main() -> None:
             "action": action,
             "stat_cols": stat_cols,
         })
+
+    # Also inspect LightGBM-only players (<=4 current-season games) for injury/roster changes
+    lgbm_csv = week_dir / "lgbm" / "all_predictions.csv"
+    if lgbm_csv.exists():
+        lgbm_df = pd.read_csv(lgbm_csv)
+        lgbm_df["Injury"] = lgbm_df["Injury"].fillna("")
+        for _, row in lgbm_df.iterrows():
+            game_id = str(row["game_id"])
+            if game_id not in unplayed_game_ids:
+                continue
+            name = clean_str(row["Name"])
+            pos = clean_str(row["Position"])
+            team = clean_str(row["Team"])
+            if (name, pos, team, game_id) in seen_keys:
+                continue
+            opp_abbr = ns["team_name_to_abbr"](clean_str(row["Opponent"]))
+            gsis_id = dc_by_exact.get((team, pos, name)) or dc_by_clean.get((team, strip_name(name)), "")
+            new_avail = ns["lookup_player_availability"](season, week, name, team=team, player_id=gsis_id)
+            old_rs = clean_str(row.get("Roster_Status"))
+            old_st = clean_str(row.get("Injury_Status"))
+            old_inj = clean_str(row.get("Injury"))
+            old_av = round(float(row.get("Availability_Mult", 1.0)), 2)
+            new_rs = clean_str(new_avail["roster_status"])
+            new_st = clean_str(new_avail["injury_status"])
+            new_inj = clean_str(new_avail["injury"])
+            new_av = round(float(new_avail["availability_mult"]), 2)
+            if (old_rs, old_st, old_inj, old_av) == (new_rs, new_st, new_inj, new_av):
+                continue
+            changes.append({
+                "l_idx": None,
+                "r_idx": None,
+                "v1_present": False,
+                "Name": name,
+                "Position": pos,
+                "Team": team,
+                "Opponent": opp_abbr,
+                "game_id": game_id,
+                "gsis_id": gsis_id,
+                "old": {"rs": old_rs, "st": old_st, "inj": old_inj, "av": old_av},
+                "new": {"rs": new_rs, "st": new_st, "inj": new_inj, "av": new_av},
+                "action": "lgbm_refresh",
+                "stat_cols": [],
+            })
 
     if not changes:
         print(f"No injury or roster status changes detected for {season} Week {week}.")
@@ -201,7 +247,11 @@ def main() -> None:
         print("Dry run enabled; no CSVs or site files modified.")
         return
 
+    v1_changed = False
     for ch in changes:
+        if not ch.get("v1_present", True):
+            continue
+        v1_changed = True
         l_idx, r_idx = ch["l_idx"], ch["r_idx"]
         o, n = ch["old"], ch["new"]
         stat_cols = ch["stat_cols"]
@@ -252,8 +302,23 @@ def main() -> None:
                     lstm_df.at[l_idx, col] = 0.0
                     rnn_df.at[r_idx, col] = 0.0
 
-    save_model_outputs(lstm_df, week_dir, ns)
-    save_model_outputs(rnn_df, week_dir / "rnn", ns)
+    if v1_changed:
+        save_model_outputs(lstm_df, week_dir, ns)
+        save_model_outputs(rnn_df, week_dir / "rnn", ns)
+
+    if lgbm_csv.exists():
+        print(f"Recomputing Global LightGBM (v2) predictions & vacated teammate workload for {season} Week {week}...")
+        subprocess.run(
+            [
+                sys.executable,
+                str(PROJECT_DIR / "lgbm_model.py"),
+                "--season", str(season),
+                "--week", str(week),
+                "--seed", str(args.seed),
+                "--output-dir", str(week_dir / "lgbm"),
+            ],
+            check=True,
+        )
 
     log_file = week_dir / "injury_updates_log.json"
     history = json.loads(log_file.read_text(encoding="utf-8")) if log_file.exists() else []

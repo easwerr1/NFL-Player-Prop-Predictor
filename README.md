@@ -1,6 +1,6 @@
 # NFL Player Prop Predictor
 
-Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) powered by per-player **LSTM** and **SimpleRNN** sequence models (`Keras` / `TensorFlow`), live **nflverse** data via [`nflreadpy`](https://github.com/nflverse/nflreadpy), opponent defensive allowance multipliers, and weekly roster/injury availability scaling.
+Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) powered by a multi-season **Global LightGBM (v2)** pipeline (`lgbm_model.py`, 2021–2026) alongside per-player **LSTM** and **SimpleRNN** sequence models (`Keras` / `TensorFlow` in `FinalProject.ipynb`), live **nflverse** data via [`nflreadpy`](https://github.com/nflverse/nflreadpy), Vegas lines &amp; weather, shrunk position-specific opponent defense multipliers, vacated teammate workload, **QB rushing props**, and weekly roster/injury availability scaling.
 
 - **Live Week-by-Week Dashboard (GitHub Pages):** [https://easwerr1.github.io/NFL-Player-Prop-Predictor/](https://easwerr1.github.io/NFL-Player-Prop-Predictor/)
 
@@ -8,13 +8,16 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 
 ## Features
 
-- **Dual Neural Architectures (`FinalProject.ipynb`):** Trains per-player **LSTM** and **SimpleRNN** models strictly on prior regular-season weeks (`week <= N - 1`, `time_steps = 4`) to prevent data leakage.
-- **Opponent Defensive Adjustments:** Computes per-team defensive yards/stats allowed relative to league average through Week `N - 1` via `nflreadpy.load_team_stats`.
+- **Global LightGBM (v2, `lgbm_model.py`):** Trained globally per position &amp; stat across **2021–2026** strictly prior to the target week (`time_idx < target`), adding usage/opportunity features (snap share `offense_pct`, `target_share`, `carry_share`, `air_yards_share`, `wopr`), Vegas implied totals/spreads &amp; weather, shrunk position-specific opponent defense (`k = 4`), vacated teammate targets/carries from injured players, returning `<5`-game player coverage, and **QB rushing stats** (`rushing_yards`, `rushing_tds`).
+- **Dual Neural Architectures (`FinalProject.ipynb` — preserved untouched):** Trains per-player **LSTM** and **SimpleRNN** models strictly on prior regular-season weeks (`week <= N - 1`, `time_steps = 4`).
+- **Leak-Free 8-Week Benchmark (`benchmark_models.py`):**
+  - **2026 Weeks 6–13 (`n = 2,421`):** Global LightGBM improved PPR Fantasy Points MAE from **`4.52`** (`r = 0.6278`, Rolling Baseline) to **`4.40`** (`r = 0.6622`), winning all 8 weeks and all 4 positions.
+  - **2026 Weeks 12–13 4-Model Shared Cohort (`n = 535`, passing-only QB for parity):** **LightGBM `4.38` MAE (`r = 0.6554`)** vs. Rolling Baseline `4.54` (`r = 0.6202`), V1 Consensus Avg `4.80` (`r = 0.5375`), LSTM `4.84` (`r = 0.5242`), and SimpleRNN `4.85` (`r = 0.5371`), plus `101` extra returning/`<=4`-game players covered (`4.08` MAE).
 - **Live Injury & Roster Availability Scaling:** Pulls weekly rosters (`load_rosters_weekly`) and injury/practice reports (`load_injuries`) for Week `N`:
   - `IR / Reserve` (`RES`), `Inactive` (`INA`), `Practice Squad` (`DEV`), and `Out` &rarr; `0.00x`
   - `Doubtful` &rarr; `0.25x` | `DNP (Practice)` &rarr; `0.60x` | `Questionable (DNP)` &rarr; `0.65x` | `Questionable` &rarr; `0.85x` | `Limited` &rarr; `0.88x`
   - `Active` &amp; veteran `Active (Rest)` (`"Not injury related - resting player"`) &rarr; `1.00x`
-- **Week-by-Week Static Dashboard (`docs/`):** Interactive GitHub Pages web app featuring Light/Dark mode, side-by-side **LSTM vs. SimpleRNN** comparisons, **Actual vs. Predicted** backtest metrics across PPR fantasy points and **every individual stat/prop** once games finish, injury/availability badges, sortable tables, player modal breakdowns, and CSV export.
+- **Week-by-Week Static Dashboard (`docs/`):** Interactive GitHub Pages web app featuring Light/Dark mode, **Compare (All)** &amp; dedicated **LightGBM (v2) / V1 Consensus / LSTM / RNN / Actual vs Pred** views, QB rushing props, multi-model backtest accuracy across PPR points and individual props, injury/availability badges, sortable tables, player modal breakdowns, and CSV export.
 
 ---
 
@@ -22,17 +25,20 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 
 ```text
 nfl-stats-predictor/
-├── FinalProject.ipynb         # Core model definitions, feature prep, defense & injury pipeline
+├── FinalProject.ipynb         # Original v1 notebook & model definitions (preserved untouched)
+├── lgbm_model.py              # v2 Global LightGBM (2021-2026) & Rolling Baseline CLI predictor
+├── benchmark_models.py        # Strict point-in-time W6-W13 & 4-model W12-W13 benchmark runner
 ├── run_week_predictions.py    # CLI runner to generate full-slate LSTM or SimpleRNN CSVs
 ├── weekly_rollover.py         # Post-week backtest generator, next-week runner & site rebuilder
-├── update_injuries.py         # Incremental daily injury/roster diff & prediction updater
+├── update_injuries.py         # Incremental daily injury/roster diff & prediction updater (v1 + v2)
 ├── build_site.py              # Builds docs/data/week_<W>_<Y>.json + manifest.json from outputs/
-├── requirements.txt           # Python dependencies
-├── .github/workflows/         # Scheduled GitHub Actions (weekly rollover & daily injury sync)
+├── requirements.txt           # Python dependencies (including lightgbm>=4.0.0)
+├── .github/workflows/         # Scheduled GitHub Actions (weekly rollover & daily + Sun 11:45 AM ET sync)
 ├── outputs/
-│   ├── week_12_2026/          # Week 12 LSTM, SimpleRNN (rnn/), and backtest CSV/MD outputs
-│   ├── week_13_2026/          # Week 13 LSTM, SimpleRNN (rnn/), and backtest CSV/MD outputs
-│   └── week_14_2026/          # Week 14 LSTM and SimpleRNN (rnn/) prediction CSVs
+│   ├── benchmarks/            # 8-week Rolling Baseline vs LightGBM vs LSTM vs RNN benchmark reports
+│   ├── week_12_2026/          # Week 12 LSTM, SimpleRNN (rnn/), LightGBM (lgbm/), and backtests
+│   ├── week_13_2026/          # Week 13 LSTM, SimpleRNN (rnn/), LightGBM (lgbm/), and backtests
+│   └── week_14_2026/          # Week 14 LSTM, SimpleRNN (rnn/), and LightGBM (lgbm/) prediction CSVs
 └── docs/                      # GitHub Pages static website (Deploy from branch: main / docs)
     ├── .nojekyll
     ├── index.html
@@ -74,12 +80,16 @@ python3 -m http.server --directory docs 8000
    ```bash
    python run_week_predictions.py --season 2026 --week 15 --model-type rnn --output-dir outputs/week_15_2026/rnn
    ```
-3. **Rebuild the website JSON data and manifest:**
+3. **Run Global LightGBM (v2) predictions:**
+   ```bash
+   python lgbm_model.py --season 2026 --week 15
+   ```
+4. **Rebuild the website JSON data and manifest:**
    ```bash
    python build_site.py
    ```
    *(Tip: You can also re-run `python build_site.py` after games finish on Monday/Tuesday to refresh final scores and "Actual vs Pred" backtest accuracy for an existing week.)*
-4. **Commit and push to update the GitHub Pages site:**
+5. **Commit and push to update the GitHub Pages site:**
    ```bash
    git add outputs/week_15_2026 docs
    git commit -m "Add 2026 Week 15 predictions"
@@ -95,10 +105,10 @@ Two scheduled **GitHub Actions** workflows keep predictions, backtests, and the 
 1. **Weekly Rollover & Backtest (`weekly-rollover.yml`) — Tuesdays at 9:00 AM EST (`0 14 * * 2` UTC):**
    - Runs `python weekly_rollover.py`: checks whether every game in the latest predicted week has finalized scores and `nflreadpy` player stats.
    - Generates the full positional + individual prop backtest CSV (`week_<W>_comparison.csv`) and markdown report (`week_<W>_<Y>_backtest_comparison.md`).
-   - Runs LSTM and SimpleRNN predictions for the next scheduled NFL week (`week + 1`) and rebuilds `docs/data/` via `build_site.py`.
-2. **Daily NFL Injury Sync (`daily-injury-sync.yml`) — Daily at 5:30 PM EST (`30 22 * * *` UTC):**
+   - Runs LSTM, SimpleRNN, and Global LightGBM (`lgbm_model.py`) predictions for the next scheduled NFL week (`week + 1`) and rebuilds `docs/data/` via `build_site.py`.
+2. **Daily NFL Injury Sync (`daily-injury-sync.yml`) — Daily at 5:30 PM EST (`30 22 * * *` UTC) + Sunday 11:45 AM EST (`45 16 * * 0` UTC):**
    - Runs `python update_injuries.py`: compares live `nflreadpy` weekly roster and practice/injury statuses against current CSVs strictly for **unplayed games** (never overwriting already-finalized Thursday/Sunday games).
-   - Zeroes out newly ruled-out/IR players, rescales active status changes (`Limited`/`DNP`/`Questionable`), or re-predicts newly activated players (e.g., IR activations), logs changes to `injury_updates_log.json`, and refreshes `docs/data/`.
+   - Zeroes out newly ruled-out/IR players, rescales active status changes (`Limited`/`DNP`/`Questionable`), re-predicts newly activated players (e.g., IR activations), recomputes Global LightGBM predictions &amp; vacated teammate workload, logs changes to `injury_updates_log.json`, and refreshes `docs/data/`.
 
 Both workflows also support **`workflow_dispatch`** so you can trigger them manually anytime from the **Actions** tab on GitHub.
 

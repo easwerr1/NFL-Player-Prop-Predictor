@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:34:19Z",
+  "generatedAt": "2026-12-10T21:22:29Z",
   "defaultWeekId": "2026-14",
   "weeks": [
     {
@@ -10,8 +10,9 @@
       "file": "week_14_2026.json",
       "games": 15,
       "completedGames": 0,
-      "players": 375,
-      "hasActuals": false
+      "players": 527,
+      "hasActuals": false,
+      "hasLgbm": true
     },
     {
       "id": "2026-13",
@@ -21,8 +22,9 @@
       "file": "week_13_2026.json",
       "games": 14,
       "completedGames": 14,
-      "players": 332,
-      "hasActuals": true
+      "players": 485,
+      "hasActuals": true,
+      "hasLgbm": true
     },
     {
       "id": "2026-12",
@@ -32,8 +34,9 @@
       "file": "week_12_2026.json",
       "games": 16,
       "completedGames": 16,
-      "players": 375,
-      "hasActuals": true
+      "players": 548,
+      "hasActuals": true,
+      "hasLgbm": true
     }
   ]
 }

@@ -1,0 +1,81 @@
+Name,Position,Team,Opponent,Roster_Status,Injury_Status,Injury,Availability_Mult,game_id,gameday,gametime,is_home,completions,attempts,passing_yards,passing_tds,passing_interceptions,rushing_yards,rushing_tds
+Jared Goff,QB,DET,Tennessee Titans,ACT,Active,,1.0,2026_14_TEN_DET,2026-12-13,13:00,True,21.82,32.43,271.49,2.02,0.75,9.21,0.11
+Caleb Williams,QB,CHI,Miami Dolphins,ACT,Active,,1.0,2026_14_CHI_MIA,2026-12-13,13:00,False,21.61,30.6,269.83,1.65,0.55,16.9,0.13
+Jordan Love,QB,GB,Buffalo Bills,ACT,Active,,1.0,2026_14_BUF_GB,2026-12-13,20:20,True,22.78,35.19,263.79,1.61,0.81,5.21,0.09
+Trevor Lawrence,QB,JAX,Pittsburgh Steelers,ACT,Active,,1.0,2026_14_PIT_JAX,2026-12-14,20:15,True,20.09,31.17,251.0,1.3,0.72,14.03,0.27
+Patrick Mahomes,QB,KC,Cincinnati Bengals,ACT,Active,Elbow,1.0,2026_14_KC_CIN,2026-12-13,13:00,False,23.07,35.17,249.28,1.78,0.62,12.07,0.16
+C.J. Stroud,QB,HOU,Washington Commanders,ACT,Active,,1.0,2026_14_HOU_WAS,2026-12-13,13:00,False,23.01,35.45,249.28,1.8,0.77,12.12,0.04
+Brock Purdy,QB,SF,Los Angeles Rams,ACT,Active,,1.0,2026_14_LA_SF,2026-12-13,16:25,True,20.0,30.81,240.27,2.05,0.8,20.41,0.15
+Kirk Cousins,QB,MIN,New England Patriots,ACT,Active,,1.0,2026_14_MIN_NE,2026-12-10,20:15,False,23.23,33.75,237.99,1.54,0.63,9.27,0.1
+Matthew Stafford,QB,LA,San Francisco 49ers,ACT,Active,Elbow,1.0,2026_14_LA_SF,2026-12-13,16:25,False,22.46,34.36,235.45,1.49,0.84,6.74,0.06
+Sam Darnold,QB,SEA,New York Giants,ACT,Active,,1.0,2026_14_NYG_SEA,2026-12-13,16:25,True,20.57,30.7,234.28,1.52,0.63,9.55,0.06
+Bryce Young,QB,CAR,New Orleans Saints,ACT,Active,Foot,1.0,2026_14_NO_CAR,2026-12-13,13:00,True,20.25,30.74,234.06,1.55,0.64,3.87,0.03
+Geno Smith,QB,NYJ,Denver Broncos,ACT,Active,,1.0,2026_14_DEN_NYJ,2026-12-13,13:00,True,20.58,31.77,233.05,1.11,0.74,4.74,0.05
+Bo Nix,QB,DEN,New York Jets,ACT,Active,,1.0,2026_14_DEN_NYJ,2026-12-13,13:00,False,20.9,31.02,230.25,1.4,0.54,12.66,0.08
+Cam Ward,QB,TEN,Detroit Lions,ACT,Active,,1.0,2026_14_TEN_DET,2026-12-13,13:00,False,22.17,34.77,229.47,1.44,0.69,19.13,0.32
+Josh Allen,QB,BUF,Green Bay Packers,ACT,Active,,1.0,2026_14_BUF_GB,2026-12-13,20:20,False,18.91,30.59,226.37,1.42,0.59,26.17,0.29
+Joe Burrow,QB,CIN,Kansas City Chiefs,ACT,Limited,Ankle,0.88,2026_14_KC_CIN,2026-12-13,13:00,True,20.6,33.0,222.29,1.37,0.66,13.89,0.11
+Baker Mayfield,QB,TB,Baltimore Ravens,ACT,Active,,1.0,2026_14_TB_BAL,2026-12-13,13:00,False,19.59,30.97,206.6,1.14,0.59,18.96,0.2
+Mason Rudolph,QB,PIT,Jacksonville Jaguars,ACT,Active,,1.0,2026_14_PIT_JAX,2026-12-14,20:15,False,19.21,31.77,206.49,1.06,0.6,9.18,0.07
+Justin Herbert,QB,LAC,Las Vegas Raiders,ACT,Active,,1.0,2026_14_LAC_LV,2026-12-13,16:05,False,18.01,29.92,198.37,1.15,0.51,24.81,0.25
+Jacoby Brissett,QB,BAL,Tampa Bay Buccaneers,ACT,Active,,1.0,2026_14_TB_BAL,2026-12-13,13:00,True,21.2,31.15,198.21,1.44,0.67,12.6,0.12
+Kyle McCord,QB,MIA,Chicago Bears,ACT,Active,,1.0,2026_14_CHI_MIA,2026-12-13,13:00,True,18.21,29.64,197.04,1.03,0.85,11.38,0.1
+Joe Milton III,QB,PHI,Indianapolis Colts,ACT,Active,Quadricep,1.0,2026_14_IND_PHI,2026-12-13,13:00,True,15.69,27.59,195.13,1.07,0.6,16.05,0.13
+Spencer Rattler,QB,NO,Carolina Panthers,ACT,Active,,1.0,2026_14_NO_CAR,2026-12-13,13:00,False,17.76,28.54,192.48,0.8,0.63,11.91,0.15
+Andy Dalton,QB,ATL,Cleveland Browns,ACT,Active,,1.0,2026_14_ATL_CLE,2026-12-13,13:00,False,17.55,28.52,188.25,1.08,0.58,7.02,0.12
+Fernando Mendoza,QB,LV,Los Angeles Chargers,ACT,Active,,1.0,2026_14_LAC_LV,2026-12-13,16:05,True,16.29,28.31,187.59,0.94,0.6,20.35,0.12
+Marcus Mariota,QB,WAS,Houston Texans,ACT,Active,,1.0,2026_14_HOU_WAS,2026-12-13,13:00,True,16.32,25.14,187.28,1.09,0.6,17.49,0.13
+J.J. McCarthy,QB,NYG,Seattle Seahawks,ACT,Active,,1.0,2026_14_NYG_SEA,2026-12-13,16:25,False,18.75,28.07,185.54,1.02,0.7,14.48,0.12
+Tommy DeVito,QB,NE,Minnesota Vikings,ACT,Active,Chest,1.0,2026_14_MIN_NE,2026-12-10,20:15,True,17.3,27.2,183.42,0.95,0.87,13.71,0.16
+Jayden Daniels,QB,WAS,Houston Texans,ACT,Limited,Ankle,0.88,2026_14_HOU_WAS,2026-12-13,13:00,True,16.55,26.15,180.24,0.88,0.59,18.67,0.08
+Jameis Winston,QB,NYG,Seattle Seahawks,ACT,Active,,1.0,2026_14_NYG_SEA,2026-12-13,16:25,False,16.75,24.51,178.24,1.15,0.7,14.22,0.15
+Shedeur Sanders,QB,CLE,Atlanta Falcons,ACT,Active,,1.0,2026_14_ATL_CLE,2026-12-13,13:00,True,16.81,28.44,177.49,1.03,0.6,23.13,0.19
+Michael Penix Jr.,QB,ATL,Cleveland Browns,ACT,Active,,1.0,2026_14_ATL_CLE,2026-12-13,13:00,False,14.99,21.98,173.39,0.89,0.76,11.43,0.09
+Anthony Richardson Sr.,QB,IND,Philadelphia Eagles,ACT,Active,,1.0,2026_14_IND_PHI,2026-12-13,13:00,False,14.46,22.94,162.32,0.82,0.63,28.53,0.28
+Tanner McKee,QB,PHI,Indianapolis Colts,ACT,Active,Rib,1.0,2026_14_IND_PHI,2026-12-13,13:00,True,14.03,22.89,159.14,0.69,0.59,6.51,0.13
+Athan Kaliakmanis,QB,WAS,Houston Texans,ACT,Active,,1.0,2026_14_HOU_WAS,2026-12-13,13:00,True,13.28,22.22,158.08,0.71,0.82,13.16,0.12
+Easton Stick,QB,TB,Baltimore Ravens,ACT,Active,,1.0,2026_14_TB_BAL,2026-12-13,13:00,False,13.09,22.21,146.93,0.87,0.56,23.25,0.09
+Sam Ehlinger,QB,DEN,New York Jets,ACT,Active,,1.0,2026_14_DEN_NYJ,2026-12-13,13:00,False,10.44,16.44,143.32,0.65,0.5,21.9,0.22
+Aidan O'Connell,QB,LV,Los Angeles Chargers,ACT,Active,,1.0,2026_14_LAC_LV,2026-12-13,16:05,True,11.95,16.18,139.85,0.81,0.67,8.46,0.08
+Brady Cook,QB,MIA,Chicago Bears,ACT,Active,,1.0,2026_14_CHI_MIA,2026-12-13,13:00,True,13.26,21.19,135.68,0.67,0.86,9.11,0.08
+Kyler Murray,QB,MIN,New England Patriots,ACT,Active,,1.0,2026_14_MIN_NE,2026-12-10,20:15,False,11.3,18.73,131.07,0.8,0.58,18.51,0.1
+Tyler Shough,QB,NO,Carolina Panthers,ACT,DNP (Practice),Shoulder,0.6,2026_14_NO_CAR,2026-12-13,13:00,False,12.19,18.92,126.33,0.69,0.42,11.27,0.05
+Riley Leonard,QB,IND,Philadelphia Eagles,ACT,Active,,1.0,2026_14_IND_PHI,2026-12-13,13:00,False,9.8,16.45,126.2,0.59,0.58,11.33,0.15
+Case Keenum,QB,CHI,Miami Dolphins,ACT,Active,,1.0,2026_14_CHI_MIA,2026-12-13,13:00,False,10.49,15.31,125.58,0.58,0.57,4.68,0.09
+Jake Browning,QB,LAC,Las Vegas Raiders,ACT,Active,,1.0,2026_14_LAC_LV,2026-12-13,16:05,False,8.7,13.39,125.16,0.6,0.57,8.16,0.11
+Dillon Gabriel,QB,CLE,Atlanta Falcons,ACT,Active,,1.0,2026_14_ATL_CLE,2026-12-13,13:00,True,12.13,16.86,124.35,0.65,0.56,9.38,0.11
+Mitchell Trubisky,QB,TEN,Detroit Lions,ACT,Active,,1.0,2026_14_TEN_DET,2026-12-13,13:00,False,10.09,16.9,124.12,0.8,0.63,6.21,0.1
+Behren Morton,QB,NE,Minnesota Vikings,ACT,Active,,1.0,2026_14_MIN_NE,2026-12-10,20:15,True,10.35,15.38,116.88,0.32,0.47,9.03,0.12
+Joe Fagnano,QB,BAL,Tampa Bay Buccaneers,ACT,Active,,1.0,2026_14_TB_BAL,2026-12-13,13:00,True,10.61,15.96,112.9,0.52,0.68,8.68,0.12
+Zach Wilson,QB,NO,Carolina Panthers,ACT,Active,,1.0,2026_14_NO_CAR,2026-12-13,13:00,False,11.75,17.85,112.03,0.49,0.56,5.04,0.05
+Cade Klubnik,QB,NYJ,Denver Broncos,ACT,Active,,1.0,2026_14_DEN_NYJ,2026-12-13,13:00,True,7.78,14.01,109.53,0.52,0.49,17.98,0.16
+Shane Buechele,QB,IND,Philadelphia Eagles,ACT,Active,,1.0,2026_14_IND_PHI,2026-12-13,13:00,False,10.21,15.71,107.4,0.41,0.58,5.7,0.04
+Jack Strand,QB,ATL,Cleveland Browns,ACT,Active,,1.0,2026_14_ATL_CLE,2026-12-13,13:00,False,11.71,16.59,106.33,0.61,0.7,14.91,0.14
+Nick Mullens,QB,SEA,New York Giants,ACT,Active,,1.0,2026_14_NYG_SEA,2026-12-13,16:25,True,8.95,11.66,106.28,0.29,0.38,3.18,0.07
+Jalen Milroe,QB,SEA,New York Giants,ACT,Active,,1.0,2026_14_NYG_SEA,2026-12-13,16:25,True,8.32,10.47,100.7,0.25,0.38,3.74,0.11
+DJ Uiagalelei,QB,LAC,Las Vegas Raiders,ACT,Active,,1.0,2026_14_LAC_LV,2026-12-13,16:05,False,8.19,12.99,100.14,0.5,0.49,12.71,0.2
+Jalon Daniels,QB,TB,Baltimore Ravens,ACT,Active,,1.0,2026_14_TB_BAL,2026-12-13,13:00,False,7.73,11.79,96.24,0.64,0.39,15.71,0.18
+Carson Wentz,QB,MIN,New England Patriots,ACT,Active,,1.0,2026_14_MIN_NE,2026-12-10,20:15,False,7.65,12.36,96.02,0.59,0.55,1.43,0.02
+Tyson Bagent,QB,CHI,Miami Dolphins,ACT,Active,,1.0,2026_14_CHI_MIA,2026-12-13,13:00,False,7.0,10.52,95.08,0.3,0.48,5.45,0.11
+Max Brosmer,QB,MIN,New England Patriots,ACT,Active,,1.0,2026_14_MIN_NE,2026-12-10,20:15,False,5.83,6.75,67.62,0.2,0.44,1.3,0.02
+Quinn Ewers,QB,JAX,Pittsburgh Steelers,ACT,Active,,1.0,2026_14_PIT_JAX,2026-12-14,20:15,True,6.3,6.82,63.09,0.38,0.34,3.08,0.12
+Mac Jones,QB,SF,Los Angeles Rams,ACT,Limited,Ankle,0.88,2026_14_LA_SF,2026-12-13,16:25,True,3.8,6.21,62.38,0.31,0.42,8.15,0.08
+Davis Mills,QB,HOU,Washington Commanders,ACT,Active,,1.0,2026_14_HOU_WAS,2026-12-13,13:00,False,5.04,9.46,59.02,0.4,0.36,3.16,0.08
+Kenny Pickett,QB,CAR,New Orleans Saints,ACT,Active,,1.0,2026_14_NO_CAR,2026-12-13,13:00,True,5.04,6.25,58.34,0.39,0.34,9.03,0.05
+Stetson Bennett IV,QB,LA,San Francisco 49ers,ACT,Active,,1.0,2026_14_LA_SF,2026-12-13,16:25,False,4.04,5.96,57.3,0.29,0.28,12.87,0.11
+Joe Flacco,QB,CIN,Kansas City Chiefs,ACT,Active,,1.0,2026_14_KC_CIN,2026-12-13,13:00,True,4.47,7.5,56.81,0.24,0.36,4.3,0.05
+Justin Fields,QB,KC,Cincinnati Bengals,ACT,Active,,1.0,2026_14_KC_CIN,2026-12-13,13:00,False,4.77,6.04,55.18,0.36,0.31,9.94,0.09
+Tyrod Taylor,QB,GB,Buffalo Bills,ACT,Active,,1.0,2026_14_BUF_GB,2026-12-13,20:20,True,4.38,6.94,53.77,0.34,0.3,4.55,0.06
+Jarrett Stidham,QB,DEN,New York Jets,ACT,Active,,1.0,2026_14_DEN_NYJ,2026-12-13,13:00,False,3.47,5.12,44.3,0.23,0.29,2.85,0.04
+Kyle Allen,QB,BUF,Green Bay Packers,ACT,Active,,1.0,2026_14_BUF_GB,2026-12-13,20:20,False,2.29,2.42,40.14,0.16,0.27,2.01,0.04
+Joshua Dobbs,QB,DET,Tennessee Titans,ACT,Active,,1.0,2026_14_TEN_DET,2026-12-13,13:00,True,2.64,3.53,38.97,0.19,0.27,3.43,0.08
+Jalen Hurts,QB,PHI,Indianapolis Colts,RES,IR / Reserve,,0.0,2026_14_IND_PHI,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Jaxson Dart,QB,NYG,Seattle Seahawks,RES,IR / Reserve,,0.0,2026_14_NYG_SEA,2026-12-13,16:25,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Deshaun Watson,QB,CLE,Atlanta Falcons,RES,IR / Reserve,,0.0,2026_14_ATL_CLE,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Drew Lock,QB,SEA,New York Giants,RES,IR / Reserve,,0.0,2026_14_NYG_SEA,2026-12-13,16:25,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Drake Maye,QB,NE,Minnesota Vikings,ACT,Out,Fibula,0.0,2026_14_MIN_NE,2026-12-10,20:15,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Skylar Thompson,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,2026_14_TB_BAL,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Tyler Huntley,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,2026_14_TB_BAL,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Malik Willis,QB,MIA,Chicago Bears,RES,IR / Reserve,Groin,0.0,2026_14_CHI_MIA,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Lamar Jackson,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,2026_14_TB_BAL,2026-12-13,13:00,True,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Trey Lance,QB,LAC,Las Vegas Raiders,RES,IR / Reserve,,0.0,2026_14_LAC_LV,2026-12-13,16:05,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0

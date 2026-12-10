@@ -244,9 +244,9 @@
     <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5 shadow-sm">
       <div class="font-semibold text-[var(--foreground)]">Notes &amp; Methodology</div>
       <ul class="list-disc pl-5 space-y-1">
-        <li><strong class="text-[var(--foreground)]">Point-in-Time Training:</strong> For Week <em>N</em>, both <strong>LSTM</strong> and <strong>SimpleRNN</strong> models are trained strictly on regular-season logs from Weeks <code>1..N-1</code> with opponent defensive multipliers computed through Week <code>N-1</code>.</li>
+        <li><strong class="text-[var(--foreground)]">Models Compared:</strong> <strong>Global LightGBM (v2)</strong> trains across <code>2021–2026</code> strictly prior to the target week using rolling/EWMA usage (snap %, target share, carry share, air yards, WOPR), Vegas implied totals/spreads, weather, shrunk position-specific opponent defense, vacated teammate workload from injuries, and <strong>QB rushing props</strong> — alongside point-in-time <strong>LSTM</strong> &amp; <strong>SimpleRNN (v1)</strong> trained on Weeks <code>1..N-1</code>.</li>
         <li><strong class="text-[var(--foreground)]">Injury &amp; Roster Scaling:</strong> Pulled via <code>nflreadpy</code> (<code>load_rosters_weekly</code> &amp; <code>load_injuries</code>): <em>IR / Reserve</em>, <em>Inactive</em>, <em>Practice Squad</em>, and <em>Out</em> &rarr; <code>0.00x</code>; <em>Doubtful</em> &rarr; <code>0.25x</code>; <em>DNP (Practice)</em> &rarr; <code>0.60x</code>; <em>Questionable (DNP)</em> &rarr; <code>0.65x</code>; <em>Questionable</em> &rarr; <code>0.85x</code>; <em>Limited</em> &rarr; <code>0.88x</code>; <em>Active</em> &amp; veteran <em>Active (Rest)</em> &rarr; <code>1.00x</code>.</li>
-        <li><strong class="text-[var(--foreground)]">Apples-to-Apples PPR Points:</strong> QB: Pass Yds/25 + Pass TD&times;4 &minus; INT&times;2 (rushing excluded to match QB model targets); RB/WR/TE: Rec + (Rush+Rec Yds)/10 + (Rush+Rec TD)&times;6.</li>
+        <li><strong class="text-[var(--foreground)]">Apples-to-Apples PPR Points:</strong> Head-to-head comparisons use Pass Yds/25 + Pass TD&times;4 &minus; INT&times;2 for QBs (matching v1 targets) and Rec + (Rush+Rec Yds)/10 + (Rush+Rec TD)&times;6 for RB/WR/TE; <em>LightGBM (v2)</em> also tracks QB Rushing Yards/TDs and Full QB PPR.</li>
         <li><strong class="text-[var(--foreground)]">Repository:</strong> <a class="underline hover:text-[var(--foreground)]" href="https://github.com/easwerr1/NFL-Player-Prop-Predictor" target="_blank" rel="noopener noreferrer">github.com/easwerr1/NFL-Player-Prop-Predictor</a></li>
       </ul>
     </footer>
@@ -289,18 +289,33 @@
         gamesMap: {},
         playersMap: {},
         tab: "matchups",
-        modelMode: "compare", // compare | actual | avg | lstm | rnn
+        modelMode: "compare", // compare | actual | lgbm | avg | lstm | rnn
         availFilter: "ACTIVE_Q",
         search: "",
         keyOnly: true,
         gameId: "ALL",
         diff: "ALL",
-        sortCol: "avg_ppr",
+        sortCol: "lgbm_ppr",
         sortDir: "desc",
         expandedGames: new Set(),
         backtestExpanded: true,
         backtestPosFilter: "ALL",
       };
+
+      const LGBM_SINGLE_QB_COLS = [
+        { key: "name", label: "Player", align: "left" },
+        { key: "team", label: "Team", align: "left" },
+        { key: "opp", label: "Opp", align: "left" },
+        { key: "diff", label: "Defense", align: "left" },
+        { key: "ppr_full", label: "Full PPR", align: "right", bar: "var(--chart-2)" },
+        { key: "cmp", label: "Cmp", align: "right" },
+        { key: "att", label: "Att", align: "right" },
+        { key: "pass_yds", label: "Pass Yds", align: "right", bar: "var(--chart-1)" },
+        { key: "pass_td", label: "Pass TD", align: "right" },
+        { key: "pass_int", label: "INT", align: "right" },
+        { key: "rush_yds", label: "Rush Yds", align: "right", bar: "var(--chart-2)" },
+        { key: "rush_td", label: "Rush TD", align: "right" },
+      ];
 
       const SINGLE_COLS = {
         QB: [
@@ -369,56 +384,56 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "diff", label: "Defense", align: "left" },
-          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-1)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "avg_ppr", label: "V1 Avg", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lgbm_pass_yds", label: "LGBM Yds", align: "right", bar: "var(--chart-2)" },
           { key: "lstm_pass_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-1)" },
           { key: "rnn_pass_yds", label: "RNN Yds", align: "right", bar: "var(--chart-3)" },
-          { key: "lstm_pass_td", label: "LSTM TD", align: "right" },
-          { key: "rnn_pass_td", label: "RNN TD", align: "right" },
+          { key: "lgbm_rush_yds", label: "LGBM Rush", align: "right" },
         ],
         RB: [
           { key: "name", label: "Player", align: "left" },
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "diff", label: "Defense", align: "left" },
-          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "avg_ppr", label: "V1 Avg", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "deltaPpr", label: "PPR Δ", align: "right" },
-          { key: "lstm_tot_yds", label: "LSTM Tot Yds", align: "right", bar: "var(--chart-2)" },
+          { key: "lgbm_tot_yds", label: "LGBM Tot Yds", align: "right", bar: "var(--chart-2)" },
+          { key: "lstm_tot_yds", label: "LSTM Tot Yds", align: "right", bar: "var(--chart-1)" },
           { key: "rnn_tot_yds", label: "RNN Tot Yds", align: "right", bar: "var(--chart-3)" },
-          { key: "lstm_td", label: "LSTM TD", align: "right" },
-          { key: "rnn_td", label: "RNN TD", align: "right" },
+          { key: "lgbm_td", label: "LGBM TD", align: "right" },
         ],
         WR: [
           { key: "name", label: "Player", align: "left" },
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "diff", label: "Defense", align: "left" },
-          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-3)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "avg_ppr", label: "V1 Avg", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lgbm_rec_yds", label: "LGBM Yds", align: "right", bar: "var(--chart-2)" },
           { key: "lstm_rec_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-3)" },
           { key: "rnn_rec_yds", label: "RNN Yds", align: "right", bar: "var(--chart-1)" },
-          { key: "lstm_rec", label: "LSTM Rec", align: "right" },
-          { key: "rnn_rec", label: "RNN Rec", align: "right" },
+          { key: "lgbm_rec", label: "LGBM Rec", align: "right" },
         ],
         TE: [
           { key: "name", label: "Player", align: "left" },
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "diff", label: "Defense", align: "left" },
-          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--chart-4)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "avg_ppr", label: "V1 Avg", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lgbm_rec_yds", label: "LGBM Yds", align: "right", bar: "var(--chart-2)" },
           { key: "lstm_rec_yds", label: "LSTM Yds", align: "right", bar: "var(--chart-4)" },
           { key: "rnn_rec_yds", label: "RNN Yds", align: "right", bar: "var(--chart-1)" },
-          { key: "lstm_rec", label: "LSTM Rec", align: "right" },
-          { key: "rnn_rec", label: "RNN Rec", align: "right" },
+          { key: "lgbm_rec", label: "LGBM Rec", align: "right" },
         ],
         ALL: [
           { key: "name", label: "Player", align: "left" },
@@ -426,10 +441,11 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "diff", label: "Defense", align: "left" },
-          { key: "avg_ppr", label: "Avg PPR", align: "right", bar: "var(--primary)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right", bar: "var(--chart-2)" },
+          { key: "avg_ppr", label: "V1 Avg", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "deltaPpr", label: "PPR Δ", align: "right" },
+          { key: "lgbm_tot_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
           { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
         ],
@@ -441,25 +457,27 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "errPpr", label: "LGBM Err", align: "right" },
           { key: "act_pass_yds", label: "Act Yds", align: "right" },
+          { key: "lgbm_pass_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_pass_yds", label: "LSTM Yds", align: "right" },
-          { key: "rnn_pass_yds", label: "RNN Yds", align: "right" },
-          { key: "act_pass_td", label: "Act TD", align: "right" },
+          { key: "act_rush_yds", label: "Act Rush", align: "right" },
         ],
         RB: [
           { key: "name", label: "Player", align: "left" },
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "errPpr", label: "LGBM Err", align: "right" },
           { key: "act_tot_yds", label: "Act Tot Yds", align: "right" },
+          { key: "lgbm_tot_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
-          { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
           { key: "act_td", label: "Act TD", align: "right" },
         ],
         WR: [
@@ -467,12 +485,13 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "errPpr", label: "LGBM Err", align: "right" },
           { key: "act_rec_yds", label: "Act Yds", align: "right" },
+          { key: "lgbm_rec_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_rec_yds", label: "LSTM Yds", align: "right" },
-          { key: "rnn_rec_yds", label: "RNN Yds", align: "right" },
           { key: "act_rec", label: "Act Rec", align: "right" },
         ],
         TE: [
@@ -480,12 +499,13 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "errPpr", label: "LGBM Err", align: "right" },
           { key: "act_rec_yds", label: "Act Yds", align: "right" },
+          { key: "lgbm_rec_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_rec_yds", label: "LSTM Yds", align: "right" },
-          { key: "rnn_rec_yds", label: "RNN Yds", align: "right" },
           { key: "act_rec", label: "Act Rec", align: "right" },
         ],
         ALL: [
@@ -494,23 +514,27 @@
           { key: "team", label: "Team", align: "left" },
           { key: "opp", label: "Opp", align: "left" },
           { key: "act_ppr", label: "Actual PPR", align: "right", bar: "var(--success)" },
+          { key: "lgbm_ppr", label: "LGBM PPR", align: "right" },
           { key: "lstm_ppr", label: "LSTM PPR", align: "right" },
           { key: "rnn_ppr", label: "RNN PPR", align: "right" },
-          { key: "errPpr", label: "Avg Err", align: "right" },
+          { key: "errPpr", label: "LGBM Err", align: "right" },
           { key: "act_tot_yds", label: "Act Yds", align: "right" },
+          { key: "lgbm_tot_yds", label: "LGBM Yds", align: "right" },
           { key: "lstm_tot_yds", label: "LSTM Yds", align: "right" },
-          { key: "rnn_tot_yds", label: "RNN Yds", align: "right" },
         ],
       };
 
       function unpackStats(pos, arr) {
         if (!arr) return null;
         if (pos === "QB") {
-          const [cmp, att, pass_yds, pass_td, pass_int] = arr;
+          const [cmp, att, pass_yds, pass_td, pass_int, rush_yds = null, rush_td = null] = arr;
           const ppr = Number((pass_yds / 25 + pass_td * 4 - pass_int * 2).toFixed(1));
+          const ppr_full = rush_yds !== null
+            ? Number((ppr + rush_yds / 10 + (rush_td || 0) * 6).toFixed(1))
+            : ppr;
           const tot_yds = Number(pass_yds.toFixed(1));
-          const key = att >= 10 || pass_yds >= 50;
-          return { cmp, att, pass_yds, pass_td, pass_int, td: pass_td, ppr, tot_yds, key };
+          const key = att >= 10 || pass_yds >= 50 || (rush_yds || 0) >= 20;
+          return { cmp, att, pass_yds, pass_td, pass_int, rush_yds, rush_td, td: pass_td, ppr, ppr_full, tot_yds, key };
         }
         if (pos === "RB") {
           const [carries, rush_yds, rush_td, rec, rec_yds, rec_td] = arr;
@@ -580,21 +604,25 @@
       }
 
       function activeModelObj(p) {
-        if (state.modelMode === "actual") return p.act || p.avg;
+        if (state.modelMode === "actual") return p.act || p.lgbm || p.avg || p.lstm || p.rnn;
+        if (state.modelMode === "lgbm") return p.lgbm;
         if (state.modelMode === "lstm") return p.lstm;
         if (state.modelMode === "rnn") return p.rnn;
-        return p.avg;
+        if (state.modelMode === "avg") return p.avg;
+        return p.lgbm || p.avg || p.lstm || p.rnn;
       }
 
       function isPlayerKey(p) {
         if (state.availFilter === "OUT_IR") return true;
         if (p.av === 0) return false;
         if (state.modelMode === "actual") {
-          return (p.act && p.act.key) || p.lstm.key || p.rnn.key;
+          return Boolean((p.act && p.act.key) || (p.lgbm && p.lgbm.key) || (p.lstm && p.lstm.key) || (p.rnn && p.rnn.key));
         }
-        if (state.modelMode === "lstm") return p.lstm.key;
-        if (state.modelMode === "rnn") return p.rnn.key;
-        return p.lstm.key || p.rnn.key;
+        if (state.modelMode === "lgbm") return Boolean(p.lgbm && p.lgbm.key);
+        if (state.modelMode === "lstm") return Boolean(p.lstm && p.lstm.key);
+        if (state.modelMode === "rnn") return Boolean(p.rnn && p.rnn.key);
+        if (state.modelMode === "avg") return Boolean(p.avg && p.avg.key);
+        return Boolean((p.lgbm && p.lgbm.key) || (p.lstm && p.lstm.key) || (p.rnn && p.rnn.key));
       }
 
       function matchesAvailability(p) {
@@ -618,9 +646,12 @@
       }
 
       function statSummary(pos, m) {
-        if (!m) return "Pending";
+        if (!m) return "N/A";
         if (pos === "QB") {
-          return `${fmtNum(m.cmp)}/${fmtNum(m.att)} · ${fmtNum(m.pass_yds)} yds · ${fmtNum(m.pass_td)} TD · ${fmtNum(m.pass_int)} INT`;
+          const rushTxt = (m.rush_yds !== null && m.rush_yds !== undefined)
+            ? ` · ${fmtNum(m.rush_yds)} rush${m.rush_td ? ` (${fmtNum(m.rush_td, 2)} TD)` : ""}`
+            : "";
+          return `${fmtNum(m.cmp)}/${fmtNum(m.att)} · ${fmtNum(m.pass_yds)} yds · ${fmtNum(m.pass_td)} TD · ${fmtNum(m.pass_int)} INT${rushTxt}`;
         }
         if (pos === "RB") {
           return `${fmtNum(m.carries)} car, ${fmtNum(m.rush_yds)} rush · ${fmtNum(m.rec)} rec, ${fmtNum(m.rec_yds)} yds · ${fmtNum(m.td)} TD`;
@@ -697,11 +728,26 @@
         sec.classList.remove("hidden");
         const bt = wd.backtest;
         const ov = bt.overall;
+        const hasLg = Boolean(bt.hasLgbm || ov.lgbmMae !== undefined);
         const inj = bt.injuryAudit;
         const isPartial = bt.completedGames < bt.totalGames;
         const scopeBadge = isPartial
           ? `${bt.completedGames} / ${bt.totalGames} Games Final (Partial)`
           : `All ${bt.totalGames} Games Final`;
+
+        const fmtOpt = (val, dec = 2) => (val === null || val === undefined || isNaN(val)) ? "—" : Number(val).toFixed(dec);
+
+        const pickWinnerLabel = obj => {
+          const candidates = [
+            ["LGBM", obj.lgbmMae],
+            ["V1 Avg", obj.avgMae],
+            ["LSTM", obj.lstmMae],
+            ["RNN", obj.rnnMae],
+          ].filter(([, v]) => v !== null && v !== undefined && !isNaN(v));
+          if (!candidates.length) return "—";
+          candidates.sort((a, b) => a[1] - b[1]);
+          return candidates[0][0];
+        };
 
         const posCards = ["QB", "RB", "WR", "TE"].map(pos => {
           const ps = bt.byPosition[pos];
@@ -715,28 +761,36 @@
               </div>
             `;
           }
-          const winner = ps.lstmMae <= ps.rnnMae ? "LSTM" : "RNN";
+          const winner = pickWinnerLabel(ps);
+          const fptsLine = hasLg && ps.lgbmMae !== undefined
+            ? `<strong style="color: var(--chart-2);">LG ${ps.lgbmMae.toFixed(2)}</strong> <span class="text-[var(--muted-foreground)]">/</span> <strong style="color: var(--chart-1);">L ${ps.lstmMae.toFixed(2)}</strong> <span class="text-[var(--muted-foreground)]">/</span> <strong style="color: var(--chart-3);">R ${ps.rnnMae.toFixed(2)}</strong>`
+            : `<strong style="color: var(--chart-1);">L ${ps.lstmMae.toFixed(2)}</strong> <span class="text-[var(--muted-foreground)]">/</span> <strong style="color: var(--chart-3);">R ${ps.rnnMae.toFixed(2)}</strong>`;
+          const ydsLine = hasLg && ps.lgbmHeadlineMae !== undefined
+            ? `Yds MAE: LG ${ps.lgbmHeadlineMae.toFixed(1)} / L ${ps.lstmHeadlineMae.toFixed(1)} / R ${ps.rnnHeadlineMae.toFixed(1)}`
+            : `Yds MAE: L ${ps.lstmHeadlineMae.toFixed(1)} / R ${ps.rnnHeadlineMae.toFixed(1)}`;
+          const qbFullTxt = pos === "QB" && ps.qbFullLgbmMae !== undefined
+            ? `<div class="text-[11px] tabular-nums text-[var(--muted-foreground)]">Full QB (incl. Rush): LGBM MAE ${ps.qbFullLgbmMae.toFixed(2)} (r=${fmtOpt(ps.qbFullLgbmR)})</div>`
+            : "";
           return `
             <button type="button" data-bt-pos="${pos}" class="text-left p-3 rounded-lg bg-[var(--content)] border transition-colors cursor-pointer space-y-1 ${borderCls}">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">${posBadgeHtml(pos)} <span class="text-xs text-[var(--muted-foreground)]">n=${ps.n}</span></div>
-                <span class="text-xs font-semibold text-[var(--foreground)]">${winner} edge</span>
+                <span class="text-xs font-semibold text-[var(--foreground)]">${winner} best</span>
               </div>
               <div class="text-xs tabular-nums">
-                <span class="text-[var(--muted-foreground)]">FPTS MAE:</span>
-                <strong style="color: var(--chart-1);">L ${ps.lstmMae.toFixed(2)}</strong>
-                <span class="text-[var(--muted-foreground)]">/</span>
-                <strong style="color: var(--chart-3);">R ${ps.rnnMae.toFixed(2)}</strong>
+                <span class="text-[var(--muted-foreground)]">FPTS:</span> ${fptsLine}
               </div>
-              <div class="text-xs tabular-nums text-[var(--muted-foreground)]">
-                Yds MAE: L ${ps.lstmHeadlineMae.toFixed(1)} / R ${ps.rnnHeadlineMae.toFixed(1)}
-              </div>
+              <div class="text-xs tabular-nums text-[var(--muted-foreground)]">${ydsLine}</div>
+              ${qbFullTxt}
             </button>
           `;
         }).join("");
 
+        const injLgTxt = inj && inj.lgbmScaledMae !== null && inj.lgbmScaledMae !== undefined
+          ? `, LGBM ${inj.lgbmUnscaledMae} &rarr; <strong>${inj.lgbmScaledMae}</strong>`
+          : "";
         const injHtml = inj && inj.zeroedTotal > 0
-          ? `Zeroed Out/IR: <strong>${inj.zeroedTrueNeg}/${inj.zeroedTotal}</strong> true negatives (${inj.falseZeros} false zeros)${inj.scaledTotal > 0 ? ` · Scaled (n=${inj.scaledTotal}): LSTM MAE ${inj.lstmUnscaledMae} &rarr; <strong>${inj.lstmScaledMae}</strong>, RNN ${inj.rnnUnscaledMae} &rarr; <strong>${inj.rnnScaledMae}</strong>` : ""}`
+          ? `Zeroed Out/IR: <strong>${inj.zeroedTrueNeg}/${inj.zeroedTotal}</strong> true negatives (${inj.falseZeros} false zeros)${inj.scaledTotal > 0 ? ` · Scaled (n=${inj.scaledTotal}): LSTM ${inj.lstmUnscaledMae} &rarr; <strong>${inj.lstmScaledMae}</strong>, RNN ${inj.rnnUnscaledMae} &rarr; <strong>${inj.rnnScaledMae}</strong>${injLgTxt}` : ""}`
           : "No out/IR zeroed players in completed games.";
 
         const btPosTabs = [
@@ -754,63 +808,65 @@
           return `<button type="button" data-bt-pos="${t.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${cls}">${t.label}</button>`;
         }).join("");
 
-        const bestPill = (lMae, rMae, aMae) => {
-          const minVal = Math.min(lMae, rMae, aMae);
-          if (Math.abs(aMae - minVal) < 1e-6 && aMae < lMae && aMae < rMae) {
-            return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Avg</span>`;
+        const bestPill = row => {
+          const entries = [
+            ["LGBM", row.lgbmMae, "var(--chart-2)"],
+            ["Avg", row.avgMae, ""],
+            ["LSTM", row.lstmMae, "var(--chart-1)"],
+            ["RNN", row.rnnMae, "var(--chart-3)"],
+          ].filter(([, v]) => v !== null && v !== undefined && !isNaN(v));
+          if (!entries.length) return "—";
+          entries.sort((a, b) => a[1] - b[1]);
+          const [name, , color] = entries[0];
+          if (!color) {
+            return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${name}</span>`;
           }
-          if (Math.abs(lMae - minVal) < 1e-6) {
-            return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1);">LSTM</span>`;
-          }
-          return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, var(--chart-3) 18%, transparent); color: var(--chart-3);">RNN</span>`;
+          return `<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background: color-mix(in srgb, ${color} 18%, transparent); color: ${color};">${name}</span>`;
         };
 
         const positionsToShow = state.backtestPosFilter === "ALL" ? ["QB", "RB", "WR", "TE"] : [state.backtestPosFilter];
         const propRowsHtml = [];
+        const minValidMae = obj => {
+          const vals = [obj.lgbmMae, obj.lstmMae, obj.rnnMae, obj.avgMae].filter(v => v !== null && v !== undefined && !isNaN(v));
+          return vals.length ? Math.min(...vals) : null;
+        };
+        const buildPropRow = (pos, labelTxt, obj, isBold) => {
+          const mMin = minValidMae(obj);
+          const isMin = v => mMin !== null && v !== null && v !== undefined && Math.abs(v - mMin) < 1e-6;
+          const h2hTxt = hasLg
+            ? (obj.lgbmWins !== null && obj.lgbmWins !== undefined ? `${obj.lgbmWins}–${obj.avgVsLgbWins}` : "LGBM only")
+            : ((obj.lstmWins !== null && obj.lstmWins !== undefined) ? `${obj.lstmWins}–${obj.rnnWins}` : "—");
+          const lgCells = hasLg ? `
+            <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.lgbmMean)}</td>
+            <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${isMin(obj.lgbmMae) ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${fmtOpt(obj.lgbmMae)}</td>
+            <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.lgbmR)}</td>
+          ` : "";
+          return `
+            <tr class="border-t ${isBold ? "border-[var(--border)] bg-[var(--content)]/60 font-medium" : "border-[var(--border)]/70 hover:bg-[var(--content)]/50"}">
+              <td class="px-2.5 py-1.5 text-xs whitespace-nowrap">${posBadgeHtml(pos)}</td>
+              <td class="px-2.5 py-1.5 text-xs ${isBold ? "font-semibold" : ""} text-[var(--foreground)] whitespace-nowrap">${esc(labelTxt)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${obj.n}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${fmtOpt(obj.actualMean)}</td>
+              ${lgCells}
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.lstmMean)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${isMin(obj.lstmMae) ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${fmtOpt(obj.lstmMae)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.lstmR)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.rnnMean)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${isMin(obj.rnnMae) ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${fmtOpt(obj.rnnMae)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${fmtOpt(obj.rnnR)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${isMin(obj.avgMae) ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${fmtOpt(obj.avgMae)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-center whitespace-nowrap">${bestPill(obj)}</td>
+              <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${h2hTxt}</td>
+            </tr>
+          `;
+        };
+
         for (const pos of positionsToShow) {
           const ps = bt.byPosition[pos];
           if (!ps || ps.n === 0) continue;
-
-          const fptsAvgMae = ps.avgMae !== undefined ? ps.avgMae : Number(((ps.lstmMae + ps.rnnMae) / 2).toFixed(2));
-          const fptsMin = Math.min(ps.lstmMae, ps.rnnMae, fptsAvgMae);
-          const fptsH2h = (ps.lstmWins !== undefined) ? `${ps.lstmWins}–${ps.rnnWins}` : "—";
-          propRowsHtml.push(`
-            <tr class="border-t border-[var(--border)] bg-[var(--content)]/60 font-medium">
-              <td class="px-2.5 py-2 text-xs whitespace-nowrap">${posBadgeHtml(pos)}</td>
-              <td class="px-2.5 py-2 text-xs font-semibold text-[var(--foreground)] whitespace-nowrap">${pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points"}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.n}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--foreground)]">${Number(ps.actualMean).toFixed(2)}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.lstmMean !== undefined ? Number(ps.lstmMean).toFixed(2) : "—"}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${ps.lstmMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(ps.lstmMae).toFixed(2)}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.lstmR !== null && ps.lstmR !== undefined ? Number(ps.lstmR).toFixed(2) : "—"}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.rnnMean !== undefined ? Number(ps.rnnMean).toFixed(2) : "—"}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${ps.rnnMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(ps.rnnMae).toFixed(2)}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${ps.rnnR !== null && ps.rnnR !== undefined ? Number(ps.rnnR).toFixed(2) : "—"}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums ${fptsAvgMae === fptsMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(fptsAvgMae).toFixed(2)}</td>
-              <td class="px-2.5 py-2 text-xs text-center whitespace-nowrap">${bestPill(ps.lstmMae, ps.rnnMae, fptsAvgMae)}</td>
-              <td class="px-2.5 py-2 text-xs text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${fptsH2h}</td>
-            </tr>
-          `);
-
+          propRowsHtml.push(buildPropRow(pos, pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points", ps, true));
           for (const st of (ps.stats || [])) {
-            const stMin = Math.min(st.lstmMae, st.rnnMae, st.avgMae);
-            propRowsHtml.push(`
-              <tr class="border-t border-[var(--border)]/70 hover:bg-[var(--content)]/50">
-                <td class="px-2.5 py-1.5 text-xs whitespace-nowrap">${posBadgeHtml(pos)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-[var(--foreground)] whitespace-nowrap">${esc(st.label)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.n}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${Number(st.actualMean).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${Number(st.lstmMean).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.lstmMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.lstmMae).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.lstmR !== null && st.lstmR !== undefined ? Number(st.lstmR).toFixed(2) : "—"}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${Number(st.rnnMean).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.rnnMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.rnnMae).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)]">${st.rnnR !== null && st.rnnR !== undefined ? Number(st.rnnR).toFixed(2) : "—"}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums ${st.avgMae === stMin ? "font-bold text-[var(--foreground)]" : "text-[var(--foreground)]"}">${Number(st.avgMae).toFixed(2)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-center whitespace-nowrap">${bestPill(st.lstmMae, st.rnnMae, st.avgMae)}</td>
-                <td class="px-2.5 py-1.5 text-xs text-right tabular-nums text-[var(--muted-foreground)] whitespace-nowrap">${st.lstmWins}–${st.rnnWins}</td>
-              </tr>
-            `);
+            propRowsHtml.push(buildPropRow(pos, st.label, st, false));
           }
         }
 
@@ -833,15 +889,20 @@
                     <th class="px-2.5 py-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Prop / Stat</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">n</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">Act Avg</th>
+                    ${hasLg ? `
+                      <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-2);">LGBM Avg</th>
+                      <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-2);">LGBM MAE</th>
+                      <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">LGBM r</th>
+                    ` : ""}
                     <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM Avg</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM MAE</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">LSTM r</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN Avg</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN MAE</th>
                     <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">RNN r</th>
-                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--foreground)]">Avg MAE</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--foreground)]">V1 Avg MAE</th>
                     <th class="px-2.5 py-2 text-center text-xs font-semibold text-[var(--muted-foreground)]">Best</th>
-                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">H2H (L–R)</th>
+                    <th class="px-2.5 py-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">${hasLg ? "H2H (LG–V1)" : "H2H (L–R)"}</th>
                   </tr>
                 </thead>
                 <tbody>${propRowsHtml.join("")}</tbody>
@@ -850,28 +911,30 @@
           </div>
         ` : "";
 
+        const overallHeadline = hasLg && ov.lgbmMae !== undefined
+          ? `<span style="color: var(--chart-2);">LGBM ${ov.lgbmMae.toFixed(2)}</span> <span class="text-[var(--muted-foreground)] font-normal">/</span> LSTM ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">/</span> RNN ${ov.rnnMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">/ V1</span> ${ov.avgMae.toFixed(2)}`
+          : `LSTM ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">/</span> RNN ${ov.rnnMae.toFixed(2)}${ov.avgMae !== undefined ? ` <span class="text-[var(--muted-foreground)] font-normal">/ Avg</span> ${ov.avgMae.toFixed(2)}` : ""}`;
+        const overallSub = hasLg && ov.lgbmRmse !== undefined
+          ? `RMSE: LG ${ov.lgbmRmse.toFixed(2)} / L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · r: LG ${ov.lgbmR ?? "—"} / L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}${ov.lgbmExtraCount ? ` · v2 Extra (<5 gm): n=${ov.lgbmExtraCount} (${ov.lgbmExtraMae.toFixed(2)} MAE)` : ""}`
+          : `RMSE: L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · r: L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}`;
+        const h2hHeadline = hasLg && ov.lgbmWins !== undefined
+          ? `<span style="color: var(--chart-2);">LGBM ${ov.lgbmWins}</span> <span class="text-[var(--muted-foreground)] font-normal">–</span> <span>V1 Avg ${ov.avgVsLgbWins}</span> <span class="text-[var(--muted-foreground)] font-normal">(${ov.lgbmTies} ties)</span>`
+          : `<span style="color: var(--chart-1);">LSTM ${ov.lstmWins}</span> <span class="text-[var(--muted-foreground)] font-normal">–</span> <span style="color: var(--chart-3);">RNN ${ov.rnnWins}</span> <span class="text-[var(--muted-foreground)] font-normal">(${ov.ties} ties)</span>`;
+        const biasSub = hasLg && ov.lgbmBias !== undefined
+          ? `Actual Avg PPR: ${ov.actualMean.toFixed(2)} · Bias: LG ${ov.lgbmBias >= 0 ? "+" : ""}${ov.lgbmBias.toFixed(2)} / L ${ov.lstmBias >= 0 ? "+" : ""}${ov.lstmBias.toFixed(2)} / R ${ov.rnnBias >= 0 ? "+" : ""}${ov.rnnBias.toFixed(2)}`
+          : `Actual Avg PPR: ${ov.actualMean.toFixed(2)} · Bias: L ${ov.lstmBias >= 0 ? "+" : ""}${ov.lstmBias.toFixed(2)} / R ${ov.rnnBias >= 0 ? "+" : ""}${ov.rnnBias.toFixed(2)}`;
+
         const bodyHtml = state.backtestExpanded ? `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
               <div class="text-[var(--muted-foreground)] font-medium">Overall Active &amp; Played (n=${bt.activePlayedCount})</div>
-              <div class="text-sm font-semibold tabular-nums">
-                LSTM ${ov.lstmMae.toFixed(2)} <span class="text-[var(--muted-foreground)] font-normal">/</span> RNN ${ov.rnnMae.toFixed(2)}${ov.avgMae !== undefined ? ` <span class="text-[var(--muted-foreground)] font-normal">/ Avg</span> ${ov.avgMae.toFixed(2)}` : ""}
-              </div>
-              <div class="text-[var(--muted-foreground)] tabular-nums">
-                RMSE: L ${ov.lstmRmse.toFixed(2)} / R ${ov.rnnRmse.toFixed(2)} · r: L ${ov.lstmR ?? "—"} / R ${ov.rnnR ?? "—"}
-              </div>
+              <div class="text-sm font-semibold tabular-nums">${overallHeadline}</div>
+              <div class="text-[var(--muted-foreground)] tabular-nums">${overallSub}</div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-              <div class="text-[var(--muted-foreground)] font-medium">Head-to-Head Player Wins (PPR)</div>
-              <div class="text-sm font-semibold tabular-nums">
-                <span style="color: var(--chart-1);">LSTM ${ov.lstmWins}</span>
-                <span class="text-[var(--muted-foreground)] font-normal"> – </span>
-                <span style="color: var(--chart-3);">RNN ${ov.rnnWins}</span>
-                <span class="text-[var(--muted-foreground)] font-normal"> (${ov.ties} ties)</span>
-              </div>
-              <div class="text-[var(--muted-foreground)] tabular-nums">
-                Actual Avg PPR: ${ov.actualMean.toFixed(2)} · Bias: L ${ov.lstmBias >= 0 ? "+" : ""}${ov.lstmBias.toFixed(2)} / R ${ov.rnnBias >= 0 ? "+" : ""}${ov.rnnBias.toFixed(2)}
-              </div>
+              <div class="text-[var(--muted-foreground)] font-medium">${hasLg ? "Head-to-Head Wins (LGBM vs V1 Avg)" : "Head-to-Head Player Wins (PPR)"}</div>
+              <div class="text-sm font-semibold tabular-nums">${h2hHeadline}</div>
+              <div class="text-[var(--muted-foreground)] tabular-nums">${biasSub}</div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
               <div class="text-[var(--muted-foreground)] font-medium">Injury &amp; DNP Filter Audit</div>
@@ -909,6 +972,10 @@
         return state.players.filter(p => {
           if (overridePos && overridePos !== "ALL" && p.pos !== overridePos) return false;
           if (!matchesAvailability(p)) return false;
+          if (state.modelMode === "lgbm" && !p.lgbm) return false;
+          if (state.modelMode === "lstm" && !p.lstm) return false;
+          if (state.modelMode === "rnn" && !p.rnn) return false;
+          if (state.modelMode === "avg" && !p.avg) return false;
           if (state.keyOnly && !isPlayerKey(p)) return false;
           if (state.gameId !== "ALL" && p.gid !== state.gameId) return false;
           if (state.diff !== "ALL" && p.diff !== state.diff) return false;
@@ -926,11 +993,14 @@
         const positions = ["QB", "RB", "WR", "TE"];
         const modeTitle = state.modelMode === "actual"
           ? "Actual"
-          : (state.modelMode === "lstm" ? "LSTM" : (state.modelMode === "rnn" ? "RNN" : "Avg"));
+          : (state.modelMode === "lgbm" ? "LightGBM" : (state.modelMode === "lstm" ? "LSTM" : (state.modelMode === "rnn" ? "RNN" : (state.modelMode === "avg" ? "V1 Avg" : "Compare"))));
         const el = document.getElementById("leaders-strip");
         el.innerHTML = positions.map(pos => {
-          const candidates = state.players.filter(p => p.pos === pos && (state.modelMode === "actual" ? p.hasActual : p.av > 0));
-          const top = candidates.sort((a, b) => activeModelObj(b).ppr - activeModelObj(a).ppr)[0];
+          const candidates = state.players.filter(p =>
+            p.pos === pos &&
+            (state.modelMode === "actual" ? p.hasActual : (p.av > 0 && Boolean(activeModelObj(p))))
+          );
+          const top = candidates.sort((a, b) => (activeModelObj(b)?.ppr || 0) - (activeModelObj(a)?.ppr || 0))[0];
           if (!top) {
             return `
               <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
@@ -942,12 +1012,18 @@
               </div>
             `;
           }
-          const activePpr = activeModelObj(top).ppr;
+          const activeObj = activeModelObj(top);
+          const activePpr = activeObj ? activeObj.ppr : 0;
           let subRight;
           if (state.modelMode === "actual" && top.hasActual) {
-            subRight = `<span class="font-semibold tabular-nums" style="color: var(--success);">${fmtNum(top.act.ppr)} Act <span class="text-[var(--muted-foreground)] font-normal">(Avg ${fmtNum(top.avg.ppr)})</span></span>`;
+            const predRef = top.lgbm ? `LG ${fmtNum(top.lgbm.ppr)}` : `Avg ${fmtNum(top.avg ? top.avg.ppr : 0)}`;
+            subRight = `<span class="font-semibold tabular-nums" style="color: var(--success);">${fmtNum(top.act.ppr)} Act <span class="text-[var(--muted-foreground)] font-normal">(${predRef})</span></span>`;
           } else if (state.modelMode === "compare") {
-            subRight = `<span class="tabular-nums text-[var(--muted-foreground)]">L ${fmtNum(top.lstm.ppr)} / R ${fmtNum(top.rnn.ppr)}</span>`;
+            const parts = [];
+            if (top.lgbm) parts.push(`LG ${fmtNum(top.lgbm.ppr)}`);
+            if (top.lstm) parts.push(`L ${fmtNum(top.lstm.ppr)}`);
+            if (top.rnn) parts.push(`R ${fmtNum(top.rnn.ppr)}`);
+            subRight = `<span class="tabular-nums text-[var(--muted-foreground)]">${parts.join(" / ")}</span>`;
           } else {
             subRight = `<span class="font-semibold tabular-nums" style="color: ${POS_COLORS[pos]};">${fmtNum(activePpr)} PPR</span>`;
           }
@@ -987,9 +1063,11 @@
       }
 
       function renderModelSwitcher() {
+        const hasLg = Boolean(state.weekData && state.weekData.hasLgbm);
         const modes = [
-          { id: "compare", label: "Compare (Both)" },
-          { id: "avg", label: "Consensus Avg" },
+          { id: "compare", label: hasLg ? "Compare (All)" : "Compare (Both)" },
+          ...(hasLg ? [{ id: "lgbm", label: "LightGBM (v2)" }] : []),
+          { id: "avg", label: hasLg ? "V1 Consensus" : "Consensus Avg" },
           { id: "lstm", label: "LSTM Only" },
           { id: "rnn", label: "RNN Only" },
         ];
@@ -1035,14 +1113,41 @@
 
       function renderPlayerCardRow(p) {
         const badge = statusBadgeHtml(p, true);
-        if (state.modelMode === "actual" || (state.modelMode === "compare" && p.hasActual)) {
-          const actLine = p.hasActual
+        const v2OnlyBadge = (!p.lstm && !p.rnn && p.lgbm)
+          ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap" style="background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2); border: 1px solid color-mix(in srgb, var(--chart-2) 32%, transparent);">v2 only</span>`
+          : "";
+        if (state.modelMode === "actual" || (state.modelMode === "compare" && p.hasActual) || state.modelMode === "compare") {
+          const actLine = (p.hasActual && (state.modelMode === "actual" || state.modelMode === "compare"))
             ? `
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--success);">ACTUAL:</span> ${esc(statSummary(p.pos, p.act))}</span>
                 <span class="font-semibold tabular-nums shrink-0" style="color: var(--success);">${fmtNum(p.act.ppr)} PPR</span>
               </div>
             ` : "";
+          const lgbmLine = p.lgbm
+            ? `
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-2);">LGBM:</span> ${esc(statSummary(p.pos, p.lgbm))}</span>
+                <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lgbm.ppr)} PPR</span>
+              </div>
+            ` : "";
+          const lstmLine = p.lstm
+            ? `
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-1);">LSTM:</span> ${esc(statSummary(p.pos, p.lstm))}</span>
+                <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lstm.ppr)} PPR</span>
+              </div>
+            ` : "";
+          const rnnLine = p.rnn
+            ? `
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-3);">RNN:</span> ${esc(statSummary(p.pos, p.rnn))}</span>
+                <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.rnn.ppr)} PPR</span>
+              </div>
+            ` : "";
+          const missingV1Note = (!p.lstm && !p.rnn && p.lgbm)
+            ? `<div class="text-[11px] text-[var(--muted-foreground)]">LSTM / SimpleRNN: N/A (&le;4 games in current season)</div>`
+            : "";
           return `
             <button type="button" data-player-id="${p.id}" class="w-full text-left py-2.5 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors space-y-1.5 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
               <div class="flex items-center justify-between gap-2">
@@ -1050,50 +1155,24 @@
                   ${posBadgeHtml(p.pos)}
                   <span class="font-medium text-sm text-[var(--foreground)] truncate">${esc(p.name)}</span>
                   ${badge}
+                  ${v2OnlyBadge}
                 </div>
                 <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult)}</div>
               </div>
               <div class="grid grid-cols-1 gap-1 text-xs">
                 ${actLine}
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-1);">LSTM:</span> ${esc(statSummary(p.pos, p.lstm))}</span>
-                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lstm.ppr)} PPR</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-3);">RNN:</span> ${esc(statSummary(p.pos, p.rnn))}</span>
-                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.rnn.ppr)} PPR</span>
-                </div>
-              </div>
-            </button>
-          `;
-        }
-
-        if (state.modelMode === "compare") {
-          return `
-            <button type="button" data-player-id="${p.id}" class="w-full text-left py-2.5 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors space-y-1.5 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-                  ${posBadgeHtml(p.pos)}
-                  <span class="font-medium text-sm text-[var(--foreground)] truncate">${esc(p.name)}</span>
-                  ${badge}
-                </div>
-                <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult)}</div>
-              </div>
-              <div class="grid grid-cols-1 gap-1 text-xs">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-1);">LSTM:</span> ${esc(statSummary(p.pos, p.lstm))}</span>
-                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.lstm.ppr)} PPR</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[var(--muted-foreground)] truncate"><span class="font-semibold" style="color: var(--chart-3);">RNN:</span> ${esc(statSummary(p.pos, p.rnn))}</span>
-                  <span class="font-semibold tabular-nums shrink-0 text-[var(--foreground)]">${fmtNum(p.rnn.ppr)} PPR</span>
-                </div>
+                ${lgbmLine}
+                ${lstmLine}
+                ${rnnLine}
+                ${missingV1Note}
               </div>
             </button>
           `;
         }
 
         const m = activeModelObj(p);
+        if (!m) return "";
+        const singlePpr = (state.modelMode === "lgbm" && p.pos === "QB" && m.ppr_full !== undefined) ? m.ppr_full : m.ppr;
         return `
           <button type="button" data-player-id="${p.id}" class="w-full text-left py-2 px-2.5 rounded-lg hover:bg-[var(--content)] transition-colors flex items-center justify-between gap-2 border border-transparent hover:border-[var(--border)] cursor-pointer ${p.av === 0 ? "opacity-65" : ""}">
             <div class="min-w-0 flex-1">
@@ -1105,7 +1184,7 @@
               <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${esc(statSummary(p.pos, m))}</div>
             </div>
             <div class="text-right shrink-0 flex flex-col items-end gap-1">
-              <span class="text-xs font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(m.ppr)} PPR</span>
+              <span class="text-xs font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(singlePpr)} PPR</span>
               ${diffBadgeHtml(p.diff, p.mult)}
             </div>
           </button>
@@ -1120,7 +1199,13 @@
 
         const teamPlayers = gamePlayers
           .filter(p => p.team === teamAbbr)
-          .filter(p => isExpanded ? true : matchesAvailability(p))
+          .filter(p => {
+            if (state.modelMode === "lgbm" && !p.lgbm) return false;
+            if (state.modelMode === "lstm" && !p.lstm) return false;
+            if (state.modelMode === "rnn" && !p.rnn) return false;
+            if (state.modelMode === "avg" && !p.avg) return false;
+            return isExpanded ? true : matchesAvailability(p);
+          })
           .filter(p => showAllInCard || isPlayerKey(p))
           .filter(p => state.diff === "ALL" || p.diff === state.diff)
           .filter(p => {
@@ -1129,7 +1214,7 @@
             const oppName = (teamsMap[p.opp] || "").toLowerCase();
             return `${p.name.toLowerCase()} ${p.team.toLowerCase()} ${teamName} ${p.opp.toLowerCase()} ${oppName} ${p.st.toLowerCase()} ${p.inj.toLowerCase()}`.includes(q);
           })
-          .sort((a, b) => (posOrder[a.pos] - posOrder[b.pos]) || (activeModelObj(b).ppr - activeModelObj(a).ppr));
+          .sort((a, b) => (posOrder[a.pos] - posOrder[b.pos]) || ((activeModelObj(b)?.ppr || 0) - (activeModelObj(a)?.ppr || 0)));
 
         const roleLabel = isHome ? "HOME" : "AWAY";
         const rowsHtml = teamPlayers.length === 0
@@ -1242,21 +1327,32 @@
       function getColValue(p, key) {
         if (key === "name" || key === "pos" || key === "team" || key === "opp" || key === "diff" || key === "deltaPpr" || key === "errPpr") return p[key];
         if (key === "summary") return statSummary(p.pos, activeModelObj(p));
-        if (key.startsWith("lstm_")) return p.lstm[key.slice(5)];
-        if (key.startsWith("rnn_")) return p.rnn[key.slice(4)];
-        if (key.startsWith("avg_")) return p.avg[key.slice(4)];
+        if (key.startsWith("lgbm_")) return p.lgbm ? p.lgbm[key.slice(5)] : null;
+        if (key.startsWith("lstm_")) return p.lstm ? p.lstm[key.slice(5)] : null;
+        if (key.startsWith("rnn_")) return p.rnn ? p.rnn[key.slice(4)] : null;
+        if (key.startsWith("avg_")) return p.avg ? p.avg[key.slice(4)] : null;
         if (key.startsWith("act_")) return p.act ? p.act[key.slice(4)] : null;
-        return activeModelObj(p)[key];
+        const m = activeModelObj(p);
+        return m ? m[key] : null;
       }
 
       function renderTableView(tabPos) {
         const container = document.getElementById("main-content");
-        const cols = state.modelMode === "compare"
-          ? COMPARE_COLS[tabPos]
-          : (state.modelMode === "actual" ? ACTUAL_COLS[tabPos] : SINGLE_COLS[tabPos]);
+        let cols;
+        if (state.modelMode === "compare") {
+          cols = COMPARE_COLS[tabPos];
+        } else if (state.modelMode === "actual") {
+          cols = ACTUAL_COLS[tabPos];
+        } else if (state.modelMode === "lgbm" && tabPos === "QB") {
+          cols = LGBM_SINGLE_QB_COLS;
+        } else {
+          cols = SINGLE_COLS[tabPos];
+        }
         const rows = filterPlayers(tabPos === "ALL" ? null : tabPos);
 
-        const defaultSort = state.modelMode === "compare" ? "avg_ppr" : (state.modelMode === "actual" ? "act_ppr" : "ppr");
+        const defaultSort = state.modelMode === "compare"
+          ? ((state.weekData && state.weekData.hasLgbm) ? "lgbm_ppr" : "avg_ppr")
+          : (state.modelMode === "actual" ? "act_ppr" : (state.modelMode === "lgbm" && tabPos === "QB" ? "ppr_full" : "ppr"));
         const sortKey = cols.some(c => c.key === state.sortCol) ? state.sortCol : defaultSort;
 
         const maxMap = {};
@@ -1324,7 +1420,7 @@
               return `<td class="px-3 py-2.5 text-xs text-right text-[var(--muted-foreground)] whitespace-nowrap">—</td>`;
             }
             const val = Number(rawVal);
-            const isOneDec = c.key.endsWith("ppr") || c.key.endsWith("tot_yds") || c.key.startsWith("act_");
+            const isOneDec = c.key.endsWith("ppr") || c.key.endsWith("ppr_full") || c.key.endsWith("tot_yds") || c.key.startsWith("act_");
             const decimals = c.key.startsWith("act_") && (c.key.endsWith("_td") || c.key.endsWith("_rec") || c.key.endsWith("_cmp") || c.key.endsWith("_att"))
               ? 0
               : (isOneDec ? 1 : 2);
@@ -1401,6 +1497,10 @@
             ["Passing Yards", "pass_yds", 2],
             ["Passing TDs", "pass_td", 2],
             ["Interceptions", "pass_int", 2],
+            ...(p.lgbm || (p.act && p.act.rush_yds !== null) ? [
+              ["Rushing Yards (QB)", "rush_yds", 2],
+              ["Rushing TDs (QB)", "rush_td", 2],
+            ] : []),
           ];
         } else if (p.pos === "RB") {
           statFields = [
@@ -1422,30 +1522,38 @@
         }
 
         const hasAct = Boolean(p.hasActual && p.act);
+        const hasLg = Boolean(p.lgbm);
+        const fmtCell = (val, dec) => (val === null || val === undefined || isNaN(val)) ? "—" : Number(val).toFixed(dec);
         const tableRows = statFields.map(([label, key, dec]) => {
-          const lv = p.lstm[key];
-          const rv = p.rnn[key];
-          const av = p.avg[key];
+          const lgv = p.lgbm ? p.lgbm[key] : null;
+          const lv = p.lstm ? p.lstm[key] : null;
+          const rv = p.rnn ? p.rnn[key] : null;
+          const av = p.avg ? p.avg[key] : null;
           const actV = hasAct ? p.act[key] : null;
-          const rightVal = hasAct ? (av - actV) : (lv - rv);
+          const rightVal = hasAct
+            ? ((lgv !== null && lgv !== undefined) ? (lgv - actV) : (av !== null && av !== undefined ? av - actV : null))
+            : ((lv !== null && rv !== null) ? (lv - rv) : null);
           return `
             <tr class="border-t border-[var(--border)]">
               <td class="py-2 pr-2 text-xs text-[var(--muted-foreground)]">${esc(label)}</td>
-              ${hasAct ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--success);">${actV.toFixed(1)}</td>` : ""}
-              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${lv.toFixed(dec)}</td>
-              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${rv.toFixed(dec)}</td>
-              <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${av.toFixed(dec)}</td>
+              ${hasAct ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--success);">${actV !== null && actV !== undefined ? actV.toFixed(1) : "—"}</td>` : ""}
+              ${hasLg ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtCell(lgv, dec)}</td>` : ""}
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${fmtCell(lv, dec)}</td>
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-medium text-[var(--foreground)]">${fmtCell(rv, dec)}</td>
+              <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtCell(av, dec)}</td>
               <td class="py-2 pl-2 text-xs text-right">${deltaBadgeHtml(rightVal, dec)}</td>
             </tr>
           `;
         }).join("");
 
         const availBadge = statusBadgeHtml(p, false) || `<span class="text-xs font-medium text-[var(--foreground)]">Active (1.00x)</span>`;
+        const lgPprPart = p.lgbm ? `LGBM ${fmtNum(p.lgbm.ppr, 1)}${p.pos === "QB" && p.lgbm.ppr_full !== undefined ? ` (${fmtNum(p.lgbm.ppr_full, 1)} full)` : ""}` : "";
+        const v1PprPart = p.avg ? `L ${fmtNum(p.lstm.ppr, 1)} · R ${fmtNum(p.rnn.ppr, 1)} · V1 ${fmtNum(p.avg.ppr, 1)}` : "LSTM/RNN N/A (<5 gm)";
         const pprHeadline = hasAct
-          ? `<div class="mt-1 text-base font-semibold tabular-nums" style="color: var(--success);">${fmtNum(p.act.ppr, 1)} Actual</div>
-             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">Avg ${fmtNum(p.avg.ppr, 1)} · L ${fmtNum(p.lstm.ppr, 1)} · R ${fmtNum(p.rnn.ppr, 1)}</div>`
-          : `<div class="mt-1 text-base font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(p.avg.ppr, 1)} Avg</div>
-             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">LSTM ${fmtNum(p.lstm.ppr, 1)} · RNN ${fmtNum(p.rnn.ppr, 1)}</div>`;
+          ? `<div class="mt-1 text-base font-semibold tabular-nums" style="color: var(--success);">${fmtNum(p.act.ppr, 1)} Actual${p.pos === "QB" && p.act.ppr_full !== undefined ? ` (${fmtNum(p.act.ppr_full, 1)} full)` : ""}</div>
+             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">${[lgPprPart, v1PprPart].filter(Boolean).join(" · ")}</div>`
+          : `<div class="mt-1 text-base font-semibold tabular-nums text-[var(--foreground)]">${p.lgbm ? `${fmtNum(p.lgbm.ppr, 1)} LGBM` : `${fmtNum(p.avg.ppr, 1)} V1 Avg`}</div>
+             <div class="text-xs tabular-nums text-[var(--muted-foreground)]">${[lgPprPart, v1PprPart].filter(Boolean).join(" · ")}</div>`;
 
         document.getElementById("modal-body").innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1469,19 +1577,21 @@
                 <tr>
                   <th class="py-2 pr-2 text-left text-xs font-semibold text-[var(--muted-foreground)]">Stat</th>
                   ${hasAct ? `<th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--success);">Actual</th>` : ""}
+                  ${hasLg ? `<th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--chart-2);">LightGBM</th>` : ""}
                   <th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--chart-1);">LSTM</th>
                   <th class="py-2 px-2 text-right text-xs font-semibold" style="color: var(--chart-3);">RNN</th>
-                  <th class="py-2 px-2 text-right text-xs font-semibold text-[var(--foreground)]">Avg</th>
-                  <th class="py-2 pl-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">${hasAct ? "Avg &minus; Act" : "&Delta; (L&minus;R)"}</th>
+                  <th class="py-2 px-2 text-right text-xs font-semibold text-[var(--foreground)]">V1 Avg</th>
+                  <th class="py-2 pl-2 text-right text-xs font-semibold text-[var(--muted-foreground)]">${hasAct ? (hasLg ? "LG &minus; Act" : "Avg &minus; Act") : "&Delta; (L&minus;R)"}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="border-t border-[var(--border)] bg-[var(--content)]/60">
-                  <td class="py-2 pr-2 text-xs font-semibold text-[var(--foreground)]">PPR Points</td>
+                  <td class="py-2 pr-2 text-xs font-semibold text-[var(--foreground)]">${p.pos === "QB" ? "PPR Points (Pass)" : "PPR Points"}</td>
                   ${hasAct ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--success);">${fmtNum(p.act.ppr, 1)}</td>` : ""}
-                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.lstm.ppr, 1)}</td>
-                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.rnn.ppr, 1)}</td>
-                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${fmtNum(p.avg.ppr, 1)}</td>
+                  ${hasLg ? `<td class="py-2 px-2 text-xs text-right tabular-nums font-semibold" style="color: var(--chart-2);">${fmtNum(p.lgbm.ppr, 1)}</td>` : ""}
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${p.lstm ? fmtNum(p.lstm.ppr, 1) : "—"}</td>
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${p.rnn ? fmtNum(p.rnn.ppr, 1) : "—"}</td>
+                  <td class="py-2 px-2 text-xs text-right tabular-nums font-semibold text-[var(--foreground)]">${p.avg ? fmtNum(p.avg.ppr, 1) : "—"}</td>
                   <td class="py-2 pl-2 text-xs text-right">${deltaBadgeHtml(hasAct ? p.errPpr : p.deltaPpr, 1)}</td>
                 </tr>
                 ${tableRows}
@@ -1503,35 +1613,34 @@
         const bt = wd.backtest;
         const headers = [
           "Week", "Position", "Prop_Stat", "n",
-          "Actual_Mean", "LSTM_Mean", "LSTM_MAE", "LSTM_RMSE", "LSTM_Bias", "LSTM_Pearson_r",
+          "Actual_Mean",
+          "LGBM_Mean", "LGBM_MAE", "LGBM_RMSE", "LGBM_Bias", "LGBM_Pearson_r",
+          "LSTM_Mean", "LSTM_MAE", "LSTM_RMSE", "LSTM_Bias", "LSTM_Pearson_r",
           "RNN_Mean", "RNN_MAE", "RNN_RMSE", "RNN_Bias", "RNN_Pearson_r",
-          "Avg_Mean", "Avg_MAE", "Avg_RMSE", "Avg_Bias", "Avg_Pearson_r",
-          "LSTM_Wins", "RNN_Wins", "Ties",
+          "V1Avg_Mean", "V1Avg_MAE", "V1Avg_RMSE", "V1Avg_Bias", "V1Avg_Pearson_r",
+          "LGBM_Wins", "V1Avg_Wins", "LSTM_Wins", "RNN_Wins", "Ties",
         ];
         const csvCell = v => {
           const s = v === undefined || v === null ? "" : String(v);
           return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
         };
+        const pushRow = (pos, label, obj) => [
+          wd.label, pos, label, obj.n,
+          obj.actualMean ?? "",
+          obj.lgbmMean ?? "", obj.lgbmMae ?? "", obj.lgbmRmse ?? "", obj.lgbmBias ?? "", obj.lgbmR ?? "",
+          obj.lstmMean ?? "", obj.lstmMae ?? "", obj.lstmRmse ?? "", obj.lstmBias ?? "", obj.lstmR ?? "",
+          obj.rnnMean ?? "", obj.rnnMae ?? "", obj.rnnRmse ?? "", obj.rnnBias ?? "", obj.rnnR ?? "",
+          obj.avgMean ?? "", obj.avgMae ?? "", obj.avgRmse ?? "", obj.avgBias ?? "", obj.avgR ?? "",
+          obj.lgbmWins ?? "", obj.avgVsLgbWins ?? "", obj.lstmWins ?? "", obj.rnnWins ?? "", obj.ties ?? "",
+        ].map(csvCell).join(",");
         const lines = [headers.join(",")];
         const positions = state.backtestPosFilter === "ALL" ? ["QB", "RB", "WR", "TE"] : [state.backtestPosFilter];
         for (const pos of positions) {
           const ps = bt.byPosition[pos];
           if (!ps || ps.n === 0) continue;
-          lines.push([
-            wd.label, pos, pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points", ps.n,
-            ps.actualMean, ps.lstmMean ?? "", ps.lstmMae, ps.lstmRmse ?? "", ps.lstmBias ?? "", ps.lstmR ?? "",
-            ps.rnnMean ?? "", ps.rnnMae, ps.rnnRmse ?? "", ps.rnnBias ?? "", ps.rnnR ?? "",
-            ps.avgMean ?? "", ps.avgMae ?? "", ps.avgRmse ?? "", ps.avgBias ?? "", ps.avgR ?? "",
-            ps.lstmWins ?? "", ps.rnnWins ?? "", ps.ties ?? "",
-          ].map(csvCell).join(","));
+          lines.push(pushRow(pos, pos === "QB" ? "PPR Points (Pass)" : "PPR Fantasy Points", ps));
           for (const st of (ps.stats || [])) {
-            lines.push([
-              wd.label, pos, st.label, st.n,
-              st.actualMean, st.lstmMean, st.lstmMae, st.lstmRmse, st.lstmBias, st.lstmR ?? "",
-              st.rnnMean, st.rnnMae, st.rnnRmse, st.rnnBias, st.rnnR ?? "",
-              st.avgMean, st.avgMae, st.avgRmse, st.avgBias, st.avgR ?? "",
-              st.lstmWins, st.rnnWins, st.ties,
-            ].map(csvCell).join(","));
+            lines.push(pushRow(pos, st.label, st));
           }
         }
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -1562,17 +1671,20 @@
             "Week", "Name", "Position", "Team", "Opponent", "Location", "Game_ID",
             "Roster_Status", "Injury_Status", "Injury", "Availability_Mult",
             ...(includeAct ? ["Played_Actual", "Actual_PPR", "Actual_Primary_Yds"] : []),
-            "Avg_PPR", "LSTM_PPR", "RNN_PPR", "PPR_Delta",
-            ...(includeAct ? ["Avg_PPR_Error"] : []),
+            "LGBM_PPR", "V1Avg_PPR", "LSTM_PPR", "RNN_PPR", "L_minus_R_PPR",
+            ...(includeAct ? ["Primary_PPR_Error"] : []),
             "Defense_Matchup", "Defense_Multiplier",
-            "LSTM_Primary_Yds", "RNN_Primary_Yds",
+            "LGBM_Primary_Yds", "LSTM_Primary_Yds", "RNN_Primary_Yds",
+            "LGBM_Cmp", "LGBM_Att", "LGBM_Pass_Yds", "LGBM_Pass_TD", "LGBM_INT", "LGBM_QB_Rush_Yds", "LGBM_QB_Rush_TD",
             "LSTM_Cmp", "LSTM_Att", "LSTM_Pass_Yds", "LSTM_Pass_TD", "LSTM_INT",
             "RNN_Cmp", "RNN_Att", "RNN_Pass_Yds", "RNN_Pass_TD", "RNN_INT",
+            "LGBM_Carries", "LGBM_Rush_Yds", "LGBM_Rush_TD", "LGBM_Targets", "LGBM_Rec", "LGBM_Rec_Yds", "LGBM_Rec_TD",
             "LSTM_Carries", "LSTM_Rush_Yds", "LSTM_Rush_TD", "LSTM_Targets", "LSTM_Rec", "LSTM_Rec_Yds", "LSTM_Rec_TD",
             "RNN_Carries", "RNN_Rush_Yds", "RNN_Rush_TD", "RNN_Targets", "RNN_Rec", "RNN_Rec_Yds", "RNN_Rec_TD",
             ...(includeAct ? ["Actual_Pass_Yds", "Actual_Pass_TD", "Actual_Rush_Yds", "Actual_Rush_TD", "Actual_Rec", "Actual_Rec_Yds", "Actual_Rec_TD"] : []),
           ];
           lines = [headers.join(",")];
+          const valOf = (obj, k) => obj ? (obj[k] ?? "") : "";
           for (const p of rows) {
             const actCols = includeAct ? [
               p.hasActual ? p.played : "",
@@ -1580,26 +1692,25 @@
               p.act ? p.act.tot_yds : "",
             ] : [];
             const actStatsCols = includeAct ? [
-              p.act ? (p.act.pass_yds ?? "") : "",
-              p.act ? (p.act.pass_td ?? "") : "",
-              p.act ? (p.act.rush_yds ?? "") : "",
-              p.act ? (p.act.rush_td ?? "") : "",
-              p.act ? (p.act.rec ?? "") : "",
-              p.act ? (p.act.rec_yds ?? "") : "",
-              p.act ? (p.act.rec_td ?? "") : "",
+              valOf(p.act, "pass_yds"), valOf(p.act, "pass_td"),
+              valOf(p.act, "rush_yds"), valOf(p.act, "rush_td"),
+              valOf(p.act, "rec"), valOf(p.act, "rec_yds"), valOf(p.act, "rec_td"),
             ] : [];
             lines.push([
               state.weekData.label, p.name, p.pos, p.team, p.opp, p.home ? "Home" : "Away", p.gid,
               p.rs, p.st, p.inj, p.av,
               ...actCols,
-              p.avg.ppr, p.lstm.ppr, p.rnn.ppr, p.deltaPpr,
+              valOf(p.lgbm, "ppr"), valOf(p.avg, "ppr"), valOf(p.lstm, "ppr"), valOf(p.rnn, "ppr"), p.deltaPpr ?? "",
               ...(includeAct ? [p.errPpr ?? ""] : []),
               p.diff, p.mult,
-              p.lstm.tot_yds, p.rnn.tot_yds,
-              p.lstm.cmp ?? "", p.lstm.att ?? "", p.lstm.pass_yds ?? "", p.lstm.pass_td ?? "", p.lstm.pass_int ?? "",
-              p.rnn.cmp ?? "", p.rnn.att ?? "", p.rnn.pass_yds ?? "", p.rnn.pass_td ?? "", p.rnn.pass_int ?? "",
-              p.lstm.carries ?? "", p.lstm.rush_yds ?? "", p.lstm.rush_td ?? "", p.lstm.targets ?? "", p.lstm.rec ?? "", p.lstm.rec_yds ?? "", p.lstm.rec_td ?? "",
-              p.rnn.carries ?? "", p.rnn.rush_yds ?? "", p.rnn.rush_td ?? "", p.rnn.targets ?? "", p.rnn.rec ?? "", p.rnn.rec_yds ?? "", p.rnn.rec_td ?? "",
+              valOf(p.lgbm, "tot_yds"), valOf(p.lstm, "tot_yds"), valOf(p.rnn, "tot_yds"),
+              valOf(p.lgbm, "cmp"), valOf(p.lgbm, "att"), valOf(p.lgbm, "pass_yds"), valOf(p.lgbm, "pass_td"), valOf(p.lgbm, "pass_int"),
+              p.pos === "QB" ? valOf(p.lgbm, "rush_yds") : "", p.pos === "QB" ? valOf(p.lgbm, "rush_td") : "",
+              valOf(p.lstm, "cmp"), valOf(p.lstm, "att"), valOf(p.lstm, "pass_yds"), valOf(p.lstm, "pass_td"), valOf(p.lstm, "pass_int"),
+              valOf(p.rnn, "cmp"), valOf(p.rnn, "att"), valOf(p.rnn, "pass_yds"), valOf(p.rnn, "pass_td"), valOf(p.rnn, "pass_int"),
+              valOf(p.lgbm, "carries"), valOf(p.lgbm, "rush_yds"), valOf(p.lgbm, "rush_td"), valOf(p.lgbm, "targets"), valOf(p.lgbm, "rec"), valOf(p.lgbm, "rec_yds"), valOf(p.lgbm, "rec_td"),
+              valOf(p.lstm, "carries"), valOf(p.lstm, "rush_yds"), valOf(p.lstm, "rush_td"), valOf(p.lstm, "targets"), valOf(p.lstm, "rec"), valOf(p.lstm, "rec_yds"), valOf(p.lstm, "rec_td"),
+              valOf(p.rnn, "carries"), valOf(p.rnn, "rush_yds"), valOf(p.rnn, "rush_td"), valOf(p.rnn, "targets"), valOf(p.rnn, "rec"), valOf(p.rnn, "rec_yds"), valOf(p.rnn, "rec_td"),
               ...actStatsCols,
             ].map(csvCell).join(","));
           }
@@ -1614,10 +1725,12 @@
           lines = [headers.join(",")];
           for (const p of rows) {
             const m = activeModelObj(p);
+            if (!m) continue;
+            const projPpr = (state.modelMode === "lgbm" && p.pos === "QB" && m.ppr_full !== undefined) ? m.ppr_full : m.ppr;
             lines.push([
               state.weekData.label, p.name, p.pos, p.team, p.opp, p.home ? "Home" : "Away", p.gid, state.modelMode.toUpperCase(),
               p.rs, p.st, p.inj, p.av,
-              m.ppr, m.tot_yds, p.diff, p.mult,
+              projPpr, m.tot_yds, p.diff, p.mult,
               m.cmp ?? "", m.att ?? "", m.pass_yds ?? "", m.pass_td ?? "", m.pass_int ?? "",
               m.carries ?? "", m.rush_yds ?? "", m.rush_td ?? "",
               m.targets ?? "", m.rec ?? "", m.rec_yds ?? "", m.rec_td ?? "",
@@ -1662,11 +1775,13 @@
         state.players = wd.players.map(raw => {
           const l = unpackStats(raw.p, raw.l);
           const r = unpackStats(raw.p, raw.r);
-          const avgArr = raw.l.map((v, i) => Number(((v + raw.r[i]) / 2).toFixed(2)));
+          const lg = unpackStats(raw.p, raw.lg);
+          const avgArr = (raw.l && raw.r) ? raw.l.map((v, i) => Number(((v + raw.r[i]) / 2).toFixed(2))) : null;
           const avg = unpackStats(raw.p, avgArr);
           const act = raw.a ? unpackStats(raw.p, raw.a) : null;
           const hasActual = Boolean(act);
           const diff = raw.m >= 1.05 ? "Favorable" : (raw.m <= 0.95 ? "Tough" : "Neutral");
+          const errRef = lg ? lg.ppr : (avg ? avg.ppr : null);
           return {
             id: raw.id,
             name: raw.n,
@@ -1683,13 +1798,14 @@
             av: Number(raw.av !== undefined ? raw.av : 1.0),
             lstm: l,
             rnn: r,
+            lgbm: lg,
             avg,
             act,
             hasActual,
             played: raw.pl === null || raw.pl === undefined ? null : Number(raw.pl),
-            deltaPpr: Number((l.ppr - r.ppr).toFixed(1)),
-            deltaYds: Number((l.tot_yds - r.tot_yds).toFixed(1)),
-            errPpr: hasActual ? Number((avg.ppr - act.ppr).toFixed(1)) : null,
+            deltaPpr: (l && r) ? Number((l.ppr - r.ppr).toFixed(1)) : null,
+            deltaYds: (l && r) ? Number((l.tot_yds - r.tot_yds).toFixed(1)) : null,
+            errPpr: (hasActual && errRef !== null) ? Number((errRef - act.ppr).toFixed(1)) : null,
           };
         });
         state.gamesMap = Object.fromEntries(wd.games.map(g => [g.id, g]));
@@ -1698,9 +1814,13 @@
         if (!wd.hasActuals && state.modelMode === "actual") {
           state.modelMode = "compare";
         }
+        if (!wd.hasLgbm && state.modelMode === "lgbm") {
+          state.modelMode = "compare";
+        }
         document.getElementById("page-title").textContent = `${wd.label} Stat Predictions`;
-        document.getElementById("page-subtitle").textContent =
-          `Trained on Weeks 1–${Math.max(1, wd.week - 1)} with Week ${Math.max(1, wd.week - 1)} opponent defense multipliers, Week ${wd.week} roster status, and practice/injury availability scaling.`;
+        document.getElementById("page-subtitle").textContent = wd.hasLgbm
+          ? `Global LightGBM (v2, 2021–${wd.season} pre-Week ${wd.week}) alongside point-in-time LSTM & SimpleRNN (Weeks 1–${Math.max(1, wd.week - 1)}), Vegas lines, vacated workload & Week ${wd.week} injury availability scaling.`
+          : `Trained on Weeks 1–${Math.max(1, wd.week - 1)} with Week ${Math.max(1, wd.week - 1)} opponent defense multipliers, Week ${wd.week} roster status, and practice/injury availability scaling.`;
 
         populateGameSelect();
         try {

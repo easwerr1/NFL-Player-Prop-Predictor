@@ -1,0 +1,2626 @@
+{
+  "w6_w13_overall": {
+    "n": 2421,
+    "actualMean": 7.62,
+    "baseMean": 7.58,
+    "baseMae": 4.52,
+    "baseRmse": 6.34,
+    "baseBias": -0.04,
+    "baseR": 0.6278,
+    "lgbMean": 7.78,
+    "lgbMae": 4.4,
+    "lgbRmse": 6.0,
+    "lgbBias": 0.16,
+    "lgbR": 0.6622,
+    "lgbWins": 1172,
+    "baseWins": 1248,
+    "ties": 1
+  },
+  "w6_w13_weekly": [
+    {
+      "n": 303,
+      "actualMean": 7.57,
+      "baseMean": 7.41,
+      "baseMae": 4.51,
+      "baseRmse": 6.17,
+      "baseBias": -0.15,
+      "baseR": 0.6163,
+      "lgbMean": 7.52,
+      "lgbMae": 4.28,
+      "lgbRmse": 5.58,
+      "lgbBias": -0.05,
+      "lgbR": 0.6578,
+      "lgbWins": 145,
+      "baseWins": 158,
+      "ties": 0,
+      "week": 6
+    },
+    {
+      "n": 290,
+      "actualMean": 8.11,
+      "baseMean": 7.86,
+      "baseMae": 4.57,
+      "baseRmse": 6.14,
+      "baseBias": -0.25,
+      "baseR": 0.6418,
+      "lgbMean": 8.08,
+      "lgbMae": 4.37,
+      "lgbRmse": 5.67,
+      "lgbBias": -0.04,
+      "lgbR": 0.6905,
+      "lgbWins": 144,
+      "baseWins": 146,
+      "ties": 0,
+      "week": 7
+    },
+    {
+      "n": 292,
+      "actualMean": 7.83,
+      "baseMean": 7.82,
+      "baseMae": 4.73,
+      "baseRmse": 6.71,
+      "baseBias": -0.02,
+      "baseR": 0.6102,
+      "lgbMean": 7.92,
+      "lgbMae": 4.69,
+      "lgbRmse": 6.43,
+      "lgbBias": 0.09,
+      "lgbR": 0.637,
+      "lgbWins": 144,
+      "baseWins": 147,
+      "ties": 1,
+      "week": 8
+    },
+    {
+      "n": 320,
+      "actualMean": 7.32,
+      "baseMean": 7.65,
+      "baseMae": 4.23,
+      "baseRmse": 6.0,
+      "baseBias": 0.32,
+      "baseR": 0.6495,
+      "lgbMean": 7.75,
+      "lgbMae": 4.2,
+      "lgbRmse": 5.82,
+      "lgbBias": 0.43,
+      "lgbR": 0.6563,
+      "lgbWins": 152,
+      "baseWins": 168,
+      "ties": 0,
+      "week": 9
+    },
+    {
+      "n": 297,
+      "actualMean": 7.97,
+      "baseMean": 7.6,
+      "baseMae": 4.85,
+      "baseRmse": 6.78,
+      "baseBias": -0.37,
+      "baseR": 0.6407,
+      "lgbMean": 7.78,
+      "lgbMae": 4.8,
+      "lgbRmse": 6.67,
+      "lgbBias": -0.19,
+      "lgbR": 0.6539,
+      "lgbWins": 147,
+      "baseWins": 150,
+      "ties": 0,
+      "week": 10
+    },
+    {
+      "n": 283,
+      "actualMean": 7.47,
+      "baseMean": 7.68,
+      "baseMae": 4.32,
+      "baseRmse": 5.94,
+      "baseBias": 0.21,
+      "baseR": 0.6462,
+      "lgbMean": 7.88,
+      "lgbMae": 4.26,
+      "lgbRmse": 5.57,
+      "lgbBias": 0.41,
+      "lgbR": 0.6786,
+      "lgbWins": 140,
+      "baseWins": 143,
+      "ties": 0,
+      "week": 11
+    },
+    {
+      "n": 334,
+      "actualMean": 7.34,
+      "baseMean": 7.37,
+      "baseMae": 4.55,
+      "baseRmse": 6.59,
+      "baseBias": 0.03,
+      "baseR": 0.637,
+      "lgbMean": 7.72,
+      "lgbMae": 4.44,
+      "lgbRmse": 6.35,
+      "lgbBias": 0.38,
+      "lgbR": 0.6731,
+      "lgbWins": 153,
+      "baseWins": 181,
+      "ties": 0,
+      "week": 12
+    },
+    {
+      "n": 302,
+      "actualMean": 7.4,
+      "baseMean": 7.28,
+      "baseMae": 4.41,
+      "baseRmse": 6.34,
+      "baseBias": -0.12,
+      "baseR": 0.5931,
+      "lgbMean": 7.62,
+      "lgbMae": 4.19,
+      "lgbRmse": 5.75,
+      "lgbBias": 0.23,
+      "lgbR": 0.6644,
+      "lgbWins": 147,
+      "baseWins": 155,
+      "ties": 0,
+      "week": 13
+    }
+  ],
+  "w6_w13_by_position": {
+    "QB": {
+      "fpts": {
+        "n": 267,
+        "actualMean": 13.48,
+        "baseMean": 13.9,
+        "baseMae": 6.54,
+        "baseRmse": 8.33,
+        "baseBias": 0.42,
+        "baseR": 0.4428,
+        "lgbMean": 14.52,
+        "lgbMae": 5.91,
+        "lgbRmse": 7.33,
+        "lgbBias": 1.04,
+        "lgbR": 0.5605,
+        "lgbWins": 148,
+        "baseWins": 119,
+        "ties": 0
+      },
+      "props": {
+        "completions": {
+          "n": 267,
+          "actualMean": 17.13,
+          "baseMean": 17.24,
+          "baseMae": 5.93,
+          "baseRmse": 7.52,
+          "baseBias": 0.11,
+          "baseR": 0.5446,
+          "lgbMean": 18.72,
+          "lgbMae": 5.36,
+          "lgbRmse": 6.94,
+          "lgbBias": 1.59,
+          "lgbR": 0.6266,
+          "lgbWins": 138,
+          "baseWins": 129,
+          "ties": 0,
+          "label": "Completions"
+        },
+        "attempts": {
+          "n": 267,
+          "actualMean": 27.03,
+          "baseMean": 27.19,
+          "baseMae": 9.13,
+          "baseRmse": 11.63,
+          "baseBias": 0.16,
+          "baseR": 0.5148,
+          "lgbMean": 28.52,
+          "lgbMae": 7.95,
+          "lgbRmse": 10.14,
+          "lgbBias": 1.5,
+          "lgbR": 0.6365,
+          "lgbWins": 144,
+          "baseWins": 122,
+          "ties": 1,
+          "label": "Pass Attempts"
+        },
+        "passing_yards": {
+          "n": 267,
+          "actualMean": 196.48,
+          "baseMean": 192.99,
+          "baseMae": 73.43,
+          "baseRmse": 91.9,
+          "baseBias": -3.48,
+          "baseR": 0.519,
+          "lgbMean": 207.01,
+          "lgbMae": 62.95,
+          "lgbRmse": 79.96,
+          "lgbBias": 10.54,
+          "lgbR": 0.6441,
+          "lgbWins": 157,
+          "baseWins": 110,
+          "ties": 0,
+          "label": "Passing Yards"
+        },
+        "passing_tds": {
+          "n": 267,
+          "actualMean": 1.22,
+          "baseMean": 1.28,
+          "baseMae": 0.96,
+          "baseRmse": 1.23,
+          "baseBias": 0.07,
+          "baseR": 0.3022,
+          "lgbMean": 1.3,
+          "lgbMae": 0.85,
+          "lgbRmse": 1.05,
+          "lgbBias": 0.08,
+          "lgbR": 0.4759,
+          "lgbWins": 145,
+          "baseWins": 118,
+          "ties": 4,
+          "label": "Passing TDs"
+        },
+        "passing_interceptions": {
+          "n": 267,
+          "actualMean": 0.66,
+          "baseMean": 0.56,
+          "baseMae": 0.66,
+          "baseRmse": 0.87,
+          "baseBias": -0.1,
+          "baseR": 0.1174,
+          "lgbMean": 0.64,
+          "lgbMae": 0.67,
+          "lgbRmse": 0.81,
+          "lgbBias": -0.01,
+          "lgbR": 0.1288,
+          "lgbWins": 124,
+          "baseWins": 138,
+          "ties": 5,
+          "label": "Interceptions"
+        },
+        "rushing_yards": {
+          "n": 267,
+          "actualMean": 12.08,
+          "baseMean": 12.11,
+          "baseMae": 11.7,
+          "baseRmse": 16.42,
+          "baseBias": 0.03,
+          "baseR": 0.2409,
+          "lgbMean": 14.06,
+          "lgbMae": 11.64,
+          "lgbRmse": 15.44,
+          "lgbBias": 1.98,
+          "lgbR": 0.2365,
+          "lgbWins": 123,
+          "baseWins": 144,
+          "ties": 0,
+          "label": "Rushing Yards"
+        },
+        "rushing_tds": {
+          "n": 267,
+          "actualMean": 0.14,
+          "baseMean": 0.16,
+          "baseMae": 0.24,
+          "baseRmse": 0.42,
+          "baseBias": 0.01,
+          "baseR": 0.1005,
+          "lgbMean": 0.15,
+          "lgbMae": 0.25,
+          "lgbRmse": 0.36,
+          "lgbBias": 0.01,
+          "lgbR": 0.1436,
+          "lgbWins": 101,
+          "baseWins": 161,
+          "ties": 5,
+          "label": "Rushing TDs"
+        }
+      }
+    },
+    "RB": {
+      "fpts": {
+        "n": 589,
+        "actualMean": 8.57,
+        "baseMean": 8.2,
+        "baseMae": 4.66,
+        "baseRmse": 6.71,
+        "baseBias": -0.37,
+        "baseR": 0.6529,
+        "lgbMean": 8.35,
+        "lgbMae": 4.65,
+        "lgbRmse": 6.51,
+        "lgbBias": -0.22,
+        "lgbR": 0.6732,
+        "lgbWins": 268,
+        "baseWins": 321,
+        "ties": 0
+      },
+      "props": {
+        "carries": {
+          "n": 589,
+          "actualMean": 8.6,
+          "baseMean": 8.3,
+          "baseMae": 3.71,
+          "baseRmse": 5.04,
+          "baseBias": -0.3,
+          "baseR": 0.7518,
+          "lgbMean": 8.33,
+          "lgbMae": 3.47,
+          "lgbRmse": 4.71,
+          "lgbBias": -0.27,
+          "lgbR": 0.7867,
+          "lgbWins": 297,
+          "baseWins": 290,
+          "ties": 2,
+          "label": "Carries"
+        },
+        "rushing_yards": {
+          "n": 589,
+          "actualMean": 35.98,
+          "baseMean": 34.02,
+          "baseMae": 20.39,
+          "baseRmse": 29.09,
+          "baseBias": -1.95,
+          "baseR": 0.6581,
+          "lgbMean": 35.68,
+          "lgbMae": 20.7,
+          "lgbRmse": 28.45,
+          "lgbBias": -0.3,
+          "lgbR": 0.6691,
+          "lgbWins": 269,
+          "baseWins": 320,
+          "ties": 0,
+          "label": "Rushing Yards"
+        },
+        "rushing_tds": {
+          "n": 589,
+          "actualMean": 0.28,
+          "baseMean": 0.3,
+          "baseMae": 0.35,
+          "baseRmse": 0.58,
+          "baseBias": 0.01,
+          "baseR": 0.3524,
+          "lgbMean": 0.27,
+          "lgbMae": 0.35,
+          "lgbRmse": 0.53,
+          "lgbBias": -0.01,
+          "lgbR": 0.4444,
+          "lgbWins": 213,
+          "baseWins": 368,
+          "ties": 8,
+          "label": "Rushing TDs"
+        },
+        "receptions": {
+          "n": 589,
+          "actualMean": 1.59,
+          "baseMean": 1.55,
+          "baseMae": 1.09,
+          "baseRmse": 1.52,
+          "baseBias": -0.04,
+          "baseR": 0.5493,
+          "lgbMean": 1.6,
+          "lgbMae": 1.09,
+          "lgbRmse": 1.43,
+          "lgbBias": 0.01,
+          "lgbR": 0.5964,
+          "lgbWins": 278,
+          "baseWins": 310,
+          "ties": 1,
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 589,
+          "actualMean": 12.6,
+          "baseMean": 11.35,
+          "baseMae": 11.06,
+          "baseRmse": 17.71,
+          "baseBias": -1.25,
+          "baseR": 0.4169,
+          "lgbMean": 11.91,
+          "lgbMae": 11.15,
+          "lgbRmse": 17.09,
+          "lgbBias": -0.69,
+          "lgbR": 0.4602,
+          "lgbWins": 272,
+          "baseWins": 316,
+          "ties": 1,
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 589,
+          "actualMean": 0.07,
+          "baseMean": 0.06,
+          "baseMae": 0.11,
+          "baseRmse": 0.29,
+          "baseBias": -0.01,
+          "baseR": 0.1872,
+          "lgbMean": 0.06,
+          "lgbMae": 0.12,
+          "lgbRmse": 0.28,
+          "lgbBias": -0.01,
+          "lgbR": 0.2038,
+          "lgbWins": 122,
+          "baseWins": 458,
+          "ties": 9,
+          "label": "Receiving TDs"
+        }
+      }
+    },
+    "WR": {
+      "fpts": {
+        "n": 1005,
+        "actualMean": 6.92,
+        "baseMean": 6.55,
+        "baseMae": 4.36,
+        "baseRmse": 6.16,
+        "baseBias": -0.38,
+        "baseR": 0.6019,
+        "lgbMean": 6.8,
+        "lgbMae": 4.35,
+        "lgbRmse": 5.97,
+        "lgbBias": -0.12,
+        "lgbR": 0.6237,
+        "lgbWins": 488,
+        "baseWins": 516,
+        "ties": 1
+      },
+      "props": {
+        "targets": {
+          "n": 1005,
+          "actualMean": 4.05,
+          "baseMean": 3.83,
+          "baseMae": 1.89,
+          "baseRmse": 2.59,
+          "baseBias": -0.21,
+          "baseR": 0.7069,
+          "lgbMean": 3.91,
+          "lgbMae": 1.86,
+          "lgbRmse": 2.52,
+          "lgbBias": -0.14,
+          "lgbR": 0.7252,
+          "lgbWins": 506,
+          "baseWins": 492,
+          "ties": 7,
+          "label": "Targets"
+        },
+        "receptions": {
+          "n": 1005,
+          "actualMean": 2.47,
+          "baseMean": 2.35,
+          "baseMae": 1.33,
+          "baseRmse": 1.86,
+          "baseBias": -0.12,
+          "baseR": 0.679,
+          "lgbMean": 2.45,
+          "lgbMae": 1.34,
+          "lgbRmse": 1.84,
+          "lgbBias": -0.02,
+          "lgbR": 0.6813,
+          "lgbWins": 484,
+          "baseWins": 514,
+          "ties": 7,
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 1005,
+          "actualMean": 33.1,
+          "baseMean": 31.22,
+          "baseMae": 21.33,
+          "baseRmse": 30.39,
+          "baseBias": -1.88,
+          "baseR": 0.598,
+          "lgbMean": 31.78,
+          "lgbMae": 21.14,
+          "lgbRmse": 29.69,
+          "lgbBias": -1.32,
+          "lgbR": 0.6156,
+          "lgbWins": 486,
+          "baseWins": 519,
+          "ties": 0,
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 1005,
+          "actualMean": 0.19,
+          "baseMean": 0.18,
+          "baseMae": 0.28,
+          "baseRmse": 0.46,
+          "baseBias": -0.01,
+          "baseR": 0.1389,
+          "lgbMean": 0.2,
+          "lgbMae": 0.29,
+          "lgbRmse": 0.42,
+          "lgbBias": 0.01,
+          "lgbR": 0.2808,
+          "lgbWins": 375,
+          "baseWins": 610,
+          "ties": 20,
+          "label": "Receiving TDs"
+        }
+      }
+    },
+    "TE": {
+      "fpts": {
+        "n": 560,
+        "actualMean": 5.08,
+        "baseMean": 5.76,
+        "baseMae": 3.69,
+        "baseRmse": 5.04,
+        "baseBias": 0.69,
+        "baseR": 0.5329,
+        "lgbMean": 5.73,
+        "lgbMae": 3.51,
+        "lgbRmse": 4.63,
+        "lgbBias": 0.66,
+        "lgbR": 0.5661,
+        "lgbWins": 268,
+        "baseWins": 292,
+        "ties": 0
+      },
+      "props": {
+        "targets": {
+          "n": 560,
+          "actualMean": 2.88,
+          "baseMean": 3.15,
+          "baseMae": 1.45,
+          "baseRmse": 1.98,
+          "baseBias": 0.27,
+          "baseR": 0.693,
+          "lgbMean": 3.2,
+          "lgbMae": 1.42,
+          "lgbRmse": 1.87,
+          "lgbBias": 0.32,
+          "lgbR": 0.7048,
+          "lgbWins": 274,
+          "baseWins": 280,
+          "ties": 6,
+          "label": "Targets"
+        },
+        "receptions": {
+          "n": 560,
+          "actualMean": 2.01,
+          "baseMean": 2.27,
+          "baseMae": 1.27,
+          "baseRmse": 1.7,
+          "baseBias": 0.27,
+          "baseR": 0.6024,
+          "lgbMean": 2.29,
+          "lgbMae": 1.2,
+          "lgbRmse": 1.56,
+          "lgbBias": 0.29,
+          "lgbR": 0.632,
+          "lgbWins": 293,
+          "baseWins": 263,
+          "ties": 4,
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 560,
+          "actualMean": 21.19,
+          "baseMean": 22.4,
+          "baseMae": 14.7,
+          "baseRmse": 20.77,
+          "baseBias": 1.21,
+          "baseR": 0.559,
+          "lgbMean": 23.93,
+          "lgbMae": 14.76,
+          "lgbRmse": 19.77,
+          "lgbBias": 2.75,
+          "lgbR": 0.5853,
+          "lgbWins": 243,
+          "baseWins": 316,
+          "ties": 1,
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 560,
+          "actualMean": 0.16,
+          "baseMean": 0.21,
+          "baseMae": 0.29,
+          "baseRmse": 0.47,
+          "baseBias": 0.05,
+          "baseR": 0.0926,
+          "lgbMean": 0.17,
+          "lgbMae": 0.27,
+          "lgbRmse": 0.4,
+          "lgbBias": 0.02,
+          "lgbR": 0.1781,
+          "lgbWins": 221,
+          "baseWins": 333,
+          "ties": 6,
+          "label": "Receiving TDs"
+        }
+      }
+    }
+  },
+  "w12_w13_four_model_overall": {
+    "n": 535,
+    "actualMean": 7.51,
+    "lstm": {
+      "meanActual": 7.51,
+      "meanPred": 7.05,
+      "mae": 4.84,
+      "rmse": 7.32,
+      "bias": -0.46,
+      "r": 0.5242
+    },
+    "rnn": {
+      "meanActual": 7.51,
+      "meanPred": 7.2,
+      "mae": 4.85,
+      "rmse": 7.19,
+      "bias": -0.31,
+      "r": 0.5371
+    },
+    "v1Avg": {
+      "meanActual": 7.51,
+      "meanPred": 7.13,
+      "mae": 4.8,
+      "rmse": 7.18,
+      "bias": -0.38,
+      "r": 0.5375
+    },
+    "baseline": {
+      "meanActual": 7.51,
+      "meanPred": 7.75,
+      "mae": 4.54,
+      "rmse": 6.43,
+      "bias": 0.24,
+      "r": 0.6202
+    },
+    "lgbm": {
+      "meanActual": 7.51,
+      "meanPred": 7.89,
+      "mae": 4.38,
+      "rmse": 6.17,
+      "bias": 0.38,
+      "r": 0.6554
+    }
+  },
+  "w12_w13_four_model_by_position": {
+    "QB": {
+      "fpts": {
+        "n": 46,
+        "actualMean": 11.35,
+        "lstm": {
+          "meanActual": 11.35,
+          "meanPred": 12.9,
+          "mae": 8.05,
+          "rmse": 10.18,
+          "bias": 1.55,
+          "r": 0.1216
+        },
+        "rnn": {
+          "meanActual": 11.35,
+          "meanPred": 12.8,
+          "mae": 7.41,
+          "rmse": 9.3,
+          "bias": 1.45,
+          "r": 0.0639
+        },
+        "v1Avg": {
+          "meanActual": 11.35,
+          "meanPred": 12.85,
+          "mae": 7.53,
+          "rmse": 9.44,
+          "bias": 1.5,
+          "r": 0.1025
+        },
+        "baseline": {
+          "meanActual": 11.35,
+          "meanPred": 13.79,
+          "mae": 6.69,
+          "rmse": 7.87,
+          "bias": 2.43,
+          "r": 0.2958
+        },
+        "lgbm": {
+          "meanActual": 11.35,
+          "meanPred": 13.88,
+          "mae": 5.78,
+          "rmse": 6.96,
+          "bias": 2.53,
+          "r": 0.4994
+        }
+      },
+      "props": {
+        "completions": {
+          "n": 46,
+          "actualMean": 18.15,
+          "lstm": {
+            "meanActual": 18.15,
+            "meanPred": 20.29,
+            "mae": 7.52,
+            "rmse": 10.0,
+            "bias": 2.13,
+            "r": 0.0797
+          },
+          "rnn": {
+            "meanActual": 18.15,
+            "meanPred": 19.43,
+            "mae": 6.17,
+            "rmse": 8.79,
+            "bias": 1.28,
+            "r": 0.1357
+          },
+          "v1Avg": {
+            "meanActual": 18.15,
+            "meanPred": 19.86,
+            "mae": 6.67,
+            "rmse": 9.19,
+            "bias": 1.71,
+            "r": 0.11
+          },
+          "baseline": {
+            "meanActual": 18.15,
+            "meanPred": 19.76,
+            "mae": 5.55,
+            "rmse": 7.15,
+            "bias": 1.61,
+            "r": 0.4139
+          },
+          "lgbm": {
+            "meanActual": 18.15,
+            "meanPred": 20.46,
+            "mae": 6.04,
+            "rmse": 7.7,
+            "bias": 2.31,
+            "r": 0.2444
+          },
+          "label": "Completions"
+        },
+        "attempts": {
+          "n": 46,
+          "actualMean": 28.63,
+          "lstm": {
+            "meanActual": 28.63,
+            "meanPred": 32.13,
+            "mae": 10.88,
+            "rmse": 14.1,
+            "bias": 3.5,
+            "r": 0.1571
+          },
+          "rnn": {
+            "meanActual": 28.63,
+            "meanPred": 30.49,
+            "mae": 9.11,
+            "rmse": 12.53,
+            "bias": 1.86,
+            "r": 0.2347
+          },
+          "v1Avg": {
+            "meanActual": 28.63,
+            "meanPred": 31.31,
+            "mae": 9.94,
+            "rmse": 13.14,
+            "bias": 2.68,
+            "r": 0.1984
+          },
+          "baseline": {
+            "meanActual": 28.63,
+            "meanPred": 30.67,
+            "mae": 8.17,
+            "rmse": 10.08,
+            "bias": 2.04,
+            "r": 0.4845
+          },
+          "lgbm": {
+            "meanActual": 28.63,
+            "meanPred": 30.96,
+            "mae": 8.79,
+            "rmse": 10.78,
+            "bias": 2.33,
+            "r": 0.3586
+          },
+          "label": "Pass Attempts"
+        },
+        "passing_yards": {
+          "n": 46,
+          "actualMean": 217.48,
+          "lstm": {
+            "meanActual": 217.48,
+            "meanPred": 228.62,
+            "mae": 95.89,
+            "rmse": 122.35,
+            "bias": 11.14,
+            "r": 0.0912
+          },
+          "rnn": {
+            "meanActual": 217.48,
+            "meanPred": 216.79,
+            "mae": 85.62,
+            "rmse": 111.17,
+            "bias": -0.69,
+            "r": 0.1294
+          },
+          "v1Avg": {
+            "meanActual": 217.48,
+            "meanPred": 222.71,
+            "mae": 87.65,
+            "rmse": 114.17,
+            "bias": 5.23,
+            "r": 0.1136
+          },
+          "baseline": {
+            "meanActual": 217.48,
+            "meanPred": 228.13,
+            "mae": 68.8,
+            "rmse": 87.54,
+            "bias": 10.65,
+            "r": 0.4112
+          },
+          "lgbm": {
+            "meanActual": 217.48,
+            "meanPred": 227.83,
+            "mae": 69.43,
+            "rmse": 86.55,
+            "bias": 10.35,
+            "r": 0.4094
+          },
+          "label": "Passing Yards"
+        },
+        "passing_tds": {
+          "n": 46,
+          "actualMean": 1.07,
+          "lstm": {
+            "meanActual": 1.07,
+            "meanPred": 1.37,
+            "mae": 1.06,
+            "rmse": 1.48,
+            "bias": 0.3,
+            "r": 0.1406
+          },
+          "rnn": {
+            "meanActual": 1.07,
+            "meanPred": 1.38,
+            "mae": 1.03,
+            "rmse": 1.34,
+            "bias": 0.32,
+            "r": 0.0207
+          },
+          "v1Avg": {
+            "meanActual": 1.07,
+            "meanPred": 1.38,
+            "mae": 1.0,
+            "rmse": 1.36,
+            "bias": 0.31,
+            "r": 0.0966
+          },
+          "baseline": {
+            "meanActual": 1.07,
+            "meanPred": 1.52,
+            "mae": 1.01,
+            "rmse": 1.23,
+            "bias": 0.45,
+            "r": 0.1313
+          },
+          "lgbm": {
+            "meanActual": 1.07,
+            "meanPred": 1.52,
+            "mae": 0.9,
+            "rmse": 1.06,
+            "bias": 0.46,
+            "r": 0.3356
+          },
+          "label": "Passing TDs"
+        },
+        "passing_interceptions": {
+          "n": 46,
+          "actualMean": 0.8,
+          "lstm": {
+            "meanActual": 0.8,
+            "meanPred": 0.86,
+            "mae": 0.85,
+            "rmse": 1.07,
+            "bias": 0.06,
+            "r": 0.1359
+          },
+          "rnn": {
+            "meanActual": 0.8,
+            "meanPred": 0.7,
+            "mae": 0.82,
+            "rmse": 1.03,
+            "bias": -0.11,
+            "r": 0.0912
+          },
+          "v1Avg": {
+            "meanActual": 0.8,
+            "meanPred": 0.78,
+            "mae": 0.83,
+            "rmse": 1.01,
+            "bias": -0.03,
+            "r": 0.1256
+          },
+          "baseline": {
+            "meanActual": 0.8,
+            "meanPred": 0.71,
+            "mae": 0.79,
+            "rmse": 0.94,
+            "bias": -0.1,
+            "r": 0.1123
+          },
+          "lgbm": {
+            "meanActual": 0.8,
+            "meanPred": 0.66,
+            "mae": 0.78,
+            "rmse": 0.91,
+            "bias": -0.15,
+            "r": 0.0092
+          },
+          "label": "Interceptions"
+        }
+      }
+    },
+    "RB": {
+      "fpts": {
+        "n": 140,
+        "actualMean": 8.92,
+        "lstm": {
+          "meanActual": 8.92,
+          "meanPred": 7.8,
+          "mae": 5.03,
+          "rmse": 7.91,
+          "bias": -1.11,
+          "r": 0.5991
+        },
+        "rnn": {
+          "meanActual": 8.92,
+          "meanPred": 8.14,
+          "mae": 5.13,
+          "rmse": 7.76,
+          "bias": -0.77,
+          "r": 0.6168
+        },
+        "v1Avg": {
+          "meanActual": 8.92,
+          "meanPred": 7.97,
+          "mae": 5.04,
+          "rmse": 7.78,
+          "bias": -0.94,
+          "r": 0.6126
+        },
+        "baseline": {
+          "meanActual": 8.92,
+          "meanPred": 8.95,
+          "mae": 4.62,
+          "rmse": 6.99,
+          "bias": 0.03,
+          "r": 0.6864
+        },
+        "lgbm": {
+          "meanActual": 8.92,
+          "meanPred": 8.87,
+          "mae": 4.6,
+          "rmse": 7.02,
+          "bias": -0.05,
+          "r": 0.6974
+        }
+      },
+      "props": {
+        "carries": {
+          "n": 140,
+          "actualMean": 9.06,
+          "lstm": {
+            "meanActual": 9.06,
+            "meanPred": 8.28,
+            "mae": 4.01,
+            "rmse": 5.79,
+            "bias": -0.77,
+            "r": 0.7252
+          },
+          "rnn": {
+            "meanActual": 9.06,
+            "meanPred": 8.33,
+            "mae": 3.98,
+            "rmse": 5.84,
+            "bias": -0.72,
+            "r": 0.7224
+          },
+          "v1Avg": {
+            "meanActual": 9.06,
+            "meanPred": 8.31,
+            "mae": 3.95,
+            "rmse": 5.75,
+            "bias": -0.75,
+            "r": 0.7292
+          },
+          "baseline": {
+            "meanActual": 9.06,
+            "meanPred": 8.86,
+            "mae": 3.77,
+            "rmse": 5.21,
+            "bias": -0.2,
+            "r": 0.7746
+          },
+          "lgbm": {
+            "meanActual": 9.06,
+            "meanPred": 8.99,
+            "mae": 3.47,
+            "rmse": 4.82,
+            "bias": -0.07,
+            "r": 0.8181
+          },
+          "label": "Carries"
+        },
+        "rushing_yards": {
+          "n": 140,
+          "actualMean": 37.96,
+          "lstm": {
+            "meanActual": 37.96,
+            "meanPred": 33.01,
+            "mae": 23.8,
+            "rmse": 36.23,
+            "bias": -4.95,
+            "r": 0.5704
+          },
+          "rnn": {
+            "meanActual": 37.96,
+            "meanPred": 33.91,
+            "mae": 24.14,
+            "rmse": 36.6,
+            "bias": -4.05,
+            "r": 0.5717
+          },
+          "v1Avg": {
+            "meanActual": 37.96,
+            "meanPred": 33.46,
+            "mae": 23.8,
+            "rmse": 36.07,
+            "bias": -4.5,
+            "r": 0.5777
+          },
+          "baseline": {
+            "meanActual": 37.96,
+            "meanPred": 36.56,
+            "mae": 22.21,
+            "rmse": 32.73,
+            "bias": -1.4,
+            "r": 0.6521
+          },
+          "lgbm": {
+            "meanActual": 37.96,
+            "meanPred": 38.29,
+            "mae": 22.59,
+            "rmse": 32.42,
+            "bias": 0.33,
+            "r": 0.6629
+          },
+          "label": "Rushing Yards"
+        },
+        "rushing_tds": {
+          "n": 140,
+          "actualMean": 0.31,
+          "lstm": {
+            "meanActual": 0.31,
+            "meanPred": 0.28,
+            "mae": 0.37,
+            "rmse": 0.69,
+            "bias": -0.03,
+            "r": 0.3022
+          },
+          "rnn": {
+            "meanActual": 0.31,
+            "meanPred": 0.3,
+            "mae": 0.38,
+            "rmse": 0.69,
+            "bias": -0.01,
+            "r": 0.3167
+          },
+          "v1Avg": {
+            "meanActual": 0.31,
+            "meanPred": 0.29,
+            "mae": 0.37,
+            "rmse": 0.68,
+            "bias": -0.02,
+            "r": 0.3147
+          },
+          "baseline": {
+            "meanActual": 0.31,
+            "meanPred": 0.32,
+            "mae": 0.38,
+            "rmse": 0.66,
+            "bias": 0.02,
+            "r": 0.3516
+          },
+          "lgbm": {
+            "meanActual": 0.31,
+            "meanPred": 0.29,
+            "mae": 0.39,
+            "rmse": 0.62,
+            "bias": -0.01,
+            "r": 0.4473
+          },
+          "label": "Rushing TDs"
+        },
+        "receptions": {
+          "n": 140,
+          "actualMean": 1.59,
+          "lstm": {
+            "meanActual": 1.59,
+            "meanPred": 1.44,
+            "mae": 1.1,
+            "rmse": 1.63,
+            "bias": -0.15,
+            "r": 0.5025
+          },
+          "rnn": {
+            "meanActual": 1.59,
+            "meanPred": 1.5,
+            "mae": 1.1,
+            "rmse": 1.67,
+            "bias": -0.09,
+            "r": 0.4934
+          },
+          "v1Avg": {
+            "meanActual": 1.59,
+            "meanPred": 1.47,
+            "mae": 1.08,
+            "rmse": 1.63,
+            "bias": -0.12,
+            "r": 0.5065
+          },
+          "baseline": {
+            "meanActual": 1.59,
+            "meanPred": 1.65,
+            "mae": 1.04,
+            "rmse": 1.45,
+            "bias": 0.06,
+            "r": 0.5719
+          },
+          "lgbm": {
+            "meanActual": 1.59,
+            "meanPred": 1.66,
+            "mae": 1.03,
+            "rmse": 1.39,
+            "bias": 0.07,
+            "r": 0.604
+          },
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 140,
+          "actualMean": 12.99,
+          "lstm": {
+            "meanActual": 12.99,
+            "meanPred": 10.31,
+            "mae": 10.33,
+            "rmse": 16.02,
+            "bias": -2.67,
+            "r": 0.487
+          },
+          "rnn": {
+            "meanActual": 12.99,
+            "meanPred": 10.56,
+            "mae": 10.59,
+            "rmse": 16.78,
+            "bias": -2.42,
+            "r": 0.4542
+          },
+          "v1Avg": {
+            "meanActual": 12.99,
+            "meanPred": 10.44,
+            "mae": 10.38,
+            "rmse": 16.18,
+            "bias": -2.55,
+            "r": 0.4806
+          },
+          "baseline": {
+            "meanActual": 12.99,
+            "meanPred": 12.96,
+            "mae": 10.74,
+            "rmse": 15.81,
+            "bias": -0.02,
+            "r": 0.4849
+          },
+          "lgbm": {
+            "meanActual": 12.99,
+            "meanPred": 12.61,
+            "mae": 10.26,
+            "rmse": 14.99,
+            "bias": -0.37,
+            "r": 0.5582
+          },
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 140,
+          "actualMean": 0.06,
+          "lstm": {
+            "meanActual": 0.06,
+            "meanPred": 0.06,
+            "mae": 0.1,
+            "rmse": 0.24,
+            "bias": -0.01,
+            "r": 0.2512
+          },
+          "rnn": {
+            "meanActual": 0.06,
+            "meanPred": 0.06,
+            "mae": 0.11,
+            "rmse": 0.24,
+            "bias": 0.0,
+            "r": 0.2377
+          },
+          "v1Avg": {
+            "meanActual": 0.06,
+            "meanPred": 0.06,
+            "mae": 0.1,
+            "rmse": 0.24,
+            "bias": -0.0,
+            "r": 0.2569
+          },
+          "baseline": {
+            "meanActual": 0.06,
+            "meanPred": 0.07,
+            "mae": 0.1,
+            "rmse": 0.24,
+            "bias": 0.0,
+            "r": 0.3502
+          },
+          "lgbm": {
+            "meanActual": 0.06,
+            "meanPred": 0.06,
+            "mae": 0.11,
+            "rmse": 0.23,
+            "bias": -0.0,
+            "r": 0.2929
+          },
+          "label": "Receiving TDs"
+        }
+      }
+    },
+    "WR": {
+      "fpts": {
+        "n": 222,
+        "actualMean": 7.47,
+        "lstm": {
+          "meanActual": 7.47,
+          "meanPred": 6.49,
+          "mae": 4.89,
+          "rmse": 7.31,
+          "bias": -0.98,
+          "r": 0.5084
+        },
+        "rnn": {
+          "meanActual": 7.47,
+          "meanPred": 6.69,
+          "mae": 4.98,
+          "rmse": 7.32,
+          "bias": -0.78,
+          "r": 0.5035
+        },
+        "v1Avg": {
+          "meanActual": 7.47,
+          "meanPred": 6.59,
+          "mae": 4.92,
+          "rmse": 7.28,
+          "bias": -0.88,
+          "r": 0.5099
+        },
+        "baseline": {
+          "meanActual": 7.47,
+          "meanPred": 6.98,
+          "mae": 4.66,
+          "rmse": 6.63,
+          "bias": -0.49,
+          "r": 0.5817
+        },
+        "lgbm": {
+          "meanActual": 7.47,
+          "meanPred": 7.19,
+          "mae": 4.56,
+          "rmse": 6.39,
+          "bias": -0.28,
+          "r": 0.6201
+        }
+      },
+      "props": {
+        "targets": {
+          "n": 222,
+          "actualMean": 4.14,
+          "lstm": {
+            "meanActual": 4.14,
+            "meanPred": 4.08,
+            "mae": 1.99,
+            "rmse": 2.71,
+            "bias": -0.07,
+            "r": 0.6977
+          },
+          "rnn": {
+            "meanActual": 4.14,
+            "meanPred": 4.13,
+            "mae": 1.98,
+            "rmse": 2.69,
+            "bias": -0.01,
+            "r": 0.7018
+          },
+          "v1Avg": {
+            "meanActual": 4.14,
+            "meanPred": 4.11,
+            "mae": 1.97,
+            "rmse": 2.66,
+            "bias": -0.04,
+            "r": 0.7064
+          },
+          "baseline": {
+            "meanActual": 4.14,
+            "meanPred": 4.09,
+            "mae": 1.88,
+            "rmse": 2.53,
+            "bias": -0.05,
+            "r": 0.7127
+          },
+          "lgbm": {
+            "meanActual": 4.14,
+            "meanPred": 4.17,
+            "mae": 1.83,
+            "rmse": 2.47,
+            "bias": 0.02,
+            "r": 0.731
+          },
+          "label": "Targets"
+        },
+        "receptions": {
+          "n": 222,
+          "actualMean": 2.57,
+          "lstm": {
+            "meanActual": 2.57,
+            "meanPred": 2.44,
+            "mae": 1.46,
+            "rmse": 2.07,
+            "bias": -0.13,
+            "r": 0.6109
+          },
+          "rnn": {
+            "meanActual": 2.57,
+            "meanPred": 2.49,
+            "mae": 1.44,
+            "rmse": 2.01,
+            "bias": -0.08,
+            "r": 0.6328
+          },
+          "v1Avg": {
+            "meanActual": 2.57,
+            "meanPred": 2.47,
+            "mae": 1.44,
+            "rmse": 2.02,
+            "bias": -0.11,
+            "r": 0.6276
+          },
+          "baseline": {
+            "meanActual": 2.57,
+            "meanPred": 2.47,
+            "mae": 1.35,
+            "rmse": 1.87,
+            "bias": -0.1,
+            "r": 0.6656
+          },
+          "lgbm": {
+            "meanActual": 2.57,
+            "meanPred": 2.57,
+            "mae": 1.38,
+            "rmse": 1.87,
+            "bias": 0.0,
+            "r": 0.6621
+          },
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 222,
+          "actualMean": 37.32,
+          "lstm": {
+            "meanActual": 37.32,
+            "meanPred": 29.78,
+            "mae": 24.8,
+            "rmse": 37.62,
+            "bias": -7.55,
+            "r": 0.5145
+          },
+          "rnn": {
+            "meanActual": 37.32,
+            "meanPred": 30.91,
+            "mae": 25.62,
+            "rmse": 38.49,
+            "bias": -6.41,
+            "r": 0.4842
+          },
+          "v1Avg": {
+            "meanActual": 37.32,
+            "meanPred": 30.34,
+            "mae": 25.13,
+            "rmse": 37.81,
+            "bias": -6.98,
+            "r": 0.5049
+          },
+          "baseline": {
+            "meanActual": 37.32,
+            "meanPred": 33.25,
+            "mae": 22.96,
+            "rmse": 33.84,
+            "bias": -4.08,
+            "r": 0.6081
+          },
+          "lgbm": {
+            "meanActual": 37.32,
+            "meanPred": 33.81,
+            "mae": 22.84,
+            "rmse": 33.22,
+            "bias": -3.52,
+            "r": 0.6384
+          },
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 222,
+          "actualMean": 0.19,
+          "lstm": {
+            "meanActual": 0.19,
+            "meanPred": 0.18,
+            "mae": 0.29,
+            "rmse": 0.49,
+            "bias": -0.02,
+            "r": 0.0917
+          },
+          "rnn": {
+            "meanActual": 0.19,
+            "meanPred": 0.18,
+            "mae": 0.31,
+            "rmse": 0.51,
+            "bias": -0.01,
+            "r": 0.0185
+          },
+          "v1Avg": {
+            "meanActual": 0.19,
+            "meanPred": 0.18,
+            "mae": 0.3,
+            "rmse": 0.5,
+            "bias": -0.01,
+            "r": 0.0559
+          },
+          "baseline": {
+            "meanActual": 0.19,
+            "meanPred": 0.2,
+            "mae": 0.31,
+            "rmse": 0.47,
+            "bias": 0.0,
+            "r": 0.0877
+          },
+          "lgbm": {
+            "meanActual": 0.19,
+            "meanPred": 0.21,
+            "mae": 0.3,
+            "rmse": 0.42,
+            "bias": 0.01,
+            "r": 0.2517
+          },
+          "label": "Receiving TDs"
+        }
+      }
+    },
+    "TE": {
+      "fpts": {
+        "n": 127,
+        "actualMean": 4.64,
+        "lstm": {
+          "meanActual": 4.64,
+          "meanPred": 5.08,
+          "mae": 3.36,
+          "rmse": 5.08,
+          "bias": 0.44,
+          "r": 0.4726
+        },
+        "rnn": {
+          "meanActual": 4.64,
+          "meanPred": 5.04,
+          "mae": 3.38,
+          "rmse": 5.14,
+          "bias": 0.39,
+          "r": 0.4597
+        },
+        "v1Avg": {
+          "meanActual": 4.64,
+          "meanPred": 5.06,
+          "mae": 3.33,
+          "rmse": 5.06,
+          "bias": 0.42,
+          "r": 0.4714
+        },
+        "baseline": {
+          "meanActual": 4.64,
+          "meanPred": 5.6,
+          "mae": 3.46,
+          "rmse": 4.6,
+          "bias": 0.95,
+          "r": 0.5476
+        },
+        "lgbm": {
+          "meanActual": 4.64,
+          "meanPred": 5.87,
+          "mae": 3.32,
+          "rmse": 4.12,
+          "bias": 1.23,
+          "r": 0.6351
+        }
+      },
+      "props": {
+        "targets": {
+          "n": 127,
+          "actualMean": 2.76,
+          "lstm": {
+            "meanActual": 2.76,
+            "meanPred": 2.99,
+            "mae": 1.53,
+            "rmse": 2.25,
+            "bias": 0.23,
+            "r": 0.577
+          },
+          "rnn": {
+            "meanActual": 2.76,
+            "meanPred": 2.92,
+            "mae": 1.5,
+            "rmse": 2.25,
+            "bias": 0.17,
+            "r": 0.5754
+          },
+          "v1Avg": {
+            "meanActual": 2.76,
+            "meanPred": 2.95,
+            "mae": 1.5,
+            "rmse": 2.23,
+            "bias": 0.2,
+            "r": 0.5812
+          },
+          "baseline": {
+            "meanActual": 2.76,
+            "meanPred": 3.18,
+            "mae": 1.37,
+            "rmse": 1.87,
+            "bias": 0.43,
+            "r": 0.6937
+          },
+          "lgbm": {
+            "meanActual": 2.76,
+            "meanPred": 3.33,
+            "mae": 1.45,
+            "rmse": 1.86,
+            "bias": 0.57,
+            "r": 0.6925
+          },
+          "label": "Targets"
+        },
+        "receptions": {
+          "n": 127,
+          "actualMean": 1.83,
+          "lstm": {
+            "meanActual": 1.83,
+            "meanPred": 2.09,
+            "mae": 1.28,
+            "rmse": 1.92,
+            "bias": 0.27,
+            "r": 0.4525
+          },
+          "rnn": {
+            "meanActual": 1.83,
+            "meanPred": 2.06,
+            "mae": 1.3,
+            "rmse": 1.88,
+            "bias": 0.23,
+            "r": 0.4594
+          },
+          "v1Avg": {
+            "meanActual": 1.83,
+            "meanPred": 2.08,
+            "mae": 1.27,
+            "rmse": 1.88,
+            "bias": 0.25,
+            "r": 0.4604
+          },
+          "baseline": {
+            "meanActual": 1.83,
+            "meanPred": 2.25,
+            "mae": 1.2,
+            "rmse": 1.59,
+            "bias": 0.42,
+            "r": 0.5882
+          },
+          "lgbm": {
+            "meanActual": 1.83,
+            "meanPred": 2.4,
+            "mae": 1.19,
+            "rmse": 1.5,
+            "bias": 0.57,
+            "r": 0.6318
+          },
+          "label": "Receptions"
+        },
+        "receiving_yards": {
+          "n": 127,
+          "actualMean": 19.66,
+          "lstm": {
+            "meanActual": 19.66,
+            "meanPred": 20.34,
+            "mae": 13.92,
+            "rmse": 20.42,
+            "bias": 0.67,
+            "r": 0.5027
+          },
+          "rnn": {
+            "meanActual": 19.66,
+            "meanPred": 21.04,
+            "mae": 14.88,
+            "rmse": 21.71,
+            "bias": 1.37,
+            "r": 0.4653
+          },
+          "v1Avg": {
+            "meanActual": 19.66,
+            "meanPred": 20.69,
+            "mae": 14.29,
+            "rmse": 20.75,
+            "bias": 1.02,
+            "r": 0.4919
+          },
+          "baseline": {
+            "meanActual": 19.66,
+            "meanPred": 22.75,
+            "mae": 13.98,
+            "rmse": 18.29,
+            "bias": 3.09,
+            "r": 0.6023
+          },
+          "lgbm": {
+            "meanActual": 19.66,
+            "meanPred": 24.34,
+            "mae": 13.78,
+            "rmse": 17.18,
+            "bias": 4.67,
+            "r": 0.6406
+          },
+          "label": "Receiving Yards"
+        },
+        "receiving_tds": {
+          "n": 127,
+          "actualMean": 0.14,
+          "lstm": {
+            "meanActual": 0.14,
+            "meanPred": 0.16,
+            "mae": 0.23,
+            "rmse": 0.4,
+            "bias": 0.02,
+            "r": 0.1536
+          },
+          "rnn": {
+            "meanActual": 0.14,
+            "meanPred": 0.15,
+            "mae": 0.22,
+            "rmse": 0.4,
+            "bias": 0.0,
+            "r": 0.134
+          },
+          "v1Avg": {
+            "meanActual": 0.14,
+            "meanPred": 0.15,
+            "mae": 0.23,
+            "rmse": 0.39,
+            "bias": 0.01,
+            "r": 0.1477
+          },
+          "baseline": {
+            "meanActual": 0.14,
+            "meanPred": 0.18,
+            "mae": 0.26,
+            "rmse": 0.39,
+            "bias": 0.04,
+            "r": 0.0944
+          },
+          "lgbm": {
+            "meanActual": 0.14,
+            "meanPred": 0.17,
+            "mae": 0.25,
+            "rmse": 0.33,
+            "bias": 0.03,
+            "r": 0.3087
+          },
+          "label": "Receiving TDs"
+        }
+      }
+    }
+  },
+  "w12_w13_qb_full_with_rushing": {
+    "n": 46,
+    "actualMean": 13.97,
+    "baseMean": 15.9,
+    "baseMae": 6.35,
+    "baseRmse": 7.6,
+    "baseBias": 1.93,
+    "baseR": 0.334,
+    "lgbMean": 16.19,
+    "lgbMae": 5.57,
+    "lgbRmse": 6.78,
+    "lgbBias": 2.22,
+    "lgbR": 0.5198,
+    "lgbWins": 28,
+    "baseWins": 18,
+    "ties": 0
+  },
+  "w12_w13_extra_returning_players": {
+    "n": 101,
+    "players": [
+      {
+        "week": 12,
+        "Name": "Josh Johnson",
+        "Position": "QB",
+        "Team": "ARI",
+        "fpts_full_actual": 0.8400000000000005,
+        "fpts_full_lgb": 14.162799999999997
+      },
+      {
+        "week": 12,
+        "Name": "Evan Hull",
+        "Position": "RB",
+        "Team": "ARI",
+        "fpts_full_actual": 0.3,
+        "fpts_full_lgb": 2.8200000000000003
+      },
+      {
+        "week": 12,
+        "Name": "Harrison Wallace III",
+        "Position": "WR",
+        "Team": "ARI",
+        "fpts_full_actual": 5.9,
+        "fpts_full_lgb": 7.036
+      },
+      {
+        "week": 12,
+        "Name": "Beaux Collins",
+        "Position": "WR",
+        "Team": "ATL",
+        "fpts_full_actual": 1.6,
+        "fpts_full_lgb": 2.912
+      },
+      {
+        "week": 12,
+        "Name": "Tyrell Shavers",
+        "Position": "WR",
+        "Team": "BUF",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.7139999999999995
+      },
+      {
+        "week": 12,
+        "Name": "Xavier Legette",
+        "Position": "WR",
+        "Team": "CAR",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.1979999999999995
+      },
+      {
+        "week": 12,
+        "Name": "Stephen Carlson",
+        "Position": "TE",
+        "Team": "CHI",
+        "fpts_full_actual": 5.0,
+        "fpts_full_lgb": 1.697
+      },
+      {
+        "week": 12,
+        "Name": "Jack Endries",
+        "Position": "TE",
+        "Team": "CIN",
+        "fpts_full_actual": 7.5,
+        "fpts_full_lgb": 4.021
+      },
+      {
+        "week": 12,
+        "Name": "Colbie Young",
+        "Position": "WR",
+        "Team": "CIN",
+        "fpts_full_actual": 7.1,
+        "fpts_full_lgb": 2.879
+      },
+      {
+        "week": 12,
+        "Name": "Andrei Iosivas",
+        "Position": "WR",
+        "Team": "CIN",
+        "fpts_full_actual": 7.1,
+        "fpts_full_lgb": 3.263
+      },
+      {
+        "week": 12,
+        "Name": "Shedeur Sanders",
+        "Position": "QB",
+        "Team": "CLE",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 8.5546
+      },
+      {
+        "week": 12,
+        "Name": "Camden Brown",
+        "Position": "WR",
+        "Team": "DAL",
+        "fpts_full_actual": 2.9,
+        "fpts_full_lgb": 1.7610000000000001
+      },
+      {
+        "week": 12,
+        "Name": "Tyler Conklin",
+        "Position": "TE",
+        "Team": "DET",
+        "fpts_full_actual": 1.9,
+        "fpts_full_lgb": 2.7070000000000003
+      },
+      {
+        "week": 12,
+        "Name": "Marlin Klein",
+        "Position": "TE",
+        "Team": "HOU",
+        "fpts_full_actual": 3.9,
+        "fpts_full_lgb": 4.2330000000000005
+      },
+      {
+        "week": 12,
+        "Name": "Tank Dell",
+        "Position": "WR",
+        "Team": "HOU",
+        "fpts_full_actual": 10.4,
+        "fpts_full_lgb": 7.752
+      },
+      {
+        "week": 12,
+        "Name": "Anthony Richardson Sr.",
+        "Position": "QB",
+        "Team": "IND",
+        "fpts_full_actual": 17.22,
+        "fpts_full_lgb": 12.5014
+      },
+      {
+        "week": 12,
+        "Name": "DJ Giddens",
+        "Position": "RB",
+        "Team": "IND",
+        "fpts_full_actual": 0.2,
+        "fpts_full_lgb": 3.1950000000000003
+      },
+      {
+        "week": 12,
+        "Name": "Nick Westbrook-Ikhine",
+        "Position": "WR",
+        "Team": "IND",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.7849999999999997
+      },
+      {
+        "week": 12,
+        "Name": "Quez Watkins",
+        "Position": "WR",
+        "Team": "IND",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.804
+      },
+      {
+        "week": 12,
+        "Name": "Tanner Koziol",
+        "Position": "TE",
+        "Team": "JAX",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.137
+      },
+      {
+        "week": 12,
+        "Name": "Jaydn Ott",
+        "Position": "RB",
+        "Team": "KC",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.139
+      },
+      {
+        "week": 12,
+        "Name": "Ronnie Rivers",
+        "Position": "RB",
+        "Team": "LA",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.1770000000000005
+      },
+      {
+        "week": 12,
+        "Name": "Xavier Smith",
+        "Position": "WR",
+        "Team": "LA",
+        "fpts_full_actual": 1.4,
+        "fpts_full_lgb": 3.832
+      },
+      {
+        "week": 12,
+        "Name": "DJ Uiagalelei",
+        "Position": "QB",
+        "Team": "LAC",
+        "fpts_full_actual": 7.7,
+        "fpts_full_lgb": 10.0768
+      },
+      {
+        "week": 12,
+        "Name": "David Njoku",
+        "Position": "TE",
+        "Team": "LAC",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.271
+      },
+      {
+        "week": 12,
+        "Name": "KeAndre Lambert-Smith",
+        "Position": "WR",
+        "Team": "LAC",
+        "fpts_full_actual": 3.4,
+        "fpts_full_lgb": 4.492
+      },
+      {
+        "week": 12,
+        "Name": "Fernando Mendoza",
+        "Position": "QB",
+        "Team": "LV",
+        "fpts_full_actual": 11.96,
+        "fpts_full_lgb": 11.878799999999998
+      },
+      {
+        "week": 12,
+        "Name": "Kyle McCord",
+        "Position": "QB",
+        "Team": "MIA",
+        "fpts_full_actual": 9.82,
+        "fpts_full_lgb": 13.2786
+      },
+      {
+        "week": 12,
+        "Name": "Ben Yurosek",
+        "Position": "TE",
+        "Team": "MIN",
+        "fpts_full_actual": 2.2,
+        "fpts_full_lgb": 2.624
+      },
+      {
+        "week": 12,
+        "Name": "Tommy DeVito",
+        "Position": "QB",
+        "Team": "NE",
+        "fpts_full_actual": 14.719999999999999,
+        "fpts_full_lgb": 9.2276
+      },
+      {
+        "week": 12,
+        "Name": "Lan Larison",
+        "Position": "RB",
+        "Team": "NE",
+        "fpts_full_actual": 0.4,
+        "fpts_full_lgb": 3.1069999999999998
+      },
+      {
+        "week": 12,
+        "Name": "Spencer Rattler",
+        "Position": "QB",
+        "Team": "NO",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 6.797600000000001
+      },
+      {
+        "week": 12,
+        "Name": "Audric Estime",
+        "Position": "RB",
+        "Team": "NO",
+        "fpts_full_actual": 2.1,
+        "fpts_full_lgb": 6.2170000000000005
+      },
+      {
+        "week": 12,
+        "Name": "Jordyn Tyson",
+        "Position": "WR",
+        "Team": "NO",
+        "fpts_full_actual": 6.8,
+        "fpts_full_lgb": 8.913
+      },
+      {
+        "week": 12,
+        "Name": "Thomas Fidone II",
+        "Position": "TE",
+        "Team": "NYG",
+        "fpts_full_actual": 1.8,
+        "fpts_full_lgb": 2.1029999999999998
+      },
+      {
+        "week": 12,
+        "Name": "Jalin Hyatt",
+        "Position": "WR",
+        "Team": "NYG",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 2.169
+      },
+      {
+        "week": 12,
+        "Name": "Xavier Gipson",
+        "Position": "WR",
+        "Team": "NYG",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.24
+      },
+      {
+        "week": 12,
+        "Name": "Tim Patrick",
+        "Position": "WR",
+        "Team": "NYJ",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.335
+      },
+      {
+        "week": 12,
+        "Name": "Joe Milton III",
+        "Position": "QB",
+        "Team": "PHI",
+        "fpts_full_actual": 30.740000000000002,
+        "fpts_full_lgb": 13.236400000000001
+      },
+      {
+        "week": 12,
+        "Name": "Zach Ertz",
+        "Position": "TE",
+        "Team": "PHI",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 6.839
+      },
+      {
+        "week": 12,
+        "Name": "Elijah Moore",
+        "Position": "WR",
+        "Team": "PHI",
+        "fpts_full_actual": 8.7,
+        "fpts_full_lgb": 3.44
+      },
+      {
+        "week": 12,
+        "Name": "Mason Rudolph",
+        "Position": "QB",
+        "Team": "PIT",
+        "fpts_full_actual": 9.68,
+        "fpts_full_lgb": 10.190000000000001
+      },
+      {
+        "week": 12,
+        "Name": "Michael Pittman Jr.",
+        "Position": "WR",
+        "Team": "PIT",
+        "fpts_full_actual": 1.7,
+        "fpts_full_lgb": 5.499
+      },
+      {
+        "week": 12,
+        "Name": "Zach Charbonnet",
+        "Position": "RB",
+        "Team": "SEA",
+        "fpts_full_actual": 10.0,
+        "fpts_full_lgb": 11.533
+      },
+      {
+        "week": 12,
+        "Name": "Irv Charles",
+        "Position": "WR",
+        "Team": "SEA",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.091
+      },
+      {
+        "week": 12,
+        "Name": "Mac Jones",
+        "Position": "QB",
+        "Team": "SF",
+        "fpts_full_actual": 16.8,
+        "fpts_full_lgb": 5.882599999999999
+      },
+      {
+        "week": 12,
+        "Name": "Nicholas Singleton",
+        "Position": "RB",
+        "Team": "TEN",
+        "fpts_full_actual": 0.3,
+        "fpts_full_lgb": 2.732
+      },
+      {
+        "week": 12,
+        "Name": "Xavier Restrepo",
+        "Position": "WR",
+        "Team": "TEN",
+        "fpts_full_actual": 1.7,
+        "fpts_full_lgb": 2.932
+      },
+      {
+        "week": 12,
+        "Name": "Marcus Mariota",
+        "Position": "QB",
+        "Team": "WAS",
+        "fpts_full_actual": -0.3,
+        "fpts_full_lgb": 11.211000000000002
+      },
+      {
+        "week": 13,
+        "Name": "Kedon Slovis",
+        "Position": "QB",
+        "Team": "ARI",
+        "fpts_full_actual": 23.36,
+        "fpts_full_lgb": 10.372
+      },
+      {
+        "week": 13,
+        "Name": "Josh Johnson",
+        "Position": "QB",
+        "Team": "ARI",
+        "fpts_full_actual": 0.24,
+        "fpts_full_lgb": 11.5674
+      },
+      {
+        "week": 13,
+        "Name": "Evan Hull",
+        "Position": "RB",
+        "Team": "ARI",
+        "fpts_full_actual": 1.4,
+        "fpts_full_lgb": 3.8970000000000002
+      },
+      {
+        "week": 13,
+        "Name": "Harrison Wallace III",
+        "Position": "WR",
+        "Team": "ARI",
+        "fpts_full_actual": 21.4,
+        "fpts_full_lgb": 6.249999999999999
+      },
+      {
+        "week": 13,
+        "Name": "Reggie Virgil",
+        "Position": "WR",
+        "Team": "ARI",
+        "fpts_full_actual": 25.4,
+        "fpts_full_lgb": 4.029
+      },
+      {
+        "week": 13,
+        "Name": "Ke'Shawn Williams",
+        "Position": "WR",
+        "Team": "ARI",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.654
+      },
+      {
+        "week": 13,
+        "Name": "Andy Dalton",
+        "Position": "QB",
+        "Team": "ATL",
+        "fpts_full_actual": 10.42,
+        "fpts_full_lgb": 7.0526
+      },
+      {
+        "week": 13,
+        "Name": "Khalil Herbert",
+        "Position": "RB",
+        "Team": "ATL",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.2700000000000005
+      },
+      {
+        "week": 13,
+        "Name": "Beaux Collins",
+        "Position": "WR",
+        "Team": "ATL",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 2.545
+      },
+      {
+        "week": 13,
+        "Name": "Tyrell Shavers",
+        "Position": "WR",
+        "Team": "BUF",
+        "fpts_full_actual": 2.0,
+        "fpts_full_lgb": 3.681
+      },
+      {
+        "week": 13,
+        "Name": "Skyler Bell",
+        "Position": "WR",
+        "Team": "BUF",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.567
+      },
+      {
+        "week": 13,
+        "Name": "Jonathon Brooks",
+        "Position": "RB",
+        "Team": "CAR",
+        "fpts_full_actual": 2.8,
+        "fpts_full_lgb": 5.162
+      },
+      {
+        "week": 13,
+        "Name": "Stephen Carlson",
+        "Position": "TE",
+        "Team": "CHI",
+        "fpts_full_actual": 3.0,
+        "fpts_full_lgb": 3.828
+      },
+      {
+        "week": 13,
+        "Name": "Joe Flacco",
+        "Position": "QB",
+        "Team": "CIN",
+        "fpts_full_actual": 0.92,
+        "fpts_full_lgb": 3.8402
+      },
+      {
+        "week": 13,
+        "Name": "Andrei Iosivas",
+        "Position": "WR",
+        "Team": "CIN",
+        "fpts_full_actual": 7.5,
+        "fpts_full_lgb": 4.963
+      },
+      {
+        "week": 13,
+        "Name": "Colbie Young",
+        "Position": "WR",
+        "Team": "CIN",
+        "fpts_full_actual": 3.3,
+        "fpts_full_lgb": 3.494
+      },
+      {
+        "week": 13,
+        "Name": "Mitchell Tinsley",
+        "Position": "WR",
+        "Team": "CIN",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.098
+      },
+      {
+        "week": 13,
+        "Name": "Shedeur Sanders",
+        "Position": "QB",
+        "Team": "CLE",
+        "fpts_full_actual": 23.86,
+        "fpts_full_lgb": 11.408600000000002
+      },
+      {
+        "week": 13,
+        "Name": "Sam Howell",
+        "Position": "QB",
+        "Team": "DAL",
+        "fpts_full_actual": 0.8,
+        "fpts_full_lgb": 6.1852
+      },
+      {
+        "week": 13,
+        "Name": "Camden Brown",
+        "Position": "WR",
+        "Team": "DAL",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.352
+      },
+      {
+        "week": 13,
+        "Name": "Jarrett Stidham",
+        "Position": "QB",
+        "Team": "DEN",
+        "fpts_full_actual": 0.36000000000000004,
+        "fpts_full_lgb": 4.6533999999999995
+      },
+      {
+        "week": 13,
+        "Name": "Josh Jacobs",
+        "Position": "RB",
+        "Team": "GB",
+        "fpts_full_actual": 10.700000000000001,
+        "fpts_full_lgb": 8.032000000000002
+      },
+      {
+        "week": 13,
+        "Name": "Marlin Klein",
+        "Position": "TE",
+        "Team": "HOU",
+        "fpts_full_actual": 9.2,
+        "fpts_full_lgb": 3.2319999999999998
+      },
+      {
+        "week": 13,
+        "Name": "Tanner Koziol",
+        "Position": "TE",
+        "Team": "JAX",
+        "fpts_full_actual": 3.8,
+        "fpts_full_lgb": 2.292
+      },
+      {
+        "week": 13,
+        "Name": "CJ Williams",
+        "Position": "WR",
+        "Team": "JAX",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.916
+      },
+      {
+        "week": 13,
+        "Name": "CJ Daniels",
+        "Position": "WR",
+        "Team": "LA",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 4.503
+      },
+      {
+        "week": 13,
+        "Name": "Brennan Presley",
+        "Position": "WR",
+        "Team": "LA",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.5299999999999998
+      },
+      {
+        "week": 13,
+        "Name": "David Njoku",
+        "Position": "TE",
+        "Team": "LAC",
+        "fpts_full_actual": 8.8,
+        "fpts_full_lgb": 4.171
+      },
+      {
+        "week": 13,
+        "Name": "KeAndre Lambert-Smith",
+        "Position": "WR",
+        "Team": "LAC",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.8420000000000005
+      },
+      {
+        "week": 13,
+        "Name": "Kyle McCord",
+        "Position": "QB",
+        "Team": "MIA",
+        "fpts_full_actual": 10.780000000000001,
+        "fpts_full_lgb": 13.337
+      },
+      {
+        "week": 13,
+        "Name": "Tommy DeVito",
+        "Position": "QB",
+        "Team": "NE",
+        "fpts_full_actual": 21.700000000000003,
+        "fpts_full_lgb": 12.1046
+      },
+      {
+        "week": 13,
+        "Name": "Spencer Rattler",
+        "Position": "QB",
+        "Team": "NO",
+        "fpts_full_actual": 13.059999999999999,
+        "fpts_full_lgb": 8.8164
+      },
+      {
+        "week": 13,
+        "Name": "Audric Estime",
+        "Position": "RB",
+        "Team": "NO",
+        "fpts_full_actual": 10.6,
+        "fpts_full_lgb": 6.629
+      },
+      {
+        "week": 13,
+        "Name": "Jordyn Tyson",
+        "Position": "WR",
+        "Team": "NO",
+        "fpts_full_actual": 5.8,
+        "fpts_full_lgb": 9.045
+      },
+      {
+        "week": 13,
+        "Name": "Chris Manhertz",
+        "Position": "TE",
+        "Team": "NYG",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.9100000000000001
+      },
+      {
+        "week": 13,
+        "Name": "Xavier Gipson",
+        "Position": "WR",
+        "Team": "NYG",
+        "fpts_full_actual": 1.5,
+        "fpts_full_lgb": 1.749
+      },
+      {
+        "week": 13,
+        "Name": "Joe Milton III",
+        "Position": "QB",
+        "Team": "PHI",
+        "fpts_full_actual": 9.799999999999999,
+        "fpts_full_lgb": 13.8092
+      },
+      {
+        "week": 13,
+        "Name": "Eli Stowers",
+        "Position": "TE",
+        "Team": "PHI",
+        "fpts_full_actual": 4.7,
+        "fpts_full_lgb": 3.1910000000000003
+      },
+      {
+        "week": 13,
+        "Name": "Grant Calcaterra",
+        "Position": "TE",
+        "Team": "PHI",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 2.745
+      },
+      {
+        "week": 13,
+        "Name": "Mason Rudolph",
+        "Position": "QB",
+        "Team": "PIT",
+        "fpts_full_actual": 13.639999999999999,
+        "fpts_full_lgb": 10.8616
+      },
+      {
+        "week": 13,
+        "Name": "Robert Tonyan",
+        "Position": "TE",
+        "Team": "PIT",
+        "fpts_full_actual": 1.5,
+        "fpts_full_lgb": 2.465
+      },
+      {
+        "week": 13,
+        "Name": "Michael Pittman Jr.",
+        "Position": "WR",
+        "Team": "PIT",
+        "fpts_full_actual": 4.9,
+        "fpts_full_lgb": 4.557
+      },
+      {
+        "week": 13,
+        "Name": "Max Hurleman",
+        "Position": "WR",
+        "Team": "PIT",
+        "fpts_full_actual": 7.6,
+        "fpts_full_lgb": 4.317
+      },
+      {
+        "week": 13,
+        "Name": "Zach Charbonnet",
+        "Position": "RB",
+        "Team": "SEA",
+        "fpts_full_actual": 26.5,
+        "fpts_full_lgb": 14.946
+      },
+      {
+        "week": 13,
+        "Name": "Velus Jones Jr.",
+        "Position": "RB",
+        "Team": "SEA",
+        "fpts_full_actual": 1.8,
+        "fpts_full_lgb": 2.9730000000000003
+      },
+      {
+        "week": 13,
+        "Name": "Nick Kallerup",
+        "Position": "TE",
+        "Team": "SEA",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 1.796
+      },
+      {
+        "week": 13,
+        "Name": "Jalen McMillan",
+        "Position": "WR",
+        "Team": "TB",
+        "fpts_full_actual": 0.0,
+        "fpts_full_lgb": 3.31
+      },
+      {
+        "week": 13,
+        "Name": "Nicholas Singleton",
+        "Position": "RB",
+        "Team": "TEN",
+        "fpts_full_actual": 0.4,
+        "fpts_full_lgb": 2.73
+      },
+      {
+        "week": 13,
+        "Name": "Xavier Restrepo",
+        "Position": "WR",
+        "Team": "TEN",
+        "fpts_full_actual": 11.9,
+        "fpts_full_lgb": 2.646
+      },
+      {
+        "week": 13,
+        "Name": "Marcus Mariota",
+        "Position": "QB",
+        "Team": "WAS",
+        "fpts_full_actual": 21.5,
+        "fpts_full_lgb": 11.279
+      },
+      {
+        "week": 13,
+        "Name": "Ben Sinnott",
+        "Position": "TE",
+        "Team": "WAS",
+        "fpts_full_actual": 4.9,
+        "fpts_full_lgb": 3.41
+      },
+      {
+        "week": 13,
+        "Name": "Van Jefferson",
+        "Position": "WR",
+        "Team": "WAS",
+        "fpts_full_actual": 3.7,
+        "fpts_full_lgb": 4.257
+      }
+    ],
+    "lgb_metrics": {
+      "meanActual": 5.44,
+      "meanPred": 5.48,
+      "mae": 4.08,
+      "rmse": 5.64,
+      "bias": 0.05,
+      "r": 0.619
+    },
+    "base_metrics": {
+      "meanActual": 5.44,
+      "meanPred": 4.12,
+      "mae": 4.36,
+      "rmse": 6.81,
+      "bias": -1.32,
+      "r": 0.3669
+    }
+  },
+  "w13_top_feature_importances": {
+    "QB": {
+      "implied_team_total": 105,
+      "vacated_same_pos_carry_share": 68,
+      "wind": 63,
+      "opp_def_passing_yards_mult": 56,
+      "depth_rank": 56,
+      "played_last_week": 55,
+      "total_line": 53,
+      "opp_def_rushing_tds_mult": 52,
+      "roll8_passing_yards": 49,
+      "vacated_team_air_yards_share": 49,
+      "lag1_fantasy_points_ppr": 45,
+      "roll3_passing_cpoe": 45
+    },
+    "RB": {
+      "vacated_same_pos_carry_share": 100,
+      "opp_def_rushing_yards_mult": 95,
+      "lag1_carry_share": 83,
+      "ewm4_carry_share": 74,
+      "depth_rank": 68,
+      "vacated_same_pos_target_share": 66,
+      "vacated_team_carry_share": 61,
+      "lag1_offense_pct": 60,
+      "szn_mean_rushing_yards": 59,
+      "opp_def_fantasy_points_ppr_mult": 59,
+      "roll8_rushing_epa": 56,
+      "roll3_rushing_epa": 55
+    },
+    "WR": {
+      "lag1_offense_pct": 90,
+      "implied_team_total": 74,
+      "total_line": 68,
+      "roll8_receiving_yards": 66,
+      "opp_def_receiving_yards_mult": 60,
+      "vacated_same_pos_target_share": 57,
+      "temp": 52,
+      "opp_def_receiving_tds_mult": 52,
+      "roll8_receiving_epa": 52,
+      "roll3_receiving_air_yards": 49,
+      "opp_def_rushing_yards_mult": 48,
+      "ewm4_offense_snaps": 47
+    },
+    "TE": {
+      "lag1_offense_pct": 56,
+      "opp_def_fantasy_points_ppr_mult": 51,
+      "roll8_target_share": 50,
+      "implied_team_total": 48,
+      "total_line": 41,
+      "opp_def_receiving_tds_mult": 39,
+      "opp_def_receptions_mult": 38,
+      "roll8_wopr": 38,
+      "vacated_team_air_yards_share": 36,
+      "ewm4_targets": 35,
+      "vacated_same_pos_target_share": 35,
+      "szn_mean_target_share": 35
+    }
+  }
+}
