@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T17:58:58Z",
+  "generatedAt": "2026-12-10T20:02:56Z",
   "defaultWeekId": "2026-13",
   "weeks": [
     {
@@ -9,7 +9,7 @@
       "label": "2026 Week 13",
       "file": "week_13_2026.json",
       "games": 14,
-      "completedGames": 1,
+      "completedGames": 14,
       "players": 332,
       "hasActuals": true
     },
