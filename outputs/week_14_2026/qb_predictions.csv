@@ -25,13 +25,13 @@ Justin Herbert,QB,LAC,Las Vegas Raiders,ACT,Active,,1.0,14.67,22.53,163.24,0.38,
 Baker Mayfield,QB,TB,Baltimore Ravens,ACT,Active,,1.0,12.43,21.16,153.25,0.27,0.54,2026_14_TB_BAL,2026-12-13,13:00,False
 Patrick Mahomes,QB,KC,Cincinnati Bengals,ACT,Active,Elbow,1.0,16.57,27.35,111.94,0.0,0.51,2026_14_KC_CIN,2026-12-13,13:00,False
 Bo Nix,QB,DEN,New York Jets,ACT,Active,,1.0,12.55,21.91,105.02,0.48,0.0,2026_14_DEN_NYJ,2026-12-13,13:00,False
-Tyler Shough,QB,NO,Carolina Panthers,ACT,DNP (Practice),Shoulder,0.6,13.08,21.03,102.82,0.95,0.18,2026_14_NO_CAR,2026-12-13,13:00,False
 Jameis Winston,QB,NYG,Seattle Seahawks,ACT,Active,,1.0,1.86,4.21,17.85,0.08,0.45,2026_14_NYG_SEA,2026-12-13,16:25,False
-Tyler Huntley,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_TB_BAL,2026-12-13,13:00,True
 Lamar Jackson,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_TB_BAL,2026-12-13,13:00,True
+Tyler Huntley,QB,BAL,Tampa Bay Buccaneers,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_TB_BAL,2026-12-13,13:00,True
+Malik Willis,QB,MIA,Chicago Bears,RES,IR / Reserve,Groin,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_CHI_MIA,2026-12-13,13:00,True
 Jalen Hurts,QB,PHI,Indianapolis Colts,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_IND_PHI,2026-12-13,13:00,True
 Deshaun Watson,QB,CLE,Atlanta Falcons,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_ATL_CLE,2026-12-13,13:00,True
-Jalon Daniels,QB,TB,Baltimore Ravens,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,2026_14_TB_BAL,2026-12-13,13:00,False
-Malik Willis,QB,MIA,Chicago Bears,RES,IR / Reserve,Groin,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_CHI_MIA,2026-12-13,13:00,True
 Michael Penix Jr.,QB,ATL,Cleveland Browns,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_ATL_CLE,2026-12-13,13:00,False
+Tyler Shough,QB,NO,Carolina Panthers,ACT,Out,Shoulder,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_NO_CAR,2026-12-13,13:00,False
+Jalon Daniels,QB,TB,Baltimore Ravens,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,2026_14_TB_BAL,2026-12-13,13:00,False
 Drake Maye,QB,NE,Minnesota Vikings,ACT,Out,Fibula,0.0,0.0,0.0,0.0,0.0,0.0,2026_14_MIN_NE,2026-12-10,20:15,True
