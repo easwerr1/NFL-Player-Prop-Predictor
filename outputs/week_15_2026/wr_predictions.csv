@@ -14,6 +14,7 @@ Matthew Golden,WR,GB,Miami Dolphins,ACT,Active,,1.0,4.58,74.79,0.45,7.73,2026_15
 Ladd McConkey,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,4.54,74.78,0.7,9.02,2026_15_SF_LAC,2026-12-17,20:15,True
 Amon-Ra St. Brown,WR,DET,Minnesota Vikings,ACT,Active,,1.0,6.05,74.02,0.16,7.7,2026_15_DET_MIN,2026-12-20,20:20,False
 Tee Higgins,WR,CIN,Carolina Panthers,ACT,Active,,1.0,4.54,71.93,0.7,5.95,2026_15_CIN_CAR,2026-12-20,13:00,False
+Parker Washington,WR,JAX,Houston Texans,ACT,Active,,1.0,3.16,69.86,0.81,8.4,2026_15_JAX_HOU,2026-12-20,13:00,False
 Christian Watson,WR,GB,Miami Dolphins,ACT,Active,,1.0,4.14,69.85,0.33,5.64,2026_15_MIA_GB,2026-12-20,13:00,True
 Ja'Marr Chase,WR,CIN,Carolina Panthers,ACT,Active,,1.0,5.33,68.53,0.38,8.5,2026_15_CIN_CAR,2026-12-20,13:00,False
 Chris Olave,WR,NO,Tampa Bay Buccaneers,ACT,Active,,1.0,5.39,64.75,0.35,8.7,2026_15_NO_TB,2026-12-20,13:00,False
@@ -30,9 +31,10 @@ Jerry Jeudy,WR,CLE,New York Giants,ACT,Active,,1.0,3.19,56.4,0.19,5.39,2026_15_C
 Nico Collins,WR,HOU,Jacksonville Jaguars,ACT,Active,,1.0,4.19,55.22,0.44,6.76,2026_15_JAX_HOU,2026-12-20,13:00,True
 Konata Mumpfield,WR,LA,Dallas Cowboys,ACT,Active,,1.0,3.13,54.54,0.0,3.91,2026_15_DAL_LA,2026-12-20,16:25,True
 Tetairoa McMillan,WR,CAR,Cincinnati Bengals,ACT,Active,,1.0,4.36,53.05,0.19,6.89,2026_15_CIN_CAR,2026-12-20,13:00,True
+Antonio Williams,WR,WAS,Atlanta Falcons,ACT,Active,,1.0,4.06,52.2,0.33,5.47,2026_15_ATL_WAS,2026-12-20,13:00,True
+Kayshon Boutte,WR,HOU,Jacksonville Jaguars,ACT,Active,,1.0,2.43,52.12,0.7,3.64,2026_15_JAX_HOU,2026-12-20,13:00,True
 Mike Evans,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,2.56,51.29,0.2,6.06,2026_15_SF_LAC,2026-12-17,20:15,False
 Emeka Egbuka,WR,TB,New Orleans Saints,ACT,Active,,1.0,5.61,50.94,0.58,9.34,2026_15_NO_TB,2026-12-20,13:00,True
-Michael Wilson,WR,ARI,New York Jets,ACT,Active,,1.0,4.93,49.91,0.27,8.14,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Jalen Coker,WR,CAR,Cincinnati Bengals,ACT,Active,,1.0,2.91,49.32,0.33,5.29,2026_15_CIN_CAR,2026-12-20,13:00,True
 Caleb Douglas,WR,MIA,Green Bay Packers,ACT,Active,,1.0,3.33,48.9,0.07,9.46,2026_15_MIA_GB,2026-12-20,13:00,False
 Luther Burden III,WR,CHI,Buffalo Bills,ACT,Active,,1.0,4.39,48.6,0.22,5.93,2026_15_CHI_BUF,2026-12-19,20:20,False
@@ -51,6 +53,7 @@ Devaughn Vele,WR,NO,Tampa Bay Buccaneers,ACT,Active,,1.0,3.53,39.27,0.19,5.9,202
 DeMario Douglas,WR,NE,Kansas City Chiefs,ACT,Active,,1.0,3.06,38.96,0.24,4.5,2026_15_NE_KC,2026-12-21,20:15,False
 Tai Felton,WR,MIN,Detroit Lions,ACT,Active,,1.0,3.75,37.68,0.0,5.83,2026_15_DET_MIN,2026-12-20,20:20,True
 Jaylen Waddle,WR,DEN,Las Vegas Raiders,ACT,Active,,1.0,3.22,37.27,0.1,4.94,2026_15_DEN_LV,2026-12-20,16:25,False
+Tre' Harris,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,3.84,37.15,0.0,5.04,2026_15_SF_LAC,2026-12-17,20:15,True
 Mack Hollins,WR,NE,Kansas City Chiefs,ACT,Active,,1.0,3.99,36.32,0.16,4.71,2026_15_NE_KC,2026-12-21,20:15,False
 Rashee Rice,WR,KC,New England Patriots,ACT,Active,,1.0,3.09,36.03,0.03,4.1,2026_15_NE_KC,2026-12-21,20:15,True
 Courtland Sutton,WR,DEN,Las Vegas Raiders,ACT,Active,,1.0,2.95,35.98,0.57,4.37,2026_15_DEN_LV,2026-12-20,16:25,False
@@ -63,20 +66,21 @@ Germie Bernard,WR,PIT,Baltimore Ravens,ACT,Active,,1.0,3.28,31.53,0.11,4.55,2026
 Efton Chism III,WR,NE,Kansas City Chiefs,ACT,Active,,1.0,3.76,30.55,0.25,3.58,2026_15_NE_KC,2026-12-21,20:15,False
 Ja'Kobi Lane,WR,BAL,Pittsburgh Steelers,ACT,Active,,1.0,0.9,29.5,0.02,3.02,2026_15_BAL_PIT,2026-12-20,13:00,False
 DeVonta Smith,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,2.96,29.15,0.42,7.1,2026_15_SEA_PHI,2026-12-19,17:00,True
+Rashod Bateman,WR,BAL,Pittsburgh Steelers,ACT,Active,,1.0,1.91,28.48,0.01,3.35,2026_15_BAL_PIT,2026-12-20,13:00,False
 Denzel Boston,WR,CLE,New York Giants,ACT,Active,,1.0,2.63,28.25,0.18,4.86,2026_15_CLE_NYG,2026-12-20,13:00,False
-Kendrick Bourne,WR,ARI,New York Jets,ACT,Active,,1.0,2.35,26.46,0.0,3.89,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Elic Ayomanor,WR,TEN,Indianapolis Colts,ACT,Active,,1.0,1.57,25.87,0.06,3.45,2026_15_IND_TEN,2026-12-20,13:00,True
+Myles Price,WR,MIN,Detroit Lions,ACT,Active,,1.0,2.64,23.8,0.53,5.44,2026_15_DET_MIN,2026-12-20,20:20,True
 Zavion Thomas,WR,CHI,Buffalo Bills,ACT,Active,,1.0,1.65,23.4,0.0,2.48,2026_15_CHI_BUF,2026-12-19,20:20,False
 Simi Fehoko,WR,ARI,New York Jets,ACT,Active,,1.0,2.12,23.14,0.71,3.72,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Xavier Hutchinson,WR,HOU,Jacksonville Jaguars,ACT,Active,,1.0,2.75,22.89,0.27,4.74,2026_15_JAX_HOU,2026-12-20,13:00,True
 Makai Lemon,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,3.45,22.78,0.13,5.37,2026_15_SEA_PHI,2026-12-19,17:00,True
+Chris Godwin Jr.,WR,TB,New Orleans Saints,ACT,Active,,1.0,2.33,22.11,0.0,3.3,2026_15_NO_TB,2026-12-20,13:00,True
 Treylon Burks,WR,WAS,Atlanta Falcons,ACT,Active,,1.0,1.07,20.86,0.0,2.49,2026_15_ATL_WAS,2026-12-20,13:00,True
 Tutu Atwell,WR,LA,Dallas Cowboys,ACT,Active,,1.0,1.34,20.54,0.0,2.05,2026_15_DAL_LA,2026-12-20,16:25,True
 Jordan Watkins,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,1.42,20.52,0.0,1.33,2026_15_SF_LAC,2026-12-17,20:15,False
 Romeo Doubs,WR,NE,Kansas City Chiefs,ACT,Active,,1.0,0.72,20.28,0.14,1.68,2026_15_NE_KC,2026-12-21,20:15,False
 Chris Bell,WR,MIA,Green Bay Packers,ACT,Active,,1.0,2.74,19.51,0.02,4.76,2026_15_MIA_GB,2026-12-20,13:00,False
 Tez Johnson,WR,TB,New Orleans Saints,ACT,Active,,1.0,1.34,19.24,0.13,2.08,2026_15_NO_TB,2026-12-20,13:00,True
-Jalen Brooks,WR,ARI,New York Jets,ACT,Active,,1.0,0.87,18.97,0.0,3.88,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Ashton Dulin,WR,IND,Tennessee Titans,ACT,Active,,1.0,0.52,18.89,0.17,1.5,2026_15_IND_TEN,2026-12-20,13:00,False
 Roman Wilson,WR,PIT,Baltimore Ravens,ACT,Active,,1.0,0.67,18.75,0.01,1.49,2026_15_BAL_PIT,2026-12-20,13:00,True
 Calvin Ridley,WR,TEN,Indianapolis Colts,ACT,Active,,1.0,1.11,18.67,0.17,1.84,2026_15_IND_TEN,2026-12-20,13:00,True
@@ -91,6 +95,8 @@ Xavier Worthy,WR,KC,New England Patriots,ACT,Active,,1.0,1.92,15.65,0.06,3.76,20
 Rashid Shaheed,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,1.22,14.59,0.0,2.74,2026_15_SEA_PHI,2026-12-19,17:00,False
 Omar Cooper Jr.,WR,NYJ,Arizona Cardinals,ACT,Active,,1.0,3.38,13.67,0.01,4.26,2026_15_NYJ_ARI,2026-12-20,16:05,False
 Kalif Raymond,WR,CHI,Buffalo Bills,ACT,Active,,1.0,2.24,13.45,0.01,3.5,2026_15_CHI_BUF,2026-12-19,20:20,False
+Barion Brown,WR,NO,Tampa Bay Buccaneers,ACT,Active,,1.0,0.86,13.05,0.01,0.9,2026_15_NO_TB,2026-12-20,13:00,False
+Kyle Williams,WR,NE,Kansas City Chiefs,ACT,Active,,1.0,0.44,12.53,0.08,0.81,2026_15_NE_KC,2026-12-21,20:15,False
 Jordyn Tyson,WR,NO,Tampa Bay Buccaneers,ACT,Active,,1.0,1.54,11.17,0.14,2.69,2026_15_NO_TB,2026-12-20,13:00,False
 Savion Williams,WR,GB,Miami Dolphins,ACT,Active,,1.0,1.25,11.13,0.01,1.71,2026_15_MIA_GB,2026-12-20,13:00,True
 Kevin Coleman Jr.,WR,MIA,Green Bay Packers,ACT,Active,,1.0,0.8,10.22,0.22,2.01,2026_15_MIA_GB,2026-12-20,13:00,False
@@ -109,60 +115,54 @@ J. Michael Sturdivant,WR,GB,Miami Dolphins,ACT,Active,,1.0,0.31,5.85,0.14,0.61,2
 Troy Franklin,WR,DEN,Las Vegas Raiders,ACT,Active,,1.0,0.85,5.82,0.0,1.63,2026_15_DEN_LV,2026-12-20,16:25,False
 Olamide Zaccheaus,WR,ATL,Washington Commanders,ACT,Active,,1.0,0.99,5.58,0.0,3.6,2026_15_ATL_WAS,2026-12-20,13:00,False
 Andrew Armstrong,WR,KC,New England Patriots,ACT,Active,,1.0,0.14,5.51,0.14,0.32,2026_15_NE_KC,2026-12-21,20:15,True
+Jacob Cowing,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,0.53,5.3,0.0,0.87,2026_15_SF_LAC,2026-12-17,20:15,False
 Jalen Nailor,WR,LV,Denver Broncos,ACT,Active,,1.0,1.61,4.97,0.11,4.07,2026_15_DEN_LV,2026-12-20,16:25,True
+Brandin Cooks,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,0.96,4.72,0.1,1.66,2026_15_SF_LAC,2026-12-17,20:15,False
 Bo Melton,WR,GB,Miami Dolphins,ACT,Active,,1.0,0.66,4.43,0.0,0.9,2026_15_MIA_GB,2026-12-20,13:00,True
 KaVontae Turpin,WR,DAL,Los Angeles Rams,ACT,Active,,1.0,0.23,4.14,0.0,1.63,2026_15_DAL_LA,2026-12-20,16:25,False
 Darnell Mooney,WR,NYG,Cleveland Browns,ACT,Active,,1.0,0.98,3.73,0.03,3.29,2026_15_CLE_NYG,2026-12-20,13:00,True
 Van Jefferson,WR,WAS,Atlanta Falcons,ACT,Active,,1.0,1.17,3.65,0.0,1.02,2026_15_ATL_WAS,2026-12-20,13:00,True
 Malachi Corley,WR,CLE,New York Giants,ACT,Active,,1.0,0.84,3.42,0.02,0.54,2026_15_CLE_NYG,2026-12-20,13:00,False
 Jonathan Mingo,WR,DAL,Los Angeles Rams,ACT,Active,,1.0,0.23,3.37,0.01,0.91,2026_15_DAL_LA,2026-12-20,16:25,False
+Bryce Lance,WR,NO,Tampa Bay Buccaneers,ACT,Active,,1.0,0.41,3.36,0.09,0.75,2026_15_NO_TB,2026-12-20,13:00,False
 Isaac TeSlaa,WR,DET,Minnesota Vikings,ACT,Active,,1.0,0.29,3.13,0.05,2.0,2026_15_DET_MIN,2026-12-20,20:20,False
 Xavier Smith,WR,LA,Dallas Cowboys,ACT,Active,,1.0,0.6,2.95,0.07,1.08,2026_15_DAL_LA,2026-12-20,16:25,True
 Deion Burks,WR,IND,Tennessee Titans,ACT,Active,,1.0,0.8,2.46,0.01,1.37,2026_15_IND_TEN,2026-12-20,13:00,False
 Isaiah Williams,WR,NYJ,Arizona Cardinals,ACT,Active,,1.0,0.57,2.25,0.1,0.46,2026_15_NYJ_ARI,2026-12-20,16:05,False
 Brycen Tremayne,WR,CAR,Cincinnati Bengals,ACT,Active,,1.0,0.24,1.87,0.0,0.44,2026_15_CIN_CAR,2026-12-20,13:00,True
+Isaiah Bond,WR,CLE,New York Giants,ACT,Active,,1.0,0.03,1.66,0.0,0.0,2026_15_CLE_NYG,2026-12-20,13:00,False
 Dyami Brown,WR,WAS,Atlanta Falcons,ACT,Active,,1.0,0.51,1.42,0.0,0.84,2026_15_ATL_WAS,2026-12-20,13:00,True
 Derius Davis,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,0.09,1.16,0.08,0.24,2026_15_SF_LAC,2026-12-17,20:15,True
+Malik Benson,WR,LV,Denver Broncos,ACT,Active,,1.0,0.23,0.72,0.02,1.57,2026_15_DEN_LV,2026-12-20,16:25,True
+Jared Wayne,WR,MIA,Green Bay Packers,ACT,Active,,1.0,0.03,0.66,0.0,0.0,2026_15_MIA_GB,2026-12-20,13:00,False
 Tay Martin,WR,DET,Minnesota Vikings,ACT,Active,,1.0,0.05,0.64,0.0,0.06,2026_15_DET_MIN,2026-12-20,20:20,False
 Britain Covey,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,0.0,0.36,0.01,0.0,2026_15_SEA_PHI,2026-12-19,17:00,True
+Skyy Moore,WR,GB,Miami Dolphins,ACT,Active,,1.0,0.24,0.14,0.0,0.1,2026_15_MIA_GB,2026-12-20,13:00,True
+DeAndre Carter,WR,DET,Minnesota Vikings,ACT,Active,,1.0,0.01,0.09,0.0,0.0,2026_15_DET_MIN,2026-12-20,20:20,False
 Nikko Remigio,WR,HOU,Jacksonville Jaguars,ACT,Active,,1.0,0.01,0.06,0.01,0.0,2026_15_JAX_HOU,2026-12-20,13:00,True
 Kameron Johnson,WR,TB,New Orleans Saints,ACT,Active,,1.0,0.0,0.03,0.0,0.02,2026_15_NO_TB,2026-12-20,13:00,True
-Isaiah Bond,WR,CLE,New York Giants,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_CLE_NYG,2026-12-20,13:00,False
-Jaylin Noel,WR,HOU,Jacksonville Jaguars,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_JAX_HOU,2026-12-20,13:00,True
-Kayshon Boutte,WR,HOU,Jacksonville Jaguars,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_JAX_HOU,2026-12-20,13:00,True
-Jared Wayne,WR,MIA,Green Bay Packers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_MIA_GB,2026-12-20,13:00,False
-Skyy Moore,WR,GB,Miami Dolphins,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_MIA_GB,2026-12-20,13:00,True
 Malik Washington,WR,MIA,Green Bay Packers,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_MIA_GB,2026-12-20,13:00,False
-Parker Washington,WR,JAX,Houston Texans,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_JAX_HOU,2026-12-20,13:00,False
+Jaylin Noel,WR,HOU,Jacksonville Jaguars,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_JAX_HOU,2026-12-20,13:00,True
+Luke McCaffrey,WR,WAS,Atlanta Falcons,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_ATL_WAS,2026-12-20,13:00,True
+Wan'Dale Robinson,WR,TEN,Indianapolis Colts,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_IND_TEN,2026-12-20,13:00,True
+Chimere Dike,WR,TEN,Indianapolis Colts,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_IND_TEN,2026-12-20,13:00,True
+Kaden Wetjen,WR,PIT,Baltimore Ravens,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_15_BAL_PIT,2026-12-20,13:00,True
+Ben Skowronek,WR,PIT,Baltimore Ravens,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_BAL_PIT,2026-12-20,13:00,True
+Kendrick Bourne,WR,ARI,New York Jets,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_NYJ_ARI,2026-12-20,16:05,True
+Jalen Brooks,WR,ARI,New York Jets,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Puka Nacua,WR,LA,Dallas Cowboys,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_DAL_LA,2026-12-20,16:25,True
 Jordan Whittington,WR,LA,Dallas Cowboys,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_DAL_LA,2026-12-20,16:25,True
 Davante Adams,WR,LA,Dallas Cowboys,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_DAL_LA,2026-12-20,16:25,True
 Malik McClain,WR,NYJ,Arizona Cardinals,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_15_NYJ_ARI,2026-12-20,16:05,False
 Terry McLaurin,WR,WAS,Atlanta Falcons,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_ATL_WAS,2026-12-20,13:00,True
-Antonio Williams,WR,WAS,Atlanta Falcons,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_ATL_WAS,2026-12-20,13:00,True
-Luke McCaffrey,WR,WAS,Atlanta Falcons,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_ATL_WAS,2026-12-20,13:00,True
-Chimere Dike,WR,TEN,Indianapolis Colts,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_IND_TEN,2026-12-20,13:00,True
-Barion Brown,WR,NO,Tampa Bay Buccaneers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_NO_TB,2026-12-20,13:00,False
-Ben Skowronek,WR,PIT,Baltimore Ravens,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_BAL_PIT,2026-12-20,13:00,True
-Kaden Wetjen,WR,PIT,Baltimore Ravens,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_BAL_PIT,2026-12-20,13:00,True
-Rashod Bateman,WR,BAL,Pittsburgh Steelers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_BAL_PIT,2026-12-20,13:00,False
-Bryce Lance,WR,NO,Tampa Bay Buccaneers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_NO_TB,2026-12-20,13:00,False
-Chris Godwin Jr.,WR,TB,New Orleans Saints,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_NO_TB,2026-12-20,13:00,True
-Wan'Dale Robinson,WR,TEN,Indianapolis Colts,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_IND_TEN,2026-12-20,13:00,True
+Michael Wilson,WR,ARI,New York Jets,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_NYJ_ARI,2026-12-20,16:05,True
 Dareke Young,WR,LV,Denver Broncos,ACT,Active,,1.0,0.0,0.0,0.0,0.02,2026_15_DEN_LV,2026-12-20,16:25,True
-Jacob Cowing,WR,SF,Los Angeles Chargers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_SF_LAC,2026-12-17,20:15,False
-Brandin Cooks,WR,SF,Los Angeles Chargers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_SF_LAC,2026-12-17,20:15,False
-KeAndre Lambert-Smith,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,0.0,0.0,0.0,0.68,2026_15_SF_LAC,2026-12-17,20:15,True
-Tre' Harris,WR,LAC,San Francisco 49ers,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_SF_LAC,2026-12-17,20:15,True
-Irv Charles,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,False
-Malik Benson,WR,LV,Denver Broncos,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_DEN_LV,2026-12-20,16:25,True
-Elijah Moore,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,0.0,0.0,0.01,0.37,2026_15_SEA_PHI,2026-12-19,17:00,True
 Dontayvion Wicks,WR,PHI,Seattle Seahawks,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,True
+KeAndre Lambert-Smith,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,0.0,0.0,0.0,0.68,2026_15_SF_LAC,2026-12-17,20:15,True
+Irv Charles,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,False
+Elijah Moore,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,0.0,0.0,0.01,0.37,2026_15_SEA_PHI,2026-12-19,17:00,True
+Jalen Royals,WR,KC,New England Patriots,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_NE_KC,2026-12-21,20:15,True
 Joshua Palmer,WR,BUF,Chicago Bears,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_CHI_BUF,2026-12-19,20:20,True
 Greg Dortch,WR,BUF,Chicago Bears,ACT,Active,,1.0,0.0,0.0,0.0,0.13,2026_15_CHI_BUF,2026-12-19,20:20,True
-Kyle Williams,WR,NE,Kansas City Chiefs,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_NE_KC,2026-12-21,20:15,False
-Jalen Royals,WR,KC,New England Patriots,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_NE_KC,2026-12-21,20:15,True
 Jahdae Walker,WR,CHI,Buffalo Bills,ACT,Active,,1.0,0.02,0.0,0.0,0.04,2026_15_CHI_BUF,2026-12-19,20:20,False
-DeAndre Carter,WR,DET,Minnesota Vikings,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_DET_MIN,2026-12-20,20:20,False
 Tom Kennedy,WR,DET,Minnesota Vikings,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,2026_15_DET_MIN,2026-12-20,20:20,False
-Myles Price,WR,MIN,Detroit Lions,INA,Inactive,,0.0,0.0,0.0,0.0,0.0,2026_15_DET_MIN,2026-12-20,20:20,True
