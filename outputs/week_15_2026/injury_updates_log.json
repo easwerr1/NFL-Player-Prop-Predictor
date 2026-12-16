@@ -1280,5 +1280,318 @@
         "action": "lgbm_refresh"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-16T23:04:01Z",
+    "season": 2026,
+    "week": 15,
+    "unplayedGamesChecked": 16,
+    "changesCount": 16,
+    "changes": [
+      {
+        "Name": "Dallas Goedert",
+        "Position": "TE",
+        "Team": "PHI",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Shoulder",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "DeVonta Smith",
+        "Position": "WR",
+        "Team": "PHI",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Glute",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Darius Cooper",
+        "Position": "WR",
+        "Team": "PHI",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Zach Charbonnet",
+        "Position": "RB",
+        "Team": "SEA",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Jaxon Smith-Njigba",
+        "Position": "WR",
+        "Team": "SEA",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Rashid Shaheed",
+        "Position": "WR",
+        "Team": "SEA",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Ankle",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Irv Charles",
+        "Position": "WR",
+        "Team": "SEA",
+        "game_id": "2026_15_SEA_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Concussion",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Kimani Vidal",
+        "Position": "RB",
+        "Team": "LAC",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "David Njoku",
+        "Position": "TE",
+        "Team": "LAC",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Shoulder",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Tre' Harris",
+        "Position": "WR",
+        "Team": "LAC",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Back",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Mike Evans",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Achilles",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Deebo Samuel",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Shoulder",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Keleki Latu",
+        "Position": "TE",
+        "Team": "BUF",
+        "game_id": "2026_15_CHI_BUF",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Thumb",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "D'Andre Swift",
+        "Position": "RB",
+        "Team": "CHI",
+        "game_id": "2026_15_CHI_BUF",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Knee",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Colston Loveland",
+        "Position": "TE",
+        "Team": "CHI",
+        "game_id": "2026_15_CHI_BUF",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Mac Jones",
+        "Position": "QB",
+        "Team": "SF",
+        "game_id": "2026_15_SF_LAC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ankle",
+          "av": 0.88
+        },
+        "action": "lgbm_refresh"
+      }
+    ]
   }
 ]

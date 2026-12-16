@@ -285,40 +285,40 @@ Jalen Hurts,QB,PHI,Seattle Seahawks,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,,,
 Saquon Barkley,RB,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,10.17,28.37,0.42,0.39,4.89,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,True
 Tank Bigsby,RB,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,2.0,4.58,0.02,0.05,0.0,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,True
 Will Shipley,RB,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,4.42,16.34,0.05,0.0,0.91,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,True
-Dallas Goedert,TE,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,2.02,21.35,0.0,2.25,2026_15_SEA_PHI,2026-12-19,17:00,True
+Dallas Goedert,TE,PHI,Seattle Seahawks,ACT,Limited,Shoulder,0.88,,,,,,,,,1.78,18.79,0.0,1.98,2026_15_SEA_PHI,2026-12-19,17:00,True
 Zach Ertz,TE,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,1.18,5.86,0.06,1.9,2026_15_SEA_PHI,2026-12-19,17:00,True
 Eli Stowers,TE,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,0.08,2.11,0.02,2.14,2026_15_SEA_PHI,2026-12-19,17:00,True
 Johnny Mundt,TE,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,0.2,2.55,0.0,0.62,2026_15_SEA_PHI,2026-12-19,17:00,True
-DeVonta Smith,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,2.96,29.15,0.42,7.1,2026_15_SEA_PHI,2026-12-19,17:00,True
+DeVonta Smith,WR,PHI,Seattle Seahawks,ACT,Active,Glute,1.0,,,,,,,,,2.96,29.15,0.42,7.1,2026_15_SEA_PHI,2026-12-19,17:00,True
 Makai Lemon,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,3.45,22.78,0.13,5.37,2026_15_SEA_PHI,2026-12-19,17:00,True
-Darius Cooper,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,1.46,18.47,0.04,3.82,2026_15_SEA_PHI,2026-12-19,17:00,True
+Darius Cooper,WR,PHI,Seattle Seahawks,ACT,DNP (Practice),Knee,0.6,,,,,,,,,0.88,11.08,0.02,2.29,2026_15_SEA_PHI,2026-12-19,17:00,True
 Elijah Moore,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,0.0,0.0,0.01,0.37,2026_15_SEA_PHI,2026-12-19,17:00,True
 Britain Covey,WR,PHI,Seattle Seahawks,ACT,Active,,1.0,,,,,,,,,0.0,0.36,0.01,0.0,2026_15_SEA_PHI,2026-12-19,17:00,True
 Dontayvion Wicks,WR,PHI,Seattle Seahawks,RES,IR / Reserve,,0.0,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,True
 Sam Darnold,QB,SEA,Philadelphia Eagles,ACT,Active,,1.0,18.32,29.06,222.99,1.59,0.76,,,,,,,,2026_15_SEA_PHI,2026-12-19,17:00,False
-Zach Charbonnet,RB,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,19.26,63.29,0.78,1.99,16.37,0.45,,2026_15_SEA_PHI,2026-12-19,17:00,False
+Zach Charbonnet,RB,SEA,Philadelphia Eagles,ACT,Active (Rest),Not injury related - resting player,1.0,,,,,,19.26,63.29,0.78,1.99,16.37,0.45,,2026_15_SEA_PHI,2026-12-19,17:00,False
 Emanuel Wilson,RB,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,16.07,78.59,0.23,0.83,9.26,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,False
 Velus Jones Jr.,RB,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,2.23,0.0,0.04,0.0,0.0,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,False
 George Holani,RB,SEA,Philadelphia Eagles,RES,IR / Reserve,,0.0,,,,,,0.0,0.0,0.0,0.0,0.0,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,False
 Jadarian Price,RB,SEA,Philadelphia Eagles,RES,IR / Reserve,,0.0,,,,,,0.0,0.0,0.0,0.0,0.0,0.0,,2026_15_SEA_PHI,2026-12-19,17:00,False
 AJ Barner,TE,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,2.52,14.53,0.09,3.51,2026_15_SEA_PHI,2026-12-19,17:00,False
 Eric Saubert,TE,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,0.21,7.57,0.02,1.03,2026_15_SEA_PHI,2026-12-19,17:00,False
-Jaxon Smith-Njigba,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,7.08,119.47,0.47,10.39,2026_15_SEA_PHI,2026-12-19,17:00,False
-Rashid Shaheed,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,1.22,14.59,0.0,2.74,2026_15_SEA_PHI,2026-12-19,17:00,False
+Jaxon Smith-Njigba,WR,SEA,Philadelphia Eagles,ACT,Active (Rest),Not injury related - resting player,1.0,,,,,,,,,7.08,119.47,0.47,10.39,2026_15_SEA_PHI,2026-12-19,17:00,False
+Rashid Shaheed,WR,SEA,Philadelphia Eagles,ACT,DNP (Practice),Ankle,0.6,,,,,,,,,0.73,8.75,0.0,1.64,2026_15_SEA_PHI,2026-12-19,17:00,False
 Cooper Kupp,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,3.63,40.31,0.29,5.42,2026_15_SEA_PHI,2026-12-19,17:00,False
 Tory Horton,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,1.1,6.58,0.0,1.74,2026_15_SEA_PHI,2026-12-19,17:00,False
-Irv Charles,WR,SEA,Philadelphia Eagles,ACT,Active,,1.0,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,False
+Irv Charles,WR,SEA,Philadelphia Eagles,ACT,Limited,Concussion,0.88,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_SEA_PHI,2026-12-19,17:00,False
 Justin Herbert,QB,LAC,San Francisco 49ers,ACT,Active,,1.0,15.86,23.66,145.49,0.42,0.56,,,,,,,,2026_15_SF_LAC,2026-12-17,20:15,True
 Omarion Hampton,RB,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,10.91,39.13,0.09,3.06,16.55,0.01,,2026_15_SF_LAC,2026-12-17,20:15,True
 Keaton Mitchell,RB,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,1.27,4.06,0.01,0.69,3.21,0.0,,2026_15_SF_LAC,2026-12-17,20:15,True
-Kimani Vidal,RB,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,4.03,11.9,0.03,2.54,11.8,0.0,,2026_15_SF_LAC,2026-12-17,20:15,True
+Kimani Vidal,RB,LAC,San Francisco 49ers,ACT,DNP (Practice),Knee,0.6,,,,,,2.42,7.14,0.02,1.52,7.08,0.0,,2026_15_SF_LAC,2026-12-17,20:15,True
 Jaleel McLaughlin,RB,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,0.0,1.17,0.0,0.02,0.0,0.04,,2026_15_SF_LAC,2026-12-17,20:15,True
-David Njoku,TE,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,2.47,12.64,0.02,3.87,2026_15_SF_LAC,2026-12-17,20:15,True
+David Njoku,TE,LAC,San Francisco 49ers,ACT,Limited,Shoulder,0.88,,,,,,,,,2.17,11.12,0.02,3.41,2026_15_SF_LAC,2026-12-17,20:15,True
 Charlie Kolar,TE,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,0.77,7.08,0.01,1.05,2026_15_SF_LAC,2026-12-17,20:15,True
 Oronde Gadsden,TE,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,1.29,6.27,0.04,2.15,2026_15_SF_LAC,2026-12-17,20:15,True
 Ladd McConkey,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,4.54,74.78,0.7,9.02,2026_15_SF_LAC,2026-12-17,20:15,True
 Quentin Johnston,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,1.73,33.57,0.16,3.05,2026_15_SF_LAC,2026-12-17,20:15,True
-Tre' Harris,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,3.84,37.15,0.0,5.04,2026_15_SF_LAC,2026-12-17,20:15,True
+Tre' Harris,WR,LAC,San Francisco 49ers,ACT,Limited,Back,0.88,,,,,,,,,3.38,32.69,0.0,4.44,2026_15_SF_LAC,2026-12-17,20:15,True
 Derius Davis,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,0.09,1.16,0.08,0.24,2026_15_SF_LAC,2026-12-17,20:15,True
 KeAndre Lambert-Smith,WR,LAC,San Francisco 49ers,ACT,Active,,1.0,,,,,,,,,0.0,0.0,0.0,0.68,2026_15_SF_LAC,2026-12-17,20:15,True
 Brock Purdy,QB,SF,Los Angeles Chargers,ACT,Active,,1.0,21.47,30.17,258.2,1.51,1.0,,,,,,,,2026_15_SF_LAC,2026-12-17,20:15,False
@@ -328,8 +328,8 @@ Jordan James,RB,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,0.5,1.17,0.02,0.02,
 George Kittle,TE,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,4.23,46.24,0.49,6.04,2026_15_SF_LAC,2026-12-17,20:15,False
 Luke Farrell,TE,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,0.53,4.67,0.02,1.58,2026_15_SF_LAC,2026-12-17,20:15,False
 Brayden Willis,TE,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_SF_LAC,2026-12-17,20:15,False
-Mike Evans,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,2.56,51.29,0.2,6.06,2026_15_SF_LAC,2026-12-17,20:15,False
-Deebo Samuel,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,5.44,61.53,0.18,6.5,2026_15_SF_LAC,2026-12-17,20:15,False
+Mike Evans,WR,SF,Los Angeles Chargers,ACT,Limited,Achilles,0.88,,,,,,,,,2.25,45.14,0.18,5.33,2026_15_SF_LAC,2026-12-17,20:15,False
+Deebo Samuel,WR,SF,Los Angeles Chargers,ACT,Limited,Shoulder,0.88,,,,,,,,,4.79,54.15,0.16,5.72,2026_15_SF_LAC,2026-12-17,20:15,False
 Keenan Allen,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,2.84,34.94,0.05,3.77,2026_15_SF_LAC,2026-12-17,20:15,False
 Jordan Watkins,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,1.42,20.52,0.0,1.33,2026_15_SF_LAC,2026-12-17,20:15,False
 Brandin Cooks,WR,SF,Los Angeles Chargers,ACT,Active,,1.0,,,,,,,,,0.96,4.72,0.1,1.66,2026_15_SF_LAC,2026-12-17,20:15,False
@@ -368,17 +368,17 @@ Ray Davis,RB,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,1.6,5.99,0.01,0.22,1.2,0.01,
 Dalton Kincaid,TE,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,2.66,35.57,0.12,3.78,2026_15_CHI_BUF,2026-12-19,20:20,True
 Dawson Knox,TE,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,1.07,11.25,0.0,2.13,2026_15_CHI_BUF,2026-12-19,20:20,True
 Jackson Hawes,TE,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,0.17,1.29,0.0,0.78,2026_15_CHI_BUF,2026-12-19,20:20,True
-Keleki Latu,TE,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,0.32,8.22,0.07,1.22,2026_15_CHI_BUF,2026-12-19,20:20,True
+Keleki Latu,TE,BUF,Chicago Bears,ACT,DNP (Practice),Thumb,0.6,,,,,,,,,0.19,4.93,0.04,0.73,2026_15_CHI_BUF,2026-12-19,20:20,True
 DJ Moore,WR,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,5.26,81.65,0.61,9.62,2026_15_CHI_BUF,2026-12-19,20:20,True
 Khalil Shakir,WR,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,4.57,75.47,0.27,6.63,2026_15_CHI_BUF,2026-12-19,20:20,True
 Keon Coleman,WR,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,0.98,6.91,0.16,2.43,2026_15_CHI_BUF,2026-12-19,20:20,True
 Greg Dortch,WR,BUF,Chicago Bears,ACT,Active,,1.0,,,,,,,,,0.0,0.0,0.0,0.13,2026_15_CHI_BUF,2026-12-19,20:20,True
 Joshua Palmer,WR,BUF,Chicago Bears,RES,IR / Reserve,,0.0,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_CHI_BUF,2026-12-19,20:20,True
 Caleb Williams,QB,CHI,Buffalo Bills,ACT,Active,,1.0,28.8,44.08,333.53,2.13,0.53,,,,,,,,2026_15_CHI_BUF,2026-12-19,20:20,False
-D'Andre Swift,RB,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,12.95,47.58,0.67,1.93,11.23,0.12,,2026_15_CHI_BUF,2026-12-19,20:20,False
+D'Andre Swift,RB,CHI,Buffalo Bills,ACT,Active,Knee,1.0,,,,,,12.95,47.58,0.67,1.93,11.23,0.12,,2026_15_CHI_BUF,2026-12-19,20:20,False
 Kyle Monangai,RB,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,8.21,33.07,0.37,0.49,6.88,0.01,,2026_15_CHI_BUF,2026-12-19,20:20,False
 Roschon Johnson,RB,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,0.64,3.11,0.0,0.12,1.91,0.0,,2026_15_CHI_BUF,2026-12-19,20:20,False
-Colston Loveland,TE,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,,,,5.63,55.76,0.39,8.78,2026_15_CHI_BUF,2026-12-19,20:20,False
+Colston Loveland,TE,CHI,Buffalo Bills,ACT,DNP (Practice),Knee,0.6,,,,,,,,,3.38,33.46,0.23,5.27,2026_15_CHI_BUF,2026-12-19,20:20,False
 Sam Roush,TE,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,,,,3.42,30.55,0.02,3.66,2026_15_CHI_BUF,2026-12-19,20:20,False
 Cole Kmet,TE,CHI,Buffalo Bills,RES,IR / Reserve,,0.0,,,,,,,,,0.0,0.0,0.0,0.0,2026_15_CHI_BUF,2026-12-19,20:20,False
 Rome Odunze,WR,CHI,Buffalo Bills,ACT,Active,,1.0,,,,,,,,,5.18,76.21,0.52,8.1,2026_15_CHI_BUF,2026-12-19,20:20,False
