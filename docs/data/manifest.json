@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:38:37Z",
+  "generatedAt": "2026-12-20T23:08:30Z",
   "defaultWeekId": "2026-15",
   "weeks": [
     {
@@ -9,7 +9,7 @@
       "label": "2026 Week 15",
       "file": "week_15_2026.json",
       "games": 16,
-      "completedGames": 3,
+      "completedGames": 11,
       "players": 568,
       "hasActuals": true,
       "hasLgbm": true,
