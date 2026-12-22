@@ -1,0 +1,1113 @@
+[
+  {
+    "timestamp": "2026-12-22T23:05:29Z",
+    "season": 2026,
+    "week": 16,
+    "unplayedGamesChecked": 16,
+    "changesCount": 58,
+    "changes": [
+      {
+        "Name": "Colston Loveland",
+        "Position": "TE",
+        "Team": "CHI",
+        "game_id": "2026_16_GB_CHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "MarShawn Lloyd",
+        "Position": "RB",
+        "Team": "GB",
+        "game_id": "2026_16_GB_CHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Olamide Zaccheaus",
+        "Position": "WR",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Bucky Irving",
+        "Position": "RB",
+        "Team": "TB",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Quinshon Judkins",
+        "Position": "RB",
+        "Team": "CLE",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Isaiah Bond",
+        "Position": "WR",
+        "Team": "CLE",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Kimani Vidal",
+        "Position": "RB",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Tre' Harris",
+        "Position": "WR",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Ollie Gordon II",
+        "Position": "RB",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Tyler Shough",
+        "Position": "QB",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Barion Brown",
+        "Position": "WR",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Bryce Lance",
+        "Position": "WR",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Drake Maye",
+        "Position": "QB",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Jelani Woods",
+        "Position": "TE",
+        "Team": "NYJ",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Darren Waller",
+        "Position": "TE",
+        "Team": "CAR",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Kaden Wetjen",
+        "Position": "WR",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Jack Bech",
+        "Position": "WR",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Brandin Cooks",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Jacob Cowing",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Keleki Latu",
+        "Position": "TE",
+        "Team": "BUF",
+        "game_id": "2026_16_BUF_DEN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Drew Ogletree",
+        "Position": "TE",
+        "Team": "IND",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Marlin Klein",
+        "Position": "TE",
+        "Team": "HOU",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Kayshon Boutte",
+        "Position": "WR",
+        "Team": "HOU",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Dallas Goedert",
+        "Position": "TE",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Darius Cooper",
+        "Position": "WR",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Sione Vaki",
+        "Position": "RB",
+        "Team": "DET",
+        "game_id": "2026_16_NYG_DET",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "DeAndre Carter",
+        "Position": "WR",
+        "Team": "DET",
+        "game_id": "2026_16_NYG_DET",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Darnell Mooney",
+        "Position": "WR",
+        "Team": "NYG",
+        "game_id": "2026_16_NYG_DET",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Jake Ferguson",
+        "Position": "TE",
+        "Team": "DAL",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Trevor Lawrence",
+        "Position": "QB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "retrained"
+      },
+      {
+        "Name": "Josh Johnson",
+        "Position": "QB",
+        "Team": "ARI",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Teagan Quitoriano",
+        "Position": "TE",
+        "Team": "ARI",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Jack Strand",
+        "Position": "QB",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Jam Miller",
+        "Position": "RB",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Skyler Bell",
+        "Position": "WR",
+        "Team": "BUF",
+        "game_id": "2026_16_BUF_DEN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Case Keenum",
+        "Position": "QB",
+        "Team": "CHI",
+        "game_id": "2026_16_GB_CHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Salvon Ahmed",
+        "Position": "RB",
+        "Team": "CHI",
+        "game_id": "2026_16_GB_CHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Mitchell Tinsley",
+        "Position": "WR",
+        "Team": "CIN",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Camden Brown",
+        "Position": "WR",
+        "Team": "DAL",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Sam Ehlinger",
+        "Position": "QB",
+        "Team": "DEN",
+        "game_id": "2026_16_BUF_DEN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Isiah Pacheco",
+        "Position": "RB",
+        "Team": "DET",
+        "game_id": "2026_16_NYG_DET",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Tanner Arkin",
+        "Position": "TE",
+        "Team": "GB",
+        "game_id": "2026_16_GB_CHI",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Shane Buechele",
+        "Position": "QB",
+        "Team": "IND",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "CJ Williams",
+        "Position": "WR",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Brennan Presley",
+        "Position": "WR",
+        "Team": "LA",
+        "game_id": "2026_16_LA_SEA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Jake Browning",
+        "Position": "QB",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Carter Runyon",
+        "Position": "TE",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Dont'e Thornton Jr.",
+        "Position": "WR",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Brady Cook",
+        "Position": "QB",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Carson Wentz",
+        "Position": "QB",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Max Brosmer",
+        "Position": "QB",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Jeshaun Jones",
+        "Position": "WR",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Tim Patrick",
+        "Position": "WR",
+        "Team": "NYJ",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Eli Heidenreich",
+        "Position": "RB",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Nick Mullens",
+        "Position": "QB",
+        "Team": "SEA",
+        "game_id": "2026_16_LA_SEA",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Easton Stick",
+        "Position": "QB",
+        "Team": "TB",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Athan Kaliakmanis",
+        "Position": "QB",
+        "Team": "WAS",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Robert Henry Jr.",
+        "Position": "RB",
+        "Team": "WAS",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "INA",
+          "st": "Inactive",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      }
+    ]
+  }
+]
