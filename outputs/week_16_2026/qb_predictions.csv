@@ -1,5 +1,4 @@
 Name,Position,Team,Opponent,Roster_Status,Injury_Status,Injury,Availability_Mult,completions,attempts,passing_yards,passing_tds,passing_interceptions,game_id,gameday,gametime,is_home
-Joe Milton III,QB,PHI,Houston Texans,ACT,Active,,1.0,21.05,28.59,385.33,1.46,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True
 Kyle McCord,QB,MIA,Los Angeles Chargers,ACT,Active,,1.0,26.98,45.69,377.14,1.26,0.15,2026_16_LAC_MIA,2026-12-27,13:00,True
 Trevor Lawrence,QB,JAX,Dallas Cowboys,ACT,Active,,1.0,23.38,37.46,361.52,8.62,0.52,2026_16_JAX_DAL,2026-12-27,20:20,False
 Patrick Mahomes,QB,KC,San Francisco 49ers,ACT,Active,,1.0,29.04,39.69,351.03,4.65,0.0,2026_16_SF_KC,2026-12-27,16:25,True
@@ -11,13 +10,14 @@ Jordan Love,QB,GB,Chicago Bears,ACT,Active,,1.0,19.98,32.46,294.07,1.88,0.91,202
 C.J. Stroud,QB,HOU,Philadelphia Eagles,ACT,Active,,1.0,23.73,35.16,292.68,3.0,0.37,2026_16_HOU_PHI,2026-12-24,20:15,False
 Jacoby Brissett,QB,BAL,Cleveland Browns,ACT,Active,,1.0,24.76,42.96,286.35,1.33,0.43,2026_16_CLE_BAL,2026-12-27,13:00,True
 Fernando Mendoza,QB,LV,Tennessee Titans,ACT,Active,,1.0,21.7,33.65,282.32,1.47,0.62,2026_16_TEN_LV,2026-12-27,16:05,True
-Joe Burrow,QB,CIN,Indianapolis Colts,ACT,Active,,1.0,20.94,32.13,280.78,2.71,0.26,2026_16_CIN_IND,2026-12-26,16:30,False
 Kyler Murray,QB,MIN,Washington Commanders,ACT,Active,,1.0,23.05,37.61,278.11,2.69,1.07,2026_16_WAS_MIN,2026-12-26,20:00,True
 Cam Ward,QB,TEN,Las Vegas Raiders,ACT,Active,,1.0,18.56,24.02,273.82,2.04,0.0,2026_16_TEN_LV,2026-12-27,16:05,False
 Caleb Williams,QB,CHI,Green Bay Packers,ACT,Active,,1.0,24.4,37.95,262.9,2.6,1.6,2026_16_GB_CHI,2026-12-25,13:00,True
 Tommy DeVito,QB,NE,New York Jets,ACT,Active,,1.0,22.71,38.25,252.29,2.03,0.61,2026_16_NE_NYJ,2026-12-27,13:00,False
+Joe Burrow,QB,CIN,Indianapolis Colts,ACT,Limited,Ribs,0.88,18.43,28.27,247.09,2.38,0.23,2026_16_CIN_IND,2026-12-26,16:30,False
 Drake Maye,QB,NE,New York Jets,ACT,Active,,1.0,17.68,25.08,237.39,2.55,0.12,2026_16_NE_NYJ,2026-12-27,13:00,False
 Anthony Richardson Sr.,QB,IND,Cincinnati Bengals,ACT,Active,,1.0,27.16,47.93,236.77,0.0,0.0,2026_16_CIN_IND,2026-12-26,16:30,True
+Joe Milton III,QB,PHI,Houston Texans,ACT,DNP (Practice),Ankle,0.6,12.63,17.15,231.2,0.88,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True
 Shedeur Sanders,QB,CLE,Baltimore Ravens,ACT,Active,,1.0,22.57,25.74,224.32,0.85,0.37,2026_16_CLE_BAL,2026-12-27,13:00,False
 Bryce Young,QB,CAR,Pittsburgh Steelers,ACT,Active,,1.0,21.32,37.57,220.88,0.87,0.61,2026_16_CAR_PIT,2026-12-27,13:00,False
 Brock Purdy,QB,SF,Kansas City Chiefs,ACT,Active,,1.0,19.04,28.89,213.02,0.54,0.54,2026_16_SF_KC,2026-12-27,16:25,False
@@ -29,10 +29,10 @@ Tyler Shough,QB,NO,Arizona Cardinals,ACT,Active,,1.0,18.53,28.07,180.98,1.69,0.4
 Justin Herbert,QB,LAC,Miami Dolphins,ACT,Active,,1.0,17.37,25.15,179.04,0.47,0.94,2026_16_LAC_MIA,2026-12-27,13:00,False
 Baker Mayfield,QB,TB,Atlanta Falcons,ACT,Active,,1.0,14.16,23.35,164.11,0.5,0.51,2026_16_TB_ATL,2026-12-27,13:00,False
 Malik Willis,QB,MIA,Los Angeles Chargers,ACT,Active,,1.0,13.19,22.8,140.77,0.44,0.87,2026_16_LAC_MIA,2026-12-27,13:00,True
-Matthew Stafford,QB,LA,Seattle Seahawks,ACT,Active,,1.0,15.66,23.85,132.46,0.67,0.45,2026_16_LA_SEA,2026-12-25,20:15,False
+Matthew Stafford,QB,LA,Seattle Seahawks,ACT,Active,Elbow,1.0,15.66,23.85,132.46,0.67,0.45,2026_16_LA_SEA,2026-12-25,20:15,False
 Bo Nix,QB,DEN,Buffalo Bills,ACT,Active,,1.0,12.92,21.09,109.74,0.84,0.0,2026_16_BUF_DEN,2026-12-25,16:30,True
 Marcus Mariota,QB,WAS,Minnesota Vikings,ACT,Active,,1.0,4.34,8.37,79.25,0.0,0.01,2026_16_WAS_MIN,2026-12-26,20:00,False
-Jayden Daniels,QB,WAS,Minnesota Vikings,ACT,Active,,1.0,7.54,13.7,76.9,0.17,0.36,2026_16_WAS_MIN,2026-12-26,20:00,False
+Jayden Daniels,QB,WAS,Minnesota Vikings,ACT,Active,Elbow,1.0,7.54,13.7,76.9,0.17,0.36,2026_16_WAS_MIN,2026-12-26,20:00,False
 Tanner McKee,QB,PHI,Houston Texans,ACT,Active,,1.0,2.29,6.45,19.49,0.02,0.65,2026_16_HOU_PHI,2026-12-24,20:15,True
 Jameis Winston,QB,NYG,Detroit Lions,ACT,Active,,1.0,0.0,0.84,2.7,0.0,0.07,2026_16_NYG_DET,2026-12-28,20:15,False
 Mac Jones,QB,SF,Kansas City Chiefs,ACT,Active,,1.0,0.0,0.07,0.16,0.0,0.0,2026_16_SF_KC,2026-12-27,16:25,False
