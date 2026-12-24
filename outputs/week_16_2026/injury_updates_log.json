@@ -1840,5 +1840,1401 @@
         "action": "lgbm_refresh"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-24T23:11:27Z",
+    "season": 2026,
+    "week": 16,
+    "unplayedGamesChecked": 16,
+    "changesCount": 73,
+    "changes": [
+      {
+        "Name": "Bijan Robinson",
+        "Position": "RB",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Kyle Pitts Sr.",
+        "Position": "TE",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Foot",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Drake London",
+        "Position": "WR",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Concussion",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Olamide Zaccheaus",
+        "Position": "WR",
+        "Team": "ATL",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Illness",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Bucky Irving",
+        "Position": "RB",
+        "Team": "TB",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Ankle",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Kameron Johnson",
+        "Position": "WR",
+        "Team": "TB",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Josh Cuevas",
+        "Position": "TE",
+        "Team": "BAL",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Concussion",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Quinshon Judkins",
+        "Position": "RB",
+        "Team": "CLE",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Concussion",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "KC Concepcion",
+        "Position": "WR",
+        "Team": "CLE",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Malachi Corley",
+        "Position": "WR",
+        "Team": "CLE",
+        "game_id": "2026_16_CLE_BAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Quadricep",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Kimani Vidal",
+        "Position": "RB",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "David Njoku",
+        "Position": "TE",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Foot",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Tre' Harris",
+        "Position": "WR",
+        "Team": "LAC",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Back",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Malik Willis",
+        "Position": "QB",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Groin",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Ollie Gordon II",
+        "Position": "RB",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ankle",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Jaylen Wright",
+        "Position": "RB",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Shoulder",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Jeremiyah Love",
+        "Position": "RB",
+        "Team": "ARI",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Ankle",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Tyler Shough",
+        "Position": "QB",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Shoulder",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Jordyn Tyson",
+        "Position": "WR",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Barion Brown",
+        "Position": "WR",
+        "Team": "NO",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Tommy DeVito",
+        "Position": "QB",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Chest",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Drake Maye",
+        "Position": "QB",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Fibula",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Rhamondre Stevenson",
+        "Position": "RB",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "TreVeyon Henderson",
+        "Position": "RB",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Illness",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "DeMario Douglas",
+        "Position": "WR",
+        "Team": "NE",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ankle",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Jeremy Ruckert",
+        "Position": "TE",
+        "Team": "NYJ",
+        "game_id": "2026_16_NE_NYJ",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Elbow",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Bryce Young",
+        "Position": "QB",
+        "Team": "CAR",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Foot",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Chuba Hubbard",
+        "Position": "RB",
+        "Team": "CAR",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Darren Waller",
+        "Position": "TE",
+        "Team": "CAR",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Mason Rudolph",
+        "Position": "QB",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Hamstring",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Pat Freiermuth",
+        "Position": "TE",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Darnell Washington",
+        "Position": "TE",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Michael Pittman Jr.",
+        "Position": "WR",
+        "Team": "PIT",
+        "game_id": "2026_16_CAR_PIT",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Brock Bowers",
+        "Position": "TE",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ankle",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Michael Mayer",
+        "Position": "TE",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Jack Bech",
+        "Position": "WR",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Neck",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Dareke Young",
+        "Position": "WR",
+        "Team": "LV",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Hand",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Carnell Tate",
+        "Position": "WR",
+        "Team": "TEN",
+        "game_id": "2026_16_TEN_LV",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Ankle",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Patrick Mahomes",
+        "Position": "QB",
+        "Team": "KC",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Knee",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Rashee Rice",
+        "Position": "WR",
+        "Team": "KC",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Knee",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Christian McCaffrey",
+        "Position": "RB",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Mike Evans",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Achilles",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Deebo Samuel",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Shoulder",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Keenan Allen",
+        "Position": "WR",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active (Rest)",
+          "inj": "Not injury related - resting player",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Colbie Young",
+        "Position": "WR",
+        "Team": "CIN",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ribs",
+          "av": 0.88
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Ribs",
+          "av": 0.6
+        },
+        "action": "rescaled (0.88 -> 0.60)"
+      },
+      {
+        "Name": "Drew Ogletree",
+        "Position": "TE",
+        "Team": "IND",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Knee",
+          "av": 1.0
+        },
+        "action": "rescaled (0.88 -> 1.00)"
+      },
+      {
+        "Name": "Anthony Gould",
+        "Position": "WR",
+        "Team": "IND",
+        "game_id": "2026_16_CIN_IND",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Knee",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "T.J. Hockenson",
+        "Position": "TE",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Chest",
+          "av": 0.88
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Chest",
+          "av": 1.0
+        },
+        "action": "rescaled (0.88 -> 1.00)"
+      },
+      {
+        "Name": "Stefon Diggs",
+        "Position": "WR",
+        "Team": "WAS",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "rescaled (0.60 -> 0.88)"
+      },
+      {
+        "Name": "Marlin Klein",
+        "Position": "TE",
+        "Team": "HOU",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Concussion",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Out",
+          "inj": "Concussion",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Tank Dell",
+        "Position": "WR",
+        "Team": "HOU",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Abdomen",
+          "av": 0.88
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Questionable",
+          "inj": "Abdomen",
+          "av": 0.85
+        },
+        "action": "rescaled (0.88 -> 0.85)"
+      },
+      {
+        "Name": "Joe Milton III",
+        "Position": "QB",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Ankle",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Ankle",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Saquon Barkley",
+        "Position": "RB",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Neck",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Neck",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Will Shipley",
+        "Position": "RB",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Abdomen",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Out",
+          "inj": "Abdomen",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Darius Cooper",
+        "Position": "WR",
+        "Team": "PHI",
+        "game_id": "2026_16_HOU_PHI",
+        "old": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Knee",
+          "av": 0.6
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Out",
+          "inj": "Knee",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Irv Charles",
+        "Position": "WR",
+        "Team": "SEA",
+        "game_id": "2026_16_LA_SEA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ribs",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Tyler Goodson",
+        "Position": "RB",
+        "Team": "DAL",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Knee",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Jake Ferguson",
+        "Position": "TE",
+        "Team": "DAL",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "action": "zeroed"
+      },
+      {
+        "Name": "Trevor Lawrence",
+        "Position": "QB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Concussion",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Bhayshul Tuten",
+        "Position": "RB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Ankle",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "LeQuint Allen Jr.",
+        "Position": "RB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Shoulder",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Chris Rodriguez Jr.",
+        "Position": "RB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Neck",
+          "av": 0.88
+        },
+        "action": "rescaled (1.00 -> 0.88)"
+      },
+      {
+        "Name": "Parker Washington",
+        "Position": "WR",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Shoulder",
+          "av": 1.0
+        },
+        "action": "rescaled (1.00 -> 1.00)"
+      },
+      {
+        "Name": "Travis Hunter",
+        "Position": "WR",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Thumb",
+          "av": 0.6
+        },
+        "action": "rescaled (1.00 -> 0.60)"
+      },
+      {
+        "Name": "Kedon Slovis",
+        "Position": "QB",
+        "Team": "ARI",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Chest",
+          "av": 0.6
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Ke'Shawn Williams",
+        "Position": "WR",
+        "Team": "ARI",
+        "game_id": "2026_16_ARI_NO",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Knee",
+          "av": 0.88
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Camden Brown",
+        "Position": "WR",
+        "Team": "DAL",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Collarbone",
+          "av": 0.88
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Quinn Ewers",
+        "Position": "QB",
+        "Team": "JAX",
+        "game_id": "2026_16_JAX_DAL",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Hip",
+          "av": 0.88
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Jalen Reagor",
+        "Position": "WR",
+        "Team": "MIA",
+        "game_id": "2026_16_LAC_MIA",
+        "old": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "DNP (Practice)",
+          "inj": "Groin",
+          "av": 0.6
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Carson Wentz",
+        "Position": "QB",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "ACT",
+          "st": "Limited",
+          "inj": "Back",
+          "av": 0.88
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "Back",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Josh Oliver",
+        "Position": "TE",
+        "Team": "MIN",
+        "game_id": "2026_16_WAS_MIN",
+        "old": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Biceps",
+          "av": 0.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Isaac Guerendo",
+        "Position": "RB",
+        "Team": "SF",
+        "game_id": "2026_16_SF_KC",
+        "old": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "RES",
+          "st": "IR / Reserve",
+          "inj": "Pectoral",
+          "av": 0.0
+        },
+        "action": "lgbm_refresh"
+      },
+      {
+        "Name": "Craig Reynolds",
+        "Position": "RB",
+        "Team": "TB",
+        "game_id": "2026_16_TB_ATL",
+        "old": {
+          "rs": "DEV",
+          "st": "Practice Squad",
+          "inj": "",
+          "av": 0.0
+        },
+        "new": {
+          "rs": "ACT",
+          "st": "Active",
+          "inj": "",
+          "av": 1.0
+        },
+        "action": "lgbm_refresh"
+      }
+    ]
   }
 ]
