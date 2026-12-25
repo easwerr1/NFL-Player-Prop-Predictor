@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T23:11:33Z",
+  "generatedAt": "2026-12-25T23:03:18Z",
   "defaultWeekId": "2026-16",
   "weeks": [
     {
@@ -9,9 +9,9 @@
       "label": "2026 Week 16",
       "file": "week_16_2026.json",
       "games": 16,
-      "completedGames": 0,
+      "completedGames": 2,
       "players": 571,
-      "hasActuals": false,
+      "hasActuals": true,
       "hasLgbm": true,
       "hasVegas": true
     },
