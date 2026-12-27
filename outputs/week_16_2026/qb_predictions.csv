@@ -37,8 +37,8 @@ Lamar Jackson,QB,BAL,Cleveland Browns,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,
 Deshaun Watson,QB,CLE,Baltimore Ravens,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_CLE_BAL,2026-12-27,13:00,False
 Tyler Huntley,QB,BAL,Cleveland Browns,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_CLE_BAL,2026-12-27,13:00,True
 Jalon Daniels,QB,TB,Atlanta Falcons,ACT,Active,,1.0,0.09,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,False
-Mason Rudolph,QB,PIT,Carolina Panthers,ACT,Out,Hamstring,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_CAR_PIT,2026-12-27,13:00,True
-Drake Maye,QB,NE,New York Jets,ACT,Out,Fibula,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_NE_NYJ,2026-12-27,13:00,False
-Tyler Shough,QB,NO,Arizona Cardinals,ACT,Out,Shoulder,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_ARI_NO,2026-12-27,13:00,True
+Mason Rudolph,QB,PIT,Carolina Panthers,INA,Inactive,Hamstring,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_CAR_PIT,2026-12-27,13:00,True
+Drake Maye,QB,NE,New York Jets,INA,Inactive,Fibula,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_NE_NYJ,2026-12-27,13:00,False
+Tyler Shough,QB,NO,Arizona Cardinals,INA,Inactive,Shoulder,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_ARI_NO,2026-12-27,13:00,True
 Joe Milton III,QB,PHI,Houston Texans,RES,IR / Reserve,Ankle,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True
 Jalen Hurts,QB,PHI,Houston Texans,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True

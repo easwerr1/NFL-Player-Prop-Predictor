@@ -56,6 +56,7 @@ Brian Robinson Jr.,RB,ATL,Tampa Bay Buccaneers,ACT,Active,,1.0,4.77,14.15,0.0,1.
 Kimani Vidal,RB,LAC,Miami Dolphins,ACT,Questionable,Knee,0.85,4.57,13.93,0.05,1.84,9.71,0.0,2026_16_LAC_MIA,2026-12-27,13:00,False
 Sione Vaki,RB,DET,New York Giants,ACT,Active,Concussion,1.0,3.93,13.89,0.0,0.98,4.72,0.0,2026_16_NYG_DET,2026-12-28,20:15,True
 MarShawn Lloyd,RB,GB,Chicago Bears,ACT,Active,,1.0,3.37,13.7,0.25,0.8,5.65,0.0,2026_16_GB_CHI,2026-12-25,13:00,False
+Tyler Goodson,RB,DAL,Jacksonville Jaguars,ACT,Questionable,Knee,0.85,5.93,12.8,0.01,0.48,1.14,0.01,2026_16_JAX_DAL,2026-12-27,20:20,True
 Rachaad White,RB,WAS,Minnesota Vikings,ACT,Active,,1.0,3.42,11.7,0.11,0.48,3.44,0.03,2026_16_WAS_MIN,2026-12-26,20:00,False
 Devin Singletary,RB,NYG,Detroit Lions,ACT,Active,,1.0,4.52,11.64,0.0,0.63,4.0,0.24,2026_16_NYG_DET,2026-12-28,20:15,False
 Tyrone Tracy Jr.,RB,NYG,Detroit Lions,ACT,Active,,1.0,4.15,10.76,0.08,1.55,13.34,0.28,2026_16_NYG_DET,2026-12-28,20:15,False
@@ -84,23 +85,22 @@ DeeJay Dallas,RB,MIN,Washington Commanders,ACT,Active,,1.0,0.22,0.39,0.0,0.63,4.
 Khalil Herbert,RB,ATL,Tampa Bay Buccaneers,ACT,Active,,1.0,0.14,0.2,0.0,1.23,12.42,0.03,2026_16_TB_ATL,2026-12-27,13:00,True
 Anthony Tyus III,RB,CAR,Pittsburgh Steelers,ACT,Active,,1.0,0.0,0.04,0.0,0.0,0.0,0.0,2026_16_CAR_PIT,2026-12-27,13:00,False
 Jacob Saylors,RB,DET,New York Giants,ACT,Active,,1.0,0.03,0.02,0.0,0.04,0.0,0.0,2026_16_NYG_DET,2026-12-28,20:15,True
-Bucky Irving,RB,TB,Atlanta Falcons,ACT,Out,Ankle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,False
-Bijan Robinson,RB,ATL,Tampa Bay Buccaneers,ACT,Out,Knee,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,True
-CJ Donaldson,RB,NO,Arizona Cardinals,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_ARI_NO,2026-12-27,13:00,True
+Bijan Robinson,RB,ATL,Tampa Bay Buccaneers,INA,Inactive,Knee,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,True
+Bucky Irving,RB,TB,Atlanta Falcons,INA,Inactive,Ankle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,False
 Kenny Gainwell,RB,TB,Atlanta Falcons,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TB_ATL,2026-12-27,13:00,False
 Kene Nwangwu,RB,NYJ,New England Patriots,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_NE_NYJ,2026-12-27,13:00,True
 TreVeyon Henderson,RB,NE,New York Jets,RES,IR / Reserve,Illness,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_NE_NYJ,2026-12-27,13:00,False
+CJ Donaldson,RB,NO,Arizona Cardinals,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_ARI_NO,2026-12-27,13:00,True
 Jaydn Ott,RB,KC,San Francisco 49ers,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.02,0.0,2026_16_SF_KC,2026-12-27,16:25,True
-Julius Chestnut,RB,TEN,Las Vegas Raiders,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TEN_LV,2026-12-27,16:05,False
 Travis Homer,RB,PIT,Carolina Panthers,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_CAR_PIT,2026-12-27,13:00,True
 Trevor Etienne,RB,CAR,Pittsburgh Steelers,ACT,Active,,1.0,0.48,0.0,0.0,0.25,1.29,0.0,2026_16_CAR_PIT,2026-12-27,13:00,False
 Tyjae Spears,RB,TEN,Las Vegas Raiders,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TEN_LV,2026-12-27,16:05,False
-David Montgomery,RB,HOU,Philadelphia Eagles,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,False
+Julius Chestnut,RB,TEN,Las Vegas Raiders,ACT,Active,,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_TEN_LV,2026-12-27,16:05,False
 Zach Charbonnet,RB,SEA,Los Angeles Rams,ACT,Out,Concussion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_LA_SEA,2026-12-25,20:15,True
 Saquon Barkley,RB,PHI,Houston Texans,RES,IR / Reserve,Neck,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True
 Will Shipley,RB,PHI,Houston Texans,ACT,Out,Abdomen,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,True
-Jadarian Price,RB,SEA,Los Angeles Rams,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_LA_SEA,2026-12-25,20:15,True
+David Montgomery,RB,HOU,Philadelphia Eagles,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_HOU_PHI,2026-12-24,20:15,False
 George Holani,RB,SEA,Los Angeles Rams,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_LA_SEA,2026-12-25,20:15,True
 Velus Jones Jr.,RB,SEA,Los Angeles Rams,ACT,Active,,1.0,0.62,0.0,0.0,0.0,0.0,0.0,2026_16_LA_SEA,2026-12-25,20:15,True
-Tyler Goodson,RB,DAL,Jacksonville Jaguars,RES,IR / Reserve,Knee,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_JAX_DAL,2026-12-27,20:20,True
+Jadarian Price,RB,SEA,Los Angeles Rams,RES,IR / Reserve,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_LA_SEA,2026-12-25,20:15,True
 LeQuint Allen Jr.,RB,JAX,Dallas Cowboys,ACT,Out,Shoulder,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2026_16_JAX_DAL,2026-12-27,20:20,False
