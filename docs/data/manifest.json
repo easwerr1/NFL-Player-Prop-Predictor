@@ -1,7 +1,33 @@
 {
-  "generatedAt": "2026-12-28T17:20:06Z",
-  "defaultWeekId": "2026-14",
+  "generatedAt": "2026-12-28T17:24:11Z",
+  "defaultWeekId": "2026-16",
   "weeks": [
+    {
+      "id": "2026-16",
+      "season": 2026,
+      "week": 16,
+      "label": "2026 Week 16",
+      "file": "week_16_2026.json",
+      "games": 16,
+      "completedGames": 15,
+      "players": 571,
+      "hasActuals": true,
+      "hasLgbm": true,
+      "hasVegas": true
+    },
+    {
+      "id": "2026-15",
+      "season": 2026,
+      "week": 15,
+      "label": "2026 Week 15",
+      "file": "week_15_2026.json",
+      "games": 16,
+      "completedGames": 16,
+      "players": 568,
+      "hasActuals": true,
+      "hasLgbm": true,
+      "hasVegas": true
+    },
     {
       "id": "2026-14",
       "season": 2026,
