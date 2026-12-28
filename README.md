@@ -8,7 +8,8 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 
 ## Features
 
-- **Global LightGBM (v2, Default Model):** Integrated into both `lgbm_model.py` and `FinalProject.ipynb` (`process_nfl_games_predictions(..., model_type="lgbm")` + `run_lgbm_week_predictions`). Trains across **2021–2026** strictly prior to the target week using rolling/EWMA usage (snap %, target share, carry share, air yards, WOPR), Vegas implied totals/spreads &amp; weather, shrunk position-specific opponent defense (`k = 4`), vacated teammate workload from injured players, returning `<5`-game player coverage, and **QB rushing props** (`rushing_yards`, `rushing_tds`).
+- **Global LightGBM (v2, Default Model):** Integrated into both `lgbm_model.py` and `FinalProject.ipynb` (`process_nfl_games_predictions(..., model_type="lgbm")` + `run_lgbm_week_predictions`). Trains across **2021–2026** strictly prior to the target week using rolling/EWMA usage, Vegas implied totals/spreads &amp; weather, vacated offensive workload, **non-linear defense features** (`defense_model.py`: PFR pass-rush/coverage rates + missing Secondary/Front-7 defensive snaps), and **QB rushing props**.
+- **Leak-Free Defense Model Ablation (`benchmark_defense.py`, `2026 Weeks 6–16`, `n = 3,543`):** Adding PFR defensive pass-rush/coverage + defensive unit injuries (`L3_pfr_def_inj`, 189 feats) beat the baseline (`M0`, `4.3018` MAE, `r = 0.6771`) with **`4.2835` MAE** (`r = 0.6790`), improving all 4 positions (`QB 5.916`, `RB 4.262`, `WR 4.344`, `TE 3.430`). The dashboard shows exact counterfactual **`pred(actual defense) − pred(league-avg defense)` Matchup Impact** in PPR points and yards.
 - **Dual Neural Architectures (`FinalProject.ipynb`):** Retains per-player **LSTM** and **SimpleRNN** sequence models (`week <= N - 1`, `time_steps = 4`) for side-by-side comparison.
 - **Vegas / DraftKings Game &amp; Player Prop Lines (`vegas_lines.py`):**
   - Displays live **Spread**, **Over/Under Total** (with opening-line movement), **Moneyline**, and **Implied Team Scores** on every matchup card.
@@ -30,7 +31,9 @@ Point-in-time NFL player stat projections (**QB**, **RB**, **WR**, **TE**) power
 ```text
 nfl-stats-predictor/
 ├── FinalProject.ipynb         # Main notebook (LightGBM v2 default + LSTM/SimpleRNN + Vegas bet helpers)
-├── lgbm_model.py              # v2 Global LightGBM (2021-2026) & Rolling Baseline CLI predictor
+├── defense_model.py           # Leak-free defense features (PFR, defensive injuries, Ridge SoS & PBP context)
+├── lgbm_model.py              # v2 Global LightGBM (2021-2026) + counterfactual Matchup Impact predictor
+├── benchmark_defense.py       # 11-week (2026 W6-W16) leak-free defense ablation & pruning benchmark
 ├── vegas_lines.py             # Live DraftKings/Vegas game & player prop fetcher + EV bet scorer
 ├── benchmark_models.py        # Strict point-in-time W6-W13 & 4-model W12-W13 benchmark runner
 ├── run_week_predictions.py    # CLI runner to generate full-slate LSTM or SimpleRNN CSVs

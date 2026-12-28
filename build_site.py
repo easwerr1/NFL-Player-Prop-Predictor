@@ -341,7 +341,13 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
     if has_lgbm:
         lgbm_df = pd.read_csv(lgbm_csv)
         lgbm_df["Injury"] = lgbm_df["Injury"].fillna("")
-        lgbm_renames = {c: f"{c}_lgbm" for c in META_COLS + all_stat_union if c in lgbm_df.columns}
+        lg_extra_cols = [
+            "Matchup_PPR_Delta", "Matchup_Yds_Delta", "Matchup_Grade",
+            "Opp_Ridge_Pos_FPTS", "Opp_Def_Pass_EPA", "Opp_Def_Rush_EPA",
+            "Def_Pfr_Pressure_Rate", "Def_Pfr_Comp_Pct", "Def_Pfr_Missed_Tackle_Pct",
+            "Def_Vac_Sec", "Def_Vac_Front7",
+        ]
+        lgbm_renames = {c: f"{c}_lgbm" for c in META_COLS + all_stat_union + lg_extra_cols if c in lgbm_df.columns}
         merged["_has_v1"] = True
         lgbm_sub = lgbm_df[KEY_COLS + list(lgbm_renames.keys())].rename(columns=lgbm_renames)
         lgbm_sub["_has_lgbm"] = True
@@ -507,6 +513,26 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
         player_name_str = str(r["Name"])
         pkey = (game_id, team, player_name_str)
         player_id_by_key[pkey] = pid_int
+
+        md_val = None
+        myd_val = None
+        mg_val = None
+        od_obj = None
+        if has_lgbm_row and pd.notna(r.get("Matchup_PPR_Delta_lgbm")):
+            md_val = round(float(r["Matchup_PPR_Delta_lgbm"]), 2)
+            myd_val = round(float(r["Matchup_Yds_Delta_lgbm"]), 1) if pd.notna(r.get("Matchup_Yds_Delta_lgbm")) else 0.0
+            mg_val = str(r.get("Matchup_Grade_lgbm") or "Neutral")
+            od_obj = {
+                "pe": round(float(r["Opp_Def_Pass_EPA_lgbm"]), 3) if pd.notna(r.get("Opp_Def_Pass_EPA_lgbm")) else 0.0,
+                "re": round(float(r["Opp_Def_Rush_EPA_lgbm"]), 3) if pd.notna(r.get("Opp_Def_Rush_EPA_lgbm")) else 0.0,
+                "rp": round(float(r["Opp_Ridge_Pos_FPTS_lgbm"]), 2) if pd.notna(r.get("Opp_Ridge_Pos_FPTS_lgbm")) else 0.0,
+                "pr": round(float(r["Def_Pfr_Pressure_Rate_lgbm"]), 3) if pd.notna(r.get("Def_Pfr_Pressure_Rate_lgbm")) else 0.25,
+                "cp": round(float(r["Def_Pfr_Comp_Pct_lgbm"]), 3) if pd.notna(r.get("Def_Pfr_Comp_Pct_lgbm")) else 0.64,
+                "mt": round(float(r["Def_Pfr_Missed_Tackle_Pct_lgbm"]), 3) if pd.notna(r.get("Def_Pfr_Missed_Tackle_Pct_lgbm")) else 0.09,
+                "vs": round(float(r["Def_Vac_Sec_lgbm"]), 2) if pd.notna(r.get("Def_Vac_Sec_lgbm")) else 0.0,
+                "vf": round(float(r["Def_Vac_Front7_lgbm"]), 2) if pd.notna(r.get("Def_Vac_Front7_lgbm")) else 0.0,
+            }
+
         players_list.append({
             "id": pid_int,
             "n": player_name_str,
@@ -516,6 +542,10 @@ def build_week_payload(season: int, week: int, week_dir: Path, ns: dict) -> tupl
             "g": game_id,
             "h": 1 if bool(r["is_home"]) else 0,
             "m": def_mult,
+            "md": md_val,
+            "myd": myd_val,
+            "mg": mg_val,
+            "od": od_obj,
             "rs": str(r["Roster_Status"]),
             "st": str(r["Injury_Status"]),
             "inj": "" if pd.isna(r["Injury"]) else str(r["Injury"]),

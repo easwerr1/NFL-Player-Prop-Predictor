@@ -127,8 +127,28 @@ def _safe_int(val) -> int | None:
 
 
 def load_empirical_sigmas() -> dict[str, dict[str, float]]:
-    """Load out-of-sample LightGBM RMSE per (position, stat) from benchmark JSON with safe fallbacks."""
+    """Load out-of-sample LightGBM RMSE per (position, stat) from latest ablation/benchmark JSON."""
     sigmas = {pos: dict(vals) for pos, vals in DEFAULT_PROP_SIGMAS.items()}
+    lean_file = PROJECT_DIR / "outputs" / "benchmarks" / "defense_lean_combos_2026.json"
+    if lean_file.exists():
+        try:
+            ldata = json.loads(lean_file.read_text(encoding="utf-8"))
+            by_pos = (ldata.get("L3_pfr_def_inj", {}).get("metrics", {}) or {}).get("by_position", {})
+            for pos, pdata in by_pos.items():
+                if pos not in sigmas:
+                    continue
+                for stat, sm in (pdata.get("props") or {}).items():
+                    rmse = _safe_float(sm.get("rmse"))
+                    if rmse and rmse > 0.1:
+                        sigmas[pos][stat] = round(rmse, 2)
+            if "rushing_yards" in sigmas["RB"] and "receiving_yards" in sigmas["RB"]:
+                sigmas["RB"]["scrimmage_yards"] = round(
+                    math.sqrt(sigmas["RB"]["rushing_yards"] ** 2 + sigmas["RB"]["receiving_yards"] ** 2),
+                    2,
+                )
+            return sigmas
+        except Exception:
+            pass
     bench_file = PROJECT_DIR / "outputs" / "benchmarks" / "model_benchmark_2026_w6_w13.json"
     if bench_file.exists():
         try:

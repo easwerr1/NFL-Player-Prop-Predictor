@@ -21,7 +21,57 @@ import pandas as pd
 PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_DIR))
 
+from defense_model import build_defense_feature_bundle  # noqa: E402
 from run_week_predictions import load_notebook_namespace  # noqa: E402
+
+# Winning pruned defense feature groups verified via 11-week leak-free ablation (L3_pfr_def_inj: 4.2835 MAE vs 4.3018 M0)
+ACTIVE_DEFENSE_GROUPS = ("pfr", "def_inj")
+
+DEFENSE_DISPLAY_COLS = [
+    "Matchup_PPR_Delta",
+    "Matchup_Yds_Delta",
+    "Matchup_Grade",
+    "Opp_Ridge_Pos_FPTS",
+    "Opp_Def_Pass_EPA",
+    "Opp_Def_Rush_EPA",
+    "Def_Pfr_Pressure_Rate",
+    "Def_Pfr_Comp_Pct",
+    "Def_Pfr_Missed_Tackle_Pct",
+    "Def_Vac_Sec",
+    "Def_Vac_Front7",
+]
+
+
+def _calc_full_ppr_dict(pos: str, d: dict[str, float]) -> float:
+    if pos == "QB":
+        return (
+            d.get("passing_yards", 0.0) / 25.0
+            + d.get("passing_tds", 0.0) * 4.0
+            - d.get("passing_interceptions", 0.0) * 2.0
+            + d.get("rushing_yards", 0.0) / 10.0
+            + d.get("rushing_tds", 0.0) * 6.0
+        )
+    if pos == "RB":
+        return (
+            d.get("rushing_yards", 0.0) / 10.0
+            + d.get("rushing_tds", 0.0) * 6.0
+            + d.get("receptions", 0.0)
+            + d.get("receiving_yards", 0.0) / 10.0
+            + d.get("receiving_tds", 0.0) * 6.0
+        )
+    return (
+        d.get("receptions", 0.0)
+        + d.get("receiving_yards", 0.0) / 10.0
+        + d.get("receiving_tds", 0.0) * 6.0
+    )
+
+
+def _calc_primary_yds_dict(pos: str, d: dict[str, float]) -> float:
+    if pos == "QB":
+        return d.get("passing_yards", 0.0)
+    if pos == "RB":
+        return d.get("rushing_yards", 0.0) + d.get("receiving_yards", 0.0)
+    return d.get("receiving_yards", 0.0)
 
 LGBM_TARGET_COLS = {
     "QB": ["completions", "attempts", "passing_yards", "passing_tds", "passing_interceptions", "rushing_yards", "rushing_tds"],
@@ -505,6 +555,7 @@ class FeatureContext:
         # Sort chronologically per player
         ps["time_idx"] = ps["season"] * 100 + ps["week"]
         ps = ps.sort_values(["player_id", "time_idx"]).reset_index(drop=True)
+        self.ps_raw = ps[["season", "week", "team", "opponent_team", "position", "fantasy_points_ppr"]].copy()
 
         # Compute strictly prior shifted rolling features (shift(1)!)
         pgrp_all = ps.groupby("player_id", sort=False)
@@ -546,12 +597,21 @@ class FeatureContext:
         latest_df = pd.DataFrame(latest_dict, index=ps.index)
         self.ps_history = pd.concat([ps[["player_id", "clean_name", "position", "season", "week", "time_idx", "career_games", "games_played_season"]], latest_df], axis=1)
 
-        # Schedules, opponent defense, depth charts, availability & vacated workload
+        # Schedules, opponent defense (shrunk multipliers + PFR + defensive unit injuries + display context)
         self.sched_df = nfl.load_schedules(self.seasons).to_pandas()
         self.sched_team = _build_schedule_team_context(self.sched_df, self.ns)
         self.opp_def = _compute_opp_defense_lookup(ps, self.sched_team, shrink_k=4.0)
         self.dc_all = _norm_dc_all(self.seasons, self.sched_df, self.ns)
         self.avail_all, self.team_vac, self.pos_vac = _compute_availability_and_vacated(self.seasons, ps, self.ns)
+        self.def_bundle = build_defense_feature_bundle(self.seasons, self.ps_raw, self.sched_team, self.avail_all, self.ns)
+        self.active_def_cols = [
+            c for g in ACTIVE_DEFENSE_GROUPS for c in self.def_bundle.feature_groups.get(g, [])
+        ]
+        self.all_model_def_cols = [f"opp_def_{c}_mult" for c in DEF_TRACK_COLS] + self.active_def_cols
+        self.def_neutral_defaults = {
+            **{f"opp_def_{c}_mult": 1.0 for c in DEF_TRACK_COLS},
+            **{c: self.def_bundle.neutral_defaults[c] for c in self.active_def_cols},
+        }
 
         # Assemble training DataFrame (only rows where career_games >= 1 so shift(1) is defined)
         train_df = ps[ps["career_games"] >= 1].copy()
@@ -564,10 +624,16 @@ class FeatureContext:
         ]
         train_df = train_df.merge(self.sched_team[sched_cols], on=["season", "week", "team"], how="left")
 
-        # Join position-specific shrunk opponent defense multipliers
+        # Join position-specific shrunk opponent defense multipliers + winning advanced defense features (PFR + def_inj)
         train_df = train_df.merge(
             self.opp_def.rename(columns={"opp_team": "opponent_team"}),
             on=["season", "week", "opponent_team", "position"],
+            how="left",
+        )
+        tdef_keep = ["season", "week", "opp_team"] + self.active_def_cols
+        train_df = train_df.merge(
+            self.def_bundle.team_def_features[tdef_keep].rename(columns={"opp_team": "opponent_team"}),
+            on=["season", "week", "opponent_team"],
             how="left",
         )
 
@@ -603,8 +669,8 @@ class FeatureContext:
             train_df[c] = train_df[c].fillna(0.0)
 
         # Fill any missing context/defense columns
-        for col in [f"opp_def_{c}_mult" for c in DEF_TRACK_COLS]:
-            train_df[col] = train_df[col].fillna(1.0)
+        for col, dval in self.def_neutral_defaults.items():
+            train_df[col] = train_df[col].fillna(dval)
         for col in ("is_home", "team_spread", "total_line", "implied_team_total", "implied_opp_total", "team_rest", "opp_rest", "rest_diff", "div_game", "is_dome", "temp", "wind"):
             train_df[col] = train_df[col].fillna(train_df[col].median() if train_df[col].notna().any() else 0.0)
 
@@ -612,7 +678,7 @@ class FeatureContext:
             "is_home", "team_spread", "total_line", "implied_team_total", "implied_opp_total",
             "team_rest", "opp_rest", "rest_diff", "div_game", "is_dome", "temp", "wind",
             "depth_rank", "is_limited", "is_dnp_practice", "is_questionable", "is_rest_day",
-        ] + vac_cols + [f"opp_def_{c}_mult" for c in DEF_TRACK_COLS]
+        ] + vac_cols + [f"opp_def_{c}_mult" for c in DEF_TRACK_COLS] + self.active_def_cols
 
         self.feature_cols = self.roll_feature_names + self.context_feature_names
         for col in self.feature_cols:
@@ -634,6 +700,12 @@ class FeatureContext:
 
         week_sched = self.sched_team[(self.sched_team["season"] == season) & (self.sched_team["week"] == week)].set_index("team")
         opp_def_wk = self.opp_def[(self.opp_def["season"] == season) & (self.opp_def["week"] == week)].set_index(["opp_team", "position"])
+        tdef_wk = self.def_bundle.team_def_features[
+            (self.def_bundle.team_def_features["season"] == season) & (self.def_bundle.team_def_features["week"] == week)
+        ].set_index("opp_team")
+        pdef_wk = self.def_bundle.pos_def_features[
+            (self.def_bundle.pos_def_features["season"] == season) & (self.def_bundle.pos_def_features["week"] == week)
+        ].set_index(["opp_team", "position"]) if not self.def_bundle.pos_def_features.empty else pd.DataFrame()
         tvac_wk = self.team_vac[(self.team_vac["season"] == season) & (self.team_vac["week"] == week)].set_index("team")
         pvac_wk = self.pos_vac[(self.pos_vac["season"] == season) & (self.pos_vac["week"] == week)].set_index(["team", "position"])
 
@@ -718,7 +790,7 @@ class FeatureContext:
                 for c in ("vacated_same_pos_target_share", "vacated_same_pos_carry_share"):
                     rec[c] = 0.0
 
-            # Opponent defense multipliers
+            # Opponent defense multipliers + pruned PFR & defensive injury features + display context
             if (opp_abbr, pos) in opp_def_wk.index:
                 drow = opp_def_wk.loc[(opp_abbr, pos)]
                 for c in DEF_TRACK_COLS:
@@ -726,6 +798,33 @@ class FeatureContext:
             else:
                 for c in DEF_TRACK_COLS:
                     rec[f"opp_def_{c}_mult"] = 1.0
+
+            if opp_abbr in tdef_wk.index:
+                tdr = tdef_wk.loc[opp_abbr]
+                for c in self.active_def_cols:
+                    rec[c] = float(tdr[c])
+                rec["Opp_Def_Pass_EPA"] = round(float(tdr.get("def_pass_epa", 0.0)), 3)
+                rec["Opp_Def_Rush_EPA"] = round(float(tdr.get("def_rush_epa", 0.0)), 3)
+                rec["Def_Pfr_Pressure_Rate"] = round(float(tdr.get("def_pfr_pressure_rate", 0.25)), 3)
+                rec["Def_Pfr_Comp_Pct"] = round(float(tdr.get("def_pfr_comp_pct", 0.64)), 3)
+                rec["Def_Pfr_Missed_Tackle_Pct"] = round(float(tdr.get("def_pfr_missed_tackle_pct", 0.09)), 3)
+                rec["Def_Vac_Sec"] = round(float(tdr.get("def_vac_sec_snaps", 0.0)), 2)
+                rec["Def_Vac_Front7"] = round(float(tdr.get("def_vac_front7_snaps", 0.0)), 2)
+            else:
+                for c in self.active_def_cols:
+                    rec[c] = float(self.def_neutral_defaults[c])
+                rec["Opp_Def_Pass_EPA"] = 0.0
+                rec["Opp_Def_Rush_EPA"] = 0.0
+                rec["Def_Pfr_Pressure_Rate"] = 0.25
+                rec["Def_Pfr_Comp_Pct"] = 0.64
+                rec["Def_Pfr_Missed_Tackle_Pct"] = 0.09
+                rec["Def_Vac_Sec"] = 0.0
+                rec["Def_Vac_Front7"] = 0.0
+
+            if not pdef_wk.empty and (opp_abbr, pos) in pdef_wk.index:
+                rec["Opp_Ridge_Pos_FPTS"] = round(float(pdef_wk.loc[(opp_abbr, pos), "ridge_def_pos_fpts"]), 2)
+            else:
+                rec["Opp_Ridge_Pos_FPTS"] = 0.0
 
             rows.append(rec)
 
@@ -739,8 +838,12 @@ class FeatureContext:
         return inf_df.reset_index(drop=True)
 
 
-def _format_output_df(inf_df: pd.DataFrame, pred_matrix: dict[int, dict[str, float]]) -> pd.DataFrame:
-    """Format predictions to the exact column order used by run_week_predictions.py."""
+def _format_output_df(
+    inf_df: pd.DataFrame,
+    pred_matrix: dict[int, dict[str, float]],
+    matchup_matrix: dict[int, dict] | None = None,
+) -> pd.DataFrame:
+    """Format predictions to the exact column order used by run_week_predictions.py, plus counterfactual defense metrics."""
     all_stat_cols = [
         "completions", "attempts", "passing_yards", "passing_tds", "passing_interceptions",
         "carries", "rushing_yards", "rushing_tds",
@@ -751,6 +854,7 @@ def _format_output_df(inf_df: pd.DataFrame, pred_matrix: dict[int, dict[str, flo
         "Roster_Status", "Injury_Status", "Injury", "Availability_Mult",
         "game_id", "gameday", "gametime", "is_home",
     ]
+    extra_cols = DEFENSE_DISPLAY_COLS if matchup_matrix is not None else []
     rows = []
     for idx, r in inf_df.iterrows():
         out = {c: r[c] for c in meta_cols}
@@ -762,9 +866,18 @@ def _format_output_df(inf_df: pd.DataFrame, pred_matrix: dict[int, dict[str, flo
                 out[c] = round(max(0.0, float(preds.get(c, 0.0))), 2)
             else:
                 out[c] = np.nan
+        if matchup_matrix is not None:
+            mm = matchup_matrix.get(idx, {})
+            for ec in DEFENSE_DISPLAY_COLS:
+                if ec in mm:
+                    out[ec] = mm[ec]
+                elif ec in r.index:
+                    out[ec] = r[ec]
+                else:
+                    out[ec] = "Neutral" if ec == "Matchup_Grade" else 0.0
         rows.append(out)
     df = pd.DataFrame(rows)
-    return df[meta_cols + all_stat_cols]
+    return df[meta_cols + all_stat_cols + extra_cols]
 
 
 def predict_rolling_baseline(
@@ -817,6 +930,7 @@ def predict_lgbm_week(
     prior_train = ctx.train_df[ctx.train_df["time_idx"] < target_idx]
     feature_cols = ctx.feature_cols
     pred_matrix = {idx: {} for idx in inf_df.index}
+    neutral_matrix = {idx: {} for idx in inf_df.index}
     importances = {}
 
     for pos, targets in LGBM_TARGET_COLS.items():
@@ -829,7 +943,13 @@ def predict_lgbm_week(
         split = max(1, int(len(pos_train) * 0.85))
         X_tr = pos_train.iloc[:split][feature_cols].to_numpy(dtype=np.float32)
         X_va = pos_train.iloc[split:][feature_cols].to_numpy(dtype=np.float32)
-        X_inf = inf_df.loc[pos_inf_idx, feature_cols].to_numpy(dtype=np.float32)
+        inf_slice = inf_df.loc[pos_inf_idx, feature_cols]
+        X_inf = inf_slice.to_numpy(dtype=np.float32)
+        inf_neutral = inf_slice.copy()
+        for dcol, dval in ctx.def_neutral_defaults.items():
+            if dcol in inf_neutral.columns:
+                inf_neutral[dcol] = float(dval)
+        X_inf_neutral = inf_neutral.to_numpy(dtype=np.float32)
         importances[pos] = {}
 
         for stat in targets:
@@ -848,7 +968,7 @@ def predict_lgbm_week(
                 reg_alpha=1.0,
                 reg_lambda=5.0,
                 random_state=seed,
-                n_jobs=-1,
+                n_jobs=4,
                 verbose=-1,
             )
             if len(X_va) >= 30:
@@ -862,24 +982,45 @@ def predict_lgbm_week(
                 model.fit(X_tr, y_tr)
 
             raw_preds = np.maximum(0.0, model.predict(X_inf))
+            neut_preds = np.maximum(0.0, model.predict(X_inf_neutral))
             for k, row_idx in enumerate(pos_inf_idx):
                 av = float(inf_df.at[row_idx, "Availability_Mult"]) if use_injury_adjustment else 1.0
                 pred_matrix[row_idx][stat] = 0.0 if av == 0.0 else float(raw_preds[k]) * av
+                neutral_matrix[row_idx][stat] = 0.0 if av == 0.0 else float(neut_preds[k]) * av
 
             imp = pd.Series(model.feature_importances_, index=feature_cols).sort_values(ascending=False).head(12)
             importances[pos][stat] = {str(k): int(v) for k, v in imp.items()}
 
-    out_df = _format_output_df(inf_df, pred_matrix)
+    # Compute exact non-linear counterfactual Matchup Impact vs. league-average defense
+    matchup_matrix: dict[int, dict] = {}
+    for row_idx in inf_df.index:
+        pos = str(inf_df.at[row_idx, "Position"])
+        av = float(inf_df.at[row_idx, "Availability_Mult"]) if use_injury_adjustment else 1.0
+        if av == 0.0:
+            ppr_d = 0.0
+            yds_d = 0.0
+        else:
+            ppr_d = round(_calc_full_ppr_dict(pos, pred_matrix[row_idx]) - _calc_full_ppr_dict(pos, neutral_matrix[row_idx]), 2)
+            yds_d = round(_calc_primary_yds_dict(pos, pred_matrix[row_idx]) - _calc_primary_yds_dict(pos, neutral_matrix[row_idx]), 1)
+        grade = "Favorable" if ppr_d >= 0.6 else ("Tough" if ppr_d <= -0.6 else "Neutral")
+        matchup_matrix[row_idx] = {
+            "Matchup_PPR_Delta": ppr_d,
+            "Matchup_Yds_Delta": yds_d,
+            "Matchup_Grade": grade,
+        }
+
+    out_df = _format_output_df(inf_df, pred_matrix, matchup_matrix=matchup_matrix)
     return (out_df, importances) if return_importances else out_df
 
 
 def save_v2_outputs(df: pd.DataFrame, output_dir: Path, ns: dict) -> None:
     """Save all_predictions.csv and position-split CSVs using project schema."""
     output_dir.mkdir(parents=True, exist_ok=True)
+    rate_3dec = {"Opp_Def_Pass_EPA", "Opp_Def_Rush_EPA", "Def_Pfr_Pressure_Rate", "Def_Pfr_Comp_Pct", "Def_Pfr_Missed_Tackle_Pct"}
     numeric_cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c]) and c != "is_home"]
     out_rounded = df.copy()
     for col in numeric_cols:
-        out_rounded[col] = out_rounded[col].round(2)
+        out_rounded[col] = out_rounded[col].round(3 if col in rate_3dec else 2)
     out_rounded.to_csv(output_dir / "all_predictions.csv", index=False)
 
     sort_col_map = {

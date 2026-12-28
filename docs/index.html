@@ -244,7 +244,8 @@
     <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5 shadow-sm">
       <div class="font-semibold text-[var(--foreground)]">Notes &amp; Methodology</div>
       <ul class="list-disc pl-5 space-y-1">
-        <li><strong class="text-[var(--foreground)]">Models Compared:</strong> <strong>Global LightGBM (v2)</strong> trains across <code>2021–2026</code> strictly prior to the target week using rolling/EWMA usage (snap %, target share, carry share, air yards, WOPR), Vegas implied totals/spreads, weather, shrunk position-specific opponent defense, vacated teammate workload from injuries, and <strong>QB rushing props</strong> — alongside point-in-time <strong>LSTM</strong> &amp; <strong>SimpleRNN (v1)</strong> trained on Weeks <code>1..N-1</code>.</li>
+        <li><strong class="text-[var(--foreground)]">Models Compared:</strong> <strong>Global LightGBM (v2)</strong> trains across <code>2021–2026</code> strictly prior to the target week using rolling/EWMA usage (snap %, target share, carry share, air yards, WOPR), Vegas implied totals/spreads, weather, vacated offensive workload, shrunk multipliers, <strong>PFR defensive pass-rush/coverage rates</strong> (pressure, blitz, comp %, yds/tgt, aDOT, YAC/cmp, missed tackle %), and <strong>missing Secondary / Front-7 defensive snaps</strong> (verified winner in 11-week leak-free ablation: <code>4.2835</code> MAE vs. <code>4.3018</code>) — alongside v1 <strong>LSTM</strong> &amp; <strong>SimpleRNN</strong>.</li>
+        <li><strong class="text-[var(--foreground)]">Non-Linear Matchup Impact:</strong> Each player's <em>Favorable / Neutral / Tough</em> badge reports the exact counterfactual <code>pred(actual defense) &minus; pred(league-avg defense)</code> PPR delta (and yardage delta in the player modal) instead of a linear multiplier.</li>
         <li><strong class="text-[var(--foreground)]">Injury &amp; Roster Scaling:</strong> Pulled via <code>nflreadpy</code> (<code>load_rosters_weekly</code> &amp; <code>load_injuries</code>): <em>IR / Reserve</em>, <em>Inactive</em>, <em>Practice Squad</em>, and <em>Out</em> &rarr; <code>0.00x</code>; <em>Doubtful</em> &rarr; <code>0.25x</code>; <em>DNP (Practice)</em> &rarr; <code>0.60x</code>; <em>Questionable (DNP)</em> &rarr; <code>0.65x</code>; <em>Questionable</em> &rarr; <code>0.85x</code>; <em>Limited</em> &rarr; <code>0.88x</code>; <em>Active</em> &amp; veteran <em>Active (Rest)</em> &rarr; <code>1.00x</code>.</li>
         <li><strong class="text-[var(--foreground)]">Apples-to-Apples PPR Points:</strong> Head-to-head comparisons use Pass Yds/25 + Pass TD&times;4 &minus; INT&times;2 for QBs (matching v1 targets) and Rec + (Rush+Rec Yds)/10 + (Rush+Rec TD)&times;6 for RB/WR/TE; <em>LightGBM (v2)</em> also tracks QB Rushing Yards/TDs and Full QB PPR.</li>
         <li><strong class="text-[var(--foreground)]">Repository:</strong> <a class="underline hover:text-[var(--foreground)]" href="https://github.com/easwerr1/NFL-Player-Prop-Predictor" target="_blank" rel="noopener noreferrer">github.com/easwerr1/NFL-Player-Prop-Predictor</a></li>
@@ -731,14 +732,17 @@
         return `${fmtNum(m.targets)} tgt · ${fmtNum(m.rec)} rec · ${fmtNum(m.rec_yds)} yds · ${fmtNum(m.rec_td)} TD`;
       }
 
-      function diffBadgeHtml(diff, mult) {
+      function diffBadgeHtml(diff, mult, md = null) {
         let style = "background: var(--content); color: var(--muted-foreground); border: 1px solid var(--border);";
         if (diff === "Favorable") {
           style = "background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);";
         } else if (diff === "Tough") {
           style = "background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);";
         }
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap" style="${style}">${esc(diff)} <span class="tabular-nums opacity-80">${Number(mult).toFixed(2)}x</span></span>`;
+        const detail = (md !== null && md !== undefined && !isNaN(md))
+          ? `${Number(md) >= 0 ? "+" : ""}${Number(md).toFixed(1)} PPR`
+          : `${Number(mult).toFixed(2)}x`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap" style="${style}">${esc(diff)} <span class="tabular-nums opacity-85">${detail}</span></span>`;
       }
 
       function posBadgeHtml(pos) {
@@ -1239,7 +1243,7 @@
                   ${badge}
                   ${v2OnlyBadge}
                 </div>
-                <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult)}</div>
+                <div class="shrink-0">${diffBadgeHtml(p.diff, p.mult, p.md)}</div>
               </div>
               <div class="grid grid-cols-1 gap-1 text-xs">
                 ${actLine}
@@ -1267,7 +1271,7 @@
             </div>
             <div class="text-right shrink-0 flex flex-col items-end gap-1">
               <span class="text-xs font-semibold tabular-nums text-[var(--foreground)]">${fmtNum(singlePpr)} PPR</span>
-              ${diffBadgeHtml(p.diff, p.mult)}
+              ${diffBadgeHtml(p.diff, p.mult, p.md)}
             </div>
           </button>
         `;
@@ -1516,7 +1520,7 @@
             if (c.key === "pos") return `<td class="px-3 py-2.5 text-xs whitespace-nowrap">${posBadgeHtml(p.pos)}</td>`;
             if (c.key === "team") return `<td class="px-3 py-2.5 text-xs font-medium text-[var(--foreground)] whitespace-nowrap">${esc(p.team)}</td>`;
             if (c.key === "opp") return `<td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${p.home ? "vs" : "@"} ${esc(p.opp)}</td>`;
-            if (c.key === "diff") return `<td class="px-3 py-2.5 text-xs whitespace-nowrap">${diffBadgeHtml(p.diff, p.mult)}</td>`;
+            if (c.key === "diff") return `<td class="px-3 py-2.5 text-xs whitespace-nowrap">${diffBadgeHtml(p.diff, p.mult, p.md)}</td>`;
             if (c.key === "summary") return `<td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${esc(getColValue(p, c.key))}</td>`;
             if (c.key === "deltaPpr") return `<td class="px-3 py-2.5 text-xs text-right whitespace-nowrap">${deltaBadgeHtml(p.deltaPpr, 1)}</td>`;
             if (c.key === "errPpr") return `<td class="px-3 py-2.5 text-xs text-right whitespace-nowrap">${deltaBadgeHtml(p.errPpr, 1)}</td>`;
@@ -1979,8 +1983,16 @@
               <div class="text-xs text-[var(--muted-foreground)] mt-1">Roster: ${esc(p.rs)}${p.inj ? ` · ${esc(p.inj)}` : ""}</div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-              <div class="text-xs text-[var(--muted-foreground)] mb-1">Opponent Defense</div>
-              ${diffBadgeHtml(p.diff, p.mult)}
+              <div class="text-xs text-[var(--muted-foreground)] mb-1">Non-Linear Defense Matchup</div>
+              ${diffBadgeHtml(p.diff, p.mult, p.md)}
+              ${p.myd !== null && p.myd !== undefined ? `<div class="text-[11px] tabular-nums text-[var(--muted-foreground)] mt-1">Yds Impact: <strong class="text-[var(--foreground)]">${p.myd >= 0 ? "+" : ""}${Number(p.myd).toFixed(1)} yds</strong> vs avg D</div>` : ""}
+              ${p.od ? `
+                <div class="text-[11px] tabular-nums text-[var(--muted-foreground)] mt-1 leading-snug">
+                  Press ${(p.od.pr * 100).toFixed(0)}% · Comp ${(p.od.cp * 100).toFixed(0)}% · Miss ${(p.od.mt * 100).toFixed(1)}%<br/>
+                  Def Inj: Sec ${p.od.vs.toFixed(1)} / Fr7 ${p.od.vf.toFixed(1)}<br/>
+                  EPA (P/R): ${p.od.pe >= 0 ? "+" : ""}${p.od.pe.toFixed(2)} / ${p.od.re >= 0 ? "+" : ""}${p.od.re.toFixed(2)}${p.od.rp !== undefined ? ` · Ridge ${p.od.rp >= 0 ? "+" : ""}${p.od.rp.toFixed(1)}` : ""}
+                </div>
+              ` : ""}
             </div>
           </div>
           <div class="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--content)]/40 px-3">
@@ -2238,7 +2250,7 @@
           const avg = unpackStats(raw.p, avgArr);
           const act = raw.a ? unpackStats(raw.p, raw.a) : null;
           const hasActual = Boolean(act);
-          const diff = raw.m >= 1.05 ? "Favorable" : (raw.m <= 0.95 ? "Tough" : "Neutral");
+          const diff = raw.mg || (raw.m >= 1.05 ? "Favorable" : (raw.m <= 0.95 ? "Tough" : "Neutral"));
           const errRef = lg ? lg.ppr : (avg ? avg.ppr : null);
           return {
             id: raw.id,
@@ -2249,6 +2261,10 @@
             gid: raw.g,
             home: Boolean(raw.h),
             mult: raw.m,
+            md: raw.md ?? null,
+            myd: raw.myd ?? null,
+            mg: raw.mg || null,
+            od: raw.od || null,
             diff,
             rs: raw.rs || "ACT",
             st: raw.st || "Active",

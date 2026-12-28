@@ -1,0 +1,2869 @@
+{
+  "evalSeason": 2026,
+  "evalWeeks": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "keptGroups": [
+    "ridge",
+    "pbp",
+    "pfr",
+    "def_inj"
+  ],
+  "winnerId": "M3_plus_pfr",
+  "featureGroups": {
+    "ridge": [
+      "ridge_def_pass_epa",
+      "ridge_def_rush_epa",
+      "ridge_def_cpoe",
+      "ridge_def_pass_yds",
+      "ridge_def_rush_yds",
+      "ridge_def_pos_fpts"
+    ],
+    "pbp": [
+      "def_pass_epa",
+      "def_rush_epa",
+      "def_cpoe",
+      "def_pass_success",
+      "def_rush_success",
+      "def_pass_oe",
+      "def_deep_pass_rate",
+      "def_deep_epa",
+      "def_short_epa",
+      "def_middle_epa",
+      "def_yac_per_comp",
+      "def_air_yds_per_att",
+      "def_explosive_pass_rate",
+      "def_explosive_rush_rate",
+      "def_sack_rate",
+      "def_plays_faced"
+    ],
+    "pfr": [
+      "def_pfr_pressure_rate",
+      "def_pfr_blitz_rate",
+      "def_pfr_comp_pct",
+      "def_pfr_yds_per_tgt",
+      "def_pfr_adot",
+      "def_pfr_yac_per_cmp",
+      "def_pfr_missed_tackle_pct"
+    ],
+    "def_inj": [
+      "def_vac_sec_snaps",
+      "def_vac_front7_snaps",
+      "def_vac_total_snaps"
+    ],
+    "pstyle": [
+      "pstyle_rec_adot",
+      "pstyle_rec_yac_ratio",
+      "pstyle_rec_deep_share",
+      "pstyle_rec_middle_share",
+      "pstyle_qb_adot",
+      "pstyle_qb_deep_rate",
+      "pstyle_qb_sack_rate",
+      "pstyle_qb_scramble_rate",
+      "pstyle_rb_explosive_rate",
+      "pstyle_rb_epa_per_carry"
+    ]
+  },
+  "configs": {
+    "M0_baseline_v2": {
+      "desc": "Current raw shrunk opp_def_*_mult",
+      "n_features": 179,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.65,
+          "mae": 4.3018,
+          "rmse": 5.8314,
+          "bias": 0.28,
+          "r": 0.6771
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.68,
+          "mae": 4.3246,
+          "rmse": 5.882,
+          "bias": 0.284,
+          "r": 0.6742
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.35,
+              "mae": 5.9281,
+              "rmse": 7.3648,
+              "bias": 0.812,
+              "r": 0.573
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.5,
+                "mae": 5.096,
+                "rmse": 6.6399,
+                "bias": 1.285,
+                "r": 0.6566
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.47,
+                "mae": 7.4528,
+                "rmse": 9.7038,
+                "bias": 1.428,
+                "r": 0.668
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.19,
+                "mae": 61.1407,
+                "rmse": 78.3114,
+                "bias": 10.793,
+                "r": 0.6419
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.28,
+                "mae": 0.856,
+                "rmse": 1.0643,
+                "bias": 0.049,
+                "r": 0.4747
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.6602,
+                "rmse": 0.8043,
+                "bias": -0.006,
+                "r": 0.2125
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.26,
+                "mae": 11.7281,
+                "rmse": 15.4018,
+                "bias": 1.792,
+                "r": 0.3308
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2496,
+                "rmse": 0.3907,
+                "bias": -0.001,
+                "r": 0.1596
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.86,
+              "mae": 4.3031,
+              "rmse": 5.9656,
+              "bias": 0.154,
+              "r": 0.7007
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.79,
+                "mae": 3.2597,
+                "rmse": 4.4866,
+                "bias": -0.097,
+                "r": 0.8088
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.45,
+                "mae": 19.149,
+                "rmse": 26.5499,
+                "bias": 0.649,
+                "r": 0.6981
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3237,
+                "rmse": 0.4921,
+                "bias": 0.001,
+                "r": 0.4402
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.53,
+                "mae": 0.9937,
+                "rmse": 1.3182,
+                "bias": 0.07,
+                "r": 0.6288
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.27,
+                "mae": 9.9576,
+                "rmse": 15.2856,
+                "bias": 0.122,
+                "r": 0.494
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1076,
+                "rmse": 0.2527,
+                "bias": 0.0,
+                "r": 0.2022
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.87,
+              "mae": 4.3531,
+              "rmse": 5.9188,
+              "bias": 0.003,
+              "r": 0.6323
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.95,
+                "mae": 1.8241,
+                "rmse": 2.4346,
+                "bias": -0.005,
+                "r": 0.7335
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.3261,
+                "rmse": 1.8038,
+                "bias": 0.007,
+                "r": 0.6858
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.2,
+                "mae": 21.066,
+                "rmse": 29.1113,
+                "bias": -0.019,
+                "r": 0.6155
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2931,
+                "rmse": 0.4193,
+                "bias": -0.0,
+                "r": 0.3242
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.67,
+              "mae": 3.4423,
+              "rmse": 4.5597,
+              "bias": 0.674,
+              "r": 0.5838
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.19,
+                "mae": 1.4201,
+                "rmse": 1.8722,
+                "bias": 0.282,
+                "r": 0.7206
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.27,
+                "mae": 1.2049,
+                "rmse": 1.5792,
+                "bias": 0.258,
+                "r": 0.6385
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.66,
+                "mae": 14.5675,
+                "rmse": 19.4437,
+                "bias": 2.593,
+                "r": 0.5972
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2569,
+                "rmse": 0.3801,
+                "bias": 0.026,
+                "r": 0.1982
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 926,
+        "wins": 503,
+        "losses": 423,
+        "pushes": 0,
+        "winRate": 54.3,
+        "profitUnits": 34.27,
+        "roiPct": 3.7
+      }
+    },
+    "M1_plus_ridge": {
+      "desc": "M0 + Ridge SoS-adjusted defense ratings",
+      "n_features": 185,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.65,
+          "mae": 4.2969,
+          "rmse": 5.8267,
+          "bias": 0.28,
+          "r": 0.6775
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.67,
+          "mae": 4.3178,
+          "rmse": 5.8777,
+          "bias": 0.274,
+          "r": 0.6746
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.44,
+              "mae": 5.9385,
+              "rmse": 7.3804,
+              "bias": 0.899,
+              "r": 0.5704
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.54,
+                "mae": 5.1151,
+                "rmse": 6.704,
+                "bias": 1.32,
+                "r": 0.6481
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.45,
+                "mae": 7.5305,
+                "rmse": 9.7487,
+                "bias": 1.407,
+                "r": 0.6635
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.43,
+                "mae": 60.4096,
+                "rmse": 77.8304,
+                "bias": 11.031,
+                "r": 0.6472
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.29,
+                "mae": 0.863,
+                "rmse": 1.0683,
+                "bias": 0.067,
+                "r": 0.4675
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.6572,
+                "rmse": 0.8046,
+                "bias": -0.009,
+                "r": 0.2015
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.26,
+                "mae": 11.7619,
+                "rmse": 15.4649,
+                "bias": 1.796,
+                "r": 0.3265
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2502,
+                "rmse": 0.3897,
+                "bias": -0.001,
+                "r": 0.1655
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.85,
+              "mae": 4.2818,
+              "rmse": 5.9466,
+              "bias": 0.148,
+              "r": 0.7029
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.77,
+                "mae": 3.2583,
+                "rmse": 4.4861,
+                "bias": -0.11,
+                "r": 0.8092
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.42,
+                "mae": 19.1554,
+                "rmse": 26.5341,
+                "bias": 0.623,
+                "r": 0.6982
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3264,
+                "rmse": 0.4939,
+                "bias": 0.002,
+                "r": 0.4321
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 0.9984,
+                "rmse": 1.32,
+                "bias": 0.058,
+                "r": 0.6287
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.32,
+                "mae": 9.9026,
+                "rmse": 15.1987,
+                "bias": 0.163,
+                "r": 0.5019
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1072,
+                "rmse": 0.252,
+                "bias": 0.0,
+                "r": 0.2148
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.87,
+              "mae": 4.3511,
+              "rmse": 5.9235,
+              "bias": 0.011,
+              "r": 0.631
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.94,
+                "mae": 1.8266,
+                "rmse": 2.453,
+                "bias": -0.015,
+                "r": 0.7279
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.3289,
+                "rmse": 1.8024,
+                "bias": 0.003,
+                "r": 0.6869
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.21,
+                "mae": 21.0733,
+                "rmse": 29.0826,
+                "bias": -0.01,
+                "r": 0.6163
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2924,
+                "rmse": 0.4198,
+                "bias": 0.001,
+                "r": 0.319
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.62,
+              "mae": 3.444,
+              "rmse": 4.5394,
+              "bias": 0.629,
+              "r": 0.586
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.17,
+                "mae": 1.4137,
+                "rmse": 1.8732,
+                "bias": 0.256,
+                "r": 0.7194
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.26,
+                "mae": 1.1973,
+                "rmse": 1.5588,
+                "bias": 0.245,
+                "r": 0.647
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.44,
+                "mae": 14.6825,
+                "rmse": 19.3414,
+                "bias": 2.367,
+                "r": 0.6001
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2554,
+                "rmse": 0.3786,
+                "bias": 0.025,
+                "r": 0.2113
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 933,
+        "wins": 516,
+        "losses": 417,
+        "pushes": 0,
+        "winRate": 55.3,
+        "profitUnits": 52.09,
+        "roiPct": 5.6
+      }
+    },
+    "M2a_pbp_only": {
+      "desc": "M0 + PBP defense efficiency/funnel/splits (no pstyle)",
+      "n_features": 195,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.64,
+          "mae": 4.2977,
+          "rmse": 5.8401,
+          "bias": 0.274,
+          "r": 0.6755
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.67,
+          "mae": 4.3221,
+          "rmse": 5.8974,
+          "bias": 0.282,
+          "r": 0.6717
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.42,
+              "mae": 5.9623,
+              "rmse": 7.3951,
+              "bias": 0.877,
+              "r": 0.5676
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.49,
+                "mae": 5.0992,
+                "rmse": 6.6552,
+                "bias": 1.267,
+                "r": 0.6538
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.33,
+                "mae": 7.4823,
+                "rmse": 9.7655,
+                "bias": 1.289,
+                "r": 0.6596
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.34,
+                "mae": 61.1911,
+                "rmse": 78.0172,
+                "bias": 10.942,
+                "r": 0.6451
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.29,
+                "mae": 0.8514,
+                "rmse": 1.0628,
+                "bias": 0.068,
+                "r": 0.4773
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.6573,
+                "rmse": 0.799,
+                "bias": -0.007,
+                "r": 0.2422
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.22,
+                "mae": 11.6182,
+                "rmse": 15.3809,
+                "bias": 1.752,
+                "r": 0.345
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2494,
+                "rmse": 0.3923,
+                "bias": -0.004,
+                "r": 0.1387
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.83,
+              "mae": 4.2706,
+              "rmse": 5.9771,
+              "bias": 0.126,
+              "r": 0.6985
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.76,
+                "mae": 3.2688,
+                "rmse": 4.4906,
+                "bias": -0.121,
+                "r": 0.8083
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.26,
+                "mae": 18.9745,
+                "rmse": 26.4974,
+                "bias": 0.46,
+                "r": 0.6987
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3248,
+                "rmse": 0.4946,
+                "bias": 0.0,
+                "r": 0.4301
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 1.0035,
+                "rmse": 1.33,
+                "bias": 0.058,
+                "r": 0.6195
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.33,
+                "mae": 9.9726,
+                "rmse": 15.3643,
+                "bias": 0.176,
+                "r": 0.4841
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1078,
+                "rmse": 0.2526,
+                "bias": 0.001,
+                "r": 0.2051
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.87,
+              "mae": 4.3541,
+              "rmse": 5.9249,
+              "bias": 0.006,
+              "r": 0.631
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.94,
+                "mae": 1.8311,
+                "rmse": 2.4423,
+                "bias": -0.02,
+                "r": 0.731
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.45,
+                "mae": 1.3262,
+                "rmse": 1.8083,
+                "bias": -0.004,
+                "r": 0.6839
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.2,
+                "mae": 21.0951,
+                "rmse": 29.1274,
+                "bias": -0.019,
+                "r": 0.6147
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2952,
+                "rmse": 0.421,
+                "bias": 0.002,
+                "r": 0.3114
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.64,
+              "mae": 3.4441,
+              "rmse": 4.5548,
+              "bias": 0.644,
+              "r": 0.5836
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.18,
+                "mae": 1.4132,
+                "rmse": 1.8726,
+                "bias": 0.265,
+                "r": 0.7196
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.27,
+                "mae": 1.2064,
+                "rmse": 1.5799,
+                "bias": 0.252,
+                "r": 0.6377
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.54,
+                "mae": 14.6611,
+                "rmse": 19.3792,
+                "bias": 2.467,
+                "r": 0.599
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2539,
+                "rmse": 0.3776,
+                "bias": 0.024,
+                "r": 0.2219
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 933,
+        "wins": 504,
+        "losses": 429,
+        "pushes": 0,
+        "winRate": 54.0,
+        "profitUnits": 29.18,
+        "roiPct": 3.1
+      }
+    },
+    "M2_plus_pbp": {
+      "desc": "M0 + PBP defense + player style (leak-free)",
+      "n_features": 205,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.64,
+          "mae": 4.3009,
+          "rmse": 5.8364,
+          "bias": 0.275,
+          "r": 0.6763
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.67,
+          "mae": 4.3257,
+          "rmse": 5.8978,
+          "bias": 0.275,
+          "r": 0.6718
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.36,
+              "mae": 5.9773,
+              "rmse": 7.4006,
+              "bias": 0.825,
+              "r": 0.567
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.47,
+                "mae": 5.0996,
+                "rmse": 6.7168,
+                "bias": 1.247,
+                "r": 0.644
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.38,
+                "mae": 7.4776,
+                "rmse": 9.7121,
+                "bias": 1.334,
+                "r": 0.6657
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 206.12,
+                "mae": 60.5269,
+                "rmse": 78.267,
+                "bias": 11.723,
+                "r": 0.6431
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.29,
+                "mae": 0.8631,
+                "rmse": 1.0721,
+                "bias": 0.062,
+                "r": 0.462
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.658,
+                "rmse": 0.8001,
+                "bias": -0.013,
+                "r": 0.241
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 13.9,
+                "mae": 11.4136,
+                "rmse": 15.166,
+                "bias": 1.433,
+                "r": 0.3598
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.14,
+                "mae": 0.2483,
+                "rmse": 0.3938,
+                "bias": -0.01,
+                "r": 0.1069
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.82,
+              "mae": 4.2718,
+              "rmse": 5.9696,
+              "bias": 0.119,
+              "r": 0.7003
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.83,
+                "mae": 3.274,
+                "rmse": 4.4769,
+                "bias": -0.056,
+                "r": 0.8091
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.35,
+                "mae": 19.0734,
+                "rmse": 26.4342,
+                "bias": 0.547,
+                "r": 0.7015
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3236,
+                "rmse": 0.4928,
+                "bias": -0.0,
+                "r": 0.4372
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 0.9997,
+                "rmse": 1.3286,
+                "bias": 0.053,
+                "r": 0.6209
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.29,
+                "mae": 9.9509,
+                "rmse": 15.3042,
+                "bias": 0.142,
+                "r": 0.4914
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.107,
+                "rmse": 0.252,
+                "bias": -0.0,
+                "r": 0.2153
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.89,
+              "mae": 4.3585,
+              "rmse": 5.9119,
+              "bias": 0.024,
+              "r": 0.6335
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.94,
+                "mae": 1.8349,
+                "rmse": 2.4489,
+                "bias": -0.013,
+                "r": 0.7291
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.47,
+                "mae": 1.326,
+                "rmse": 1.7967,
+                "bias": 0.011,
+                "r": 0.6887
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.28,
+                "mae": 21.2247,
+                "rmse": 29.101,
+                "bias": 0.055,
+                "r": 0.6162
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2943,
+                "rmse": 0.4209,
+                "bias": 0.001,
+                "r": 0.3118
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.64,
+              "mae": 3.442,
+              "rmse": 4.5712,
+              "bias": 0.65,
+              "r": 0.5808
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.18,
+                "mae": 1.4128,
+                "rmse": 1.8682,
+                "bias": 0.268,
+                "r": 0.722
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.26,
+                "mae": 1.1998,
+                "rmse": 1.5652,
+                "bias": 0.245,
+                "r": 0.645
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.64,
+                "mae": 14.635,
+                "rmse": 19.4651,
+                "bias": 2.57,
+                "r": 0.5965
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2564,
+                "rmse": 0.3813,
+                "bias": 0.025,
+                "r": 0.1881
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 926,
+        "wins": 501,
+        "losses": 425,
+        "pushes": 0,
+        "winRate": 54.1,
+        "profitUnits": 30.45,
+        "roiPct": 3.3
+      }
+    },
+    "M3_plus_pfr": {
+      "desc": "M0 + PFR pressure/blitz/coverage/missed-tackles",
+      "n_features": 186,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.61,
+          "mae": 4.2861,
+          "rmse": 5.831,
+          "bias": 0.243,
+          "r": 0.6768
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.64,
+          "mae": 4.3088,
+          "rmse": 5.8899,
+          "bias": 0.252,
+          "r": 0.6727
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.35,
+              "mae": 5.9363,
+              "rmse": 7.388,
+              "bias": 0.81,
+              "r": 0.5675
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.38,
+                "mae": 5.0561,
+                "rmse": 6.5834,
+                "bias": 1.16,
+                "r": 0.6602
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.29,
+                "mae": 7.4975,
+                "rmse": 9.6771,
+                "bias": 1.243,
+                "r": 0.6676
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 204.96,
+                "mae": 60.9696,
+                "rmse": 78.5285,
+                "bias": 10.559,
+                "r": 0.6375
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.27,
+                "mae": 0.8597,
+                "rmse": 1.0701,
+                "bias": 0.047,
+                "r": 0.464
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.6663,
+                "rmse": 0.8035,
+                "bias": -0.006,
+                "r": 0.2201
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.25,
+                "mae": 11.7905,
+                "rmse": 15.5676,
+                "bias": 1.784,
+                "r": 0.3125
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2521,
+                "rmse": 0.3908,
+                "bias": 0.002,
+                "r": 0.1574
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.82,
+              "mae": 4.2692,
+              "rmse": 5.9475,
+              "bias": 0.114,
+              "r": 0.7033
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.79,
+                "mae": 3.2572,
+                "rmse": 4.4741,
+                "bias": -0.094,
+                "r": 0.8101
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.42,
+                "mae": 19.0619,
+                "rmse": 26.5587,
+                "bias": 0.62,
+                "r": 0.697
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3259,
+                "rmse": 0.4922,
+                "bias": 0.002,
+                "r": 0.4397
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.49,
+                "mae": 0.9981,
+                "rmse": 1.3264,
+                "bias": 0.039,
+                "r": 0.623
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.19,
+                "mae": 9.8968,
+                "rmse": 15.1876,
+                "bias": 0.039,
+                "r": 0.5068
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.107,
+                "rmse": 0.2537,
+                "bias": -0.001,
+                "r": 0.1844
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.83,
+              "mae": 4.3476,
+              "rmse": 5.9179,
+              "bias": -0.033,
+              "r": 0.6325
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.92,
+                "mae": 1.8303,
+                "rmse": 2.45,
+                "bias": -0.031,
+                "r": 0.7294
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.44,
+                "mae": 1.3268,
+                "rmse": 1.8087,
+                "bias": -0.012,
+                "r": 0.6838
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 31.97,
+                "mae": 21.0335,
+                "rmse": 29.0696,
+                "bias": -0.252,
+                "r": 0.6171
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2942,
+                "rmse": 0.4206,
+                "bias": 0.001,
+                "r": 0.3145
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.62,
+              "mae": 3.4184,
+              "rmse": 4.5698,
+              "bias": 0.625,
+              "r": 0.5802
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.17,
+                "mae": 1.4224,
+                "rmse": 1.874,
+                "bias": 0.256,
+                "r": 0.7183
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.26,
+                "mae": 1.2044,
+                "rmse": 1.5743,
+                "bias": 0.242,
+                "r": 0.6402
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.55,
+                "mae": 14.6697,
+                "rmse": 19.5367,
+                "bias": 2.48,
+                "r": 0.592
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2535,
+                "rmse": 0.379,
+                "bias": 0.022,
+                "r": 0.2072
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 911,
+        "wins": 493,
+        "losses": 418,
+        "pushes": 0,
+        "winRate": 54.1,
+        "profitUnits": 30.18,
+        "roiPct": 3.3
+      }
+    },
+    "M4_plus_def_inj": {
+      "desc": "M0 + Defensive unit injuries (Sec/Front-7)",
+      "n_features": 182,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.64,
+          "mae": 4.2991,
+          "rmse": 5.8262,
+          "bias": 0.275,
+          "r": 0.6778
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.67,
+          "mae": 4.3141,
+          "rmse": 5.879,
+          "bias": 0.281,
+          "r": 0.6746
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.34,
+              "mae": 5.8904,
+              "rmse": 7.3561,
+              "bias": 0.806,
+              "r": 0.5736
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.52,
+                "mae": 5.1302,
+                "rmse": 6.6986,
+                "bias": 1.3,
+                "r": 0.6483
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.43,
+                "mae": 7.5022,
+                "rmse": 9.7238,
+                "bias": 1.384,
+                "r": 0.666
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.21,
+                "mae": 61.1126,
+                "rmse": 78.3406,
+                "bias": 10.807,
+                "r": 0.6413
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.28,
+                "mae": 0.8499,
+                "rmse": 1.0544,
+                "bias": 0.052,
+                "r": 0.49
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.6576,
+                "rmse": 0.8024,
+                "bias": -0.01,
+                "r": 0.2217
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.01,
+                "mae": 11.4621,
+                "rmse": 15.2314,
+                "bias": 1.541,
+                "r": 0.3508
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2519,
+                "rmse": 0.393,
+                "bias": -0.001,
+                "r": 0.1354
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.87,
+              "mae": 4.3061,
+              "rmse": 5.9734,
+              "bias": 0.168,
+              "r": 0.6988
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.78,
+                "mae": 3.2627,
+                "rmse": 4.4807,
+                "bias": -0.106,
+                "r": 0.8096
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.44,
+                "mae": 19.1676,
+                "rmse": 26.6287,
+                "bias": 0.64,
+                "r": 0.6949
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3271,
+                "rmse": 0.4948,
+                "bias": 0.004,
+                "r": 0.4273
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 1.0102,
+                "rmse": 1.3355,
+                "bias": 0.057,
+                "r": 0.6158
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.41,
+                "mae": 9.9447,
+                "rmse": 15.2331,
+                "bias": 0.255,
+                "r": 0.4983
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1074,
+                "rmse": 0.2524,
+                "bias": -0.0,
+                "r": 0.2086
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.86,
+              "mae": 4.3626,
+              "rmse": 5.9189,
+              "bias": 0.0,
+              "r": 0.633
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.95,
+                "mae": 1.835,
+                "rmse": 2.4478,
+                "bias": -0.004,
+                "r": 0.7299
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.3263,
+                "rmse": 1.8056,
+                "bias": 0.009,
+                "r": 0.6853
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.12,
+                "mae": 21.1331,
+                "rmse": 29.0145,
+                "bias": -0.104,
+                "r": 0.6201
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2928,
+                "rmse": 0.42,
+                "bias": 0.0,
+                "r": 0.3186
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.64,
+              "mae": 3.4278,
+              "rmse": 4.525,
+              "bias": 0.646,
+              "r": 0.5905
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.18,
+                "mae": 1.4275,
+                "rmse": 1.8843,
+                "bias": 0.271,
+                "r": 0.7153
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.26,
+                "mae": 1.1971,
+                "rmse": 1.5668,
+                "bias": 0.242,
+                "r": 0.643
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.49,
+                "mae": 14.5485,
+                "rmse": 19.2008,
+                "bias": 2.422,
+                "r": 0.6083
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2555,
+                "rmse": 0.3783,
+                "bias": 0.027,
+                "r": 0.2183
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 913,
+        "wins": 483,
+        "losses": 430,
+        "pushes": 0,
+        "winRate": 52.9,
+        "profitUnits": 9.09,
+        "roiPct": 1.0
+      }
+    },
+    "M5_full_all": {
+      "desc": "M0 + ALL 4 defense groups + player style",
+      "n_features": 221,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.62,
+          "mae": 4.2979,
+          "rmse": 5.8336,
+          "bias": 0.25,
+          "r": 0.6766
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.64,
+          "mae": 4.3298,
+          "rmse": 5.8973,
+          "bias": 0.249,
+          "r": 0.6718
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.32,
+              "mae": 5.9475,
+              "rmse": 7.3734,
+              "bias": 0.78,
+              "r": 0.5717
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.36,
+                "mae": 5.0107,
+                "rmse": 6.5772,
+                "bias": 1.141,
+                "r": 0.6619
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.26,
+                "mae": 7.5433,
+                "rmse": 9.6955,
+                "bias": 1.218,
+                "r": 0.6665
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 204.85,
+                "mae": 60.7536,
+                "rmse": 77.7154,
+                "bias": 10.455,
+                "r": 0.6476
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.27,
+                "mae": 0.8568,
+                "rmse": 1.0695,
+                "bias": 0.046,
+                "r": 0.4648
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.63,
+                "mae": 0.6534,
+                "rmse": 0.7963,
+                "bias": -0.02,
+                "r": 0.2575
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.23,
+                "mae": 11.6972,
+                "rmse": 15.3697,
+                "bias": 1.767,
+                "r": 0.3306
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2477,
+                "rmse": 0.3909,
+                "bias": -0.006,
+                "r": 0.1445
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.82,
+              "mae": 4.267,
+              "rmse": 5.9547,
+              "bias": 0.119,
+              "r": 0.7016
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.78,
+                "mae": 3.2883,
+                "rmse": 4.5056,
+                "bias": -0.104,
+                "r": 0.8075
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.36,
+                "mae": 18.9768,
+                "rmse": 26.515,
+                "bias": 0.561,
+                "r": 0.6984
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3244,
+                "rmse": 0.4959,
+                "bias": -0.0,
+                "r": 0.4232
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.5,
+                "mae": 0.9949,
+                "rmse": 1.3266,
+                "bias": 0.041,
+                "r": 0.6221
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.36,
+                "mae": 9.8914,
+                "rmse": 15.1818,
+                "bias": 0.206,
+                "r": 0.5042
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1077,
+                "rmse": 0.251,
+                "bias": 0.001,
+                "r": 0.2378
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.87,
+              "mae": 4.3633,
+              "rmse": 5.932,
+              "bias": 0.006,
+              "r": 0.6299
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.95,
+                "mae": 1.8223,
+                "rmse": 2.4426,
+                "bias": -0.008,
+                "r": 0.7309
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.329,
+                "rmse": 1.799,
+                "bias": 0.001,
+                "r": 0.688
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.15,
+                "mae": 21.1574,
+                "rmse": 29.1018,
+                "bias": -0.068,
+                "r": 0.6159
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2955,
+                "rmse": 0.4215,
+                "bias": 0.002,
+                "r": 0.3073
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.59,
+              "mae": 3.4394,
+              "rmse": 4.5515,
+              "bias": 0.594,
+              "r": 0.582
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.16,
+                "mae": 1.4215,
+                "rmse": 1.8736,
+                "bias": 0.25,
+                "r": 0.7182
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.25,
+                "mae": 1.2012,
+                "rmse": 1.5632,
+                "bias": 0.239,
+                "r": 0.6451
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.36,
+                "mae": 14.6944,
+                "rmse": 19.4237,
+                "bias": 2.292,
+                "r": 0.595
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2532,
+                "rmse": 0.3786,
+                "bias": 0.021,
+                "r": 0.2078
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 914,
+        "wins": 499,
+        "losses": 415,
+        "pushes": 0,
+        "winRate": 54.6,
+        "profitUnits": 38.64,
+        "roiPct": 4.2
+      }
+    },
+    "M6_no_raw_ridge_pbp": {
+      "desc": "Replace raw mults w/ Ridge + PBP + player style",
+      "n_features": 198,
+      "kept_groups": null,
+      "use_raw": null,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.64,
+          "mae": 4.3095,
+          "rmse": 5.8465,
+          "bias": 0.272,
+          "r": 0.6749
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.66,
+          "mae": 4.3363,
+          "rmse": 5.9088,
+          "bias": 0.273,
+          "r": 0.6703
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.39,
+              "mae": 5.9806,
+              "rmse": 7.435,
+              "bias": 0.85,
+              "r": 0.5619
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.51,
+                "mae": 5.1218,
+                "rmse": 6.6732,
+                "bias": 1.292,
+                "r": 0.6535
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.34,
+                "mae": 7.5438,
+                "rmse": 9.7454,
+                "bias": 1.295,
+                "r": 0.6624
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.22,
+                "mae": 61.3197,
+                "rmse": 78.1825,
+                "bias": 10.816,
+                "r": 0.643
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.29,
+                "mae": 0.8669,
+                "rmse": 1.0732,
+                "bias": 0.068,
+                "r": 0.4623
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.63,
+                "mae": 0.664,
+                "rmse": 0.8079,
+                "bias": -0.015,
+                "r": 0.1839
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.2,
+                "mae": 11.7167,
+                "rmse": 15.3096,
+                "bias": 1.738,
+                "r": 0.3392
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.14,
+                "mae": 0.2475,
+                "rmse": 0.3935,
+                "bias": -0.01,
+                "r": 0.1166
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.82,
+              "mae": 4.2672,
+              "rmse": 5.9669,
+              "bias": 0.12,
+              "r": 0.7008
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.79,
+                "mae": 3.3035,
+                "rmse": 4.5429,
+                "bias": -0.094,
+                "r": 0.803
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.33,
+                "mae": 19.0666,
+                "rmse": 26.5569,
+                "bias": 0.524,
+                "r": 0.6972
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3253,
+                "rmse": 0.4933,
+                "bias": -0.002,
+                "r": 0.4361
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 1.0039,
+                "rmse": 1.333,
+                "bias": 0.057,
+                "r": 0.6173
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.39,
+                "mae": 9.9887,
+                "rmse": 15.2371,
+                "bias": 0.235,
+                "r": 0.5003
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1069,
+                "rmse": 0.2518,
+                "bias": -0.001,
+                "r": 0.2197
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.9,
+              "mae": 4.3862,
+              "rmse": 5.9407,
+              "bias": 0.04,
+              "r": 0.6286
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.94,
+                "mae": 1.8318,
+                "rmse": 2.4517,
+                "bias": -0.012,
+                "r": 0.7283
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.47,
+                "mae": 1.3366,
+                "rmse": 1.8081,
+                "bias": 0.013,
+                "r": 0.6838
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.26,
+                "mae": 21.2726,
+                "rmse": 29.0816,
+                "bias": 0.036,
+                "r": 0.6171
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2957,
+                "rmse": 0.4204,
+                "bias": 0.004,
+                "r": 0.3156
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.59,
+              "mae": 3.434,
+              "rmse": 4.5391,
+              "bias": 0.595,
+              "r": 0.5853
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.15,
+                "mae": 1.411,
+                "rmse": 1.8601,
+                "bias": 0.235,
+                "r": 0.7224
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.26,
+                "mae": 1.2051,
+                "rmse": 1.5773,
+                "bias": 0.246,
+                "r": 0.639
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.24,
+                "mae": 14.5593,
+                "rmse": 19.2544,
+                "bias": 2.164,
+                "r": 0.6037
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.255,
+                "rmse": 0.3796,
+                "bias": 0.022,
+                "r": 0.1982
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 895,
+        "wins": 486,
+        "losses": 409,
+        "pushes": 0,
+        "winRate": 54.3,
+        "profitUnits": 32.82,
+        "roiPct": 3.7
+      }
+    },
+    "M7_pruned_with_raw": {
+      "desc": "Pruned ['ridge', 'pbp', 'pfr', 'def_inj'] (with raw opp_def_*_mult)",
+      "n_features": 221,
+      "kept_groups": [
+        "ridge",
+        "pbp",
+        "pfr",
+        "def_inj"
+      ],
+      "use_raw": true,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.63,
+          "mae": 4.3062,
+          "rmse": 5.8414,
+          "bias": 0.26,
+          "r": 0.6755
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.66,
+          "mae": 4.3331,
+          "rmse": 5.9043,
+          "bias": 0.264,
+          "r": 0.6708
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.33,
+              "mae": 5.991,
+              "rmse": 7.4321,
+              "bias": 0.795,
+              "r": 0.5608
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.41,
+                "mae": 5.0162,
+                "rmse": 6.6207,
+                "bias": 1.192,
+                "r": 0.6563
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.29,
+                "mae": 7.4478,
+                "rmse": 9.6135,
+                "bias": 1.248,
+                "r": 0.6748
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.2,
+                "mae": 60.8145,
+                "rmse": 78.0295,
+                "bias": 10.797,
+                "r": 0.6448
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.28,
+                "mae": 0.8559,
+                "rmse": 1.0735,
+                "bias": 0.054,
+                "r": 0.4583
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.64,
+                "mae": 0.657,
+                "rmse": 0.8016,
+                "bias": -0.013,
+                "r": 0.2257
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.2,
+                "mae": 11.7626,
+                "rmse": 15.4404,
+                "bias": 1.737,
+                "r": 0.3219
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.14,
+                "mae": 0.2463,
+                "rmse": 0.3916,
+                "bias": -0.009,
+                "r": 0.1388
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.83,
+              "mae": 4.2862,
+              "rmse": 5.9622,
+              "bias": 0.132,
+              "r": 0.7012
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.75,
+                "mae": 3.2851,
+                "rmse": 4.5189,
+                "bias": -0.13,
+                "r": 0.8056
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.45,
+                "mae": 19.2232,
+                "rmse": 26.7087,
+                "bias": 0.648,
+                "r": 0.6935
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3232,
+                "rmse": 0.4925,
+                "bias": 0.001,
+                "r": 0.4372
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.5,
+                "mae": 1.0014,
+                "rmse": 1.3361,
+                "bias": 0.044,
+                "r": 0.6148
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.3,
+                "mae": 9.915,
+                "rmse": 15.2317,
+                "bias": 0.143,
+                "r": 0.4997
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1067,
+                "rmse": 0.2494,
+                "bias": 0.0,
+                "r": 0.2658
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.88,
+              "mae": 4.3665,
+              "rmse": 5.9328,
+              "bias": 0.018,
+              "r": 0.6297
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.93,
+                "mae": 1.8249,
+                "rmse": 2.4495,
+                "bias": -0.029,
+                "r": 0.7289
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.3303,
+                "rmse": 1.7999,
+                "bias": 0.001,
+                "r": 0.6876
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.18,
+                "mae": 21.1467,
+                "rmse": 29.0749,
+                "bias": -0.039,
+                "r": 0.6168
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2953,
+                "rmse": 0.4211,
+                "bias": 0.004,
+                "r": 0.3105
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.58,
+              "mae": 3.4279,
+              "rmse": 4.5374,
+              "bias": 0.59,
+              "r": 0.5854
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.16,
+                "mae": 1.4226,
+                "rmse": 1.8821,
+                "bias": 0.248,
+                "r": 0.7158
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.25,
+                "mae": 1.2037,
+                "rmse": 1.5637,
+                "bias": 0.241,
+                "r": 0.6447
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.32,
+                "mae": 14.6304,
+                "rmse": 19.4422,
+                "bias": 2.246,
+                "r": 0.5941
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2521,
+                "rmse": 0.3773,
+                "bias": 0.021,
+                "r": 0.2209
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 929,
+        "wins": 504,
+        "losses": 425,
+        "pushes": 0,
+        "winRate": 54.3,
+        "profitUnits": 33.18,
+        "roiPct": 3.6
+      }
+    },
+    "M7_pruned_no_raw": {
+      "desc": "Pruned ['ridge', 'pbp', 'pfr', 'def_inj'] (without raw opp_def_*_mult)",
+      "n_features": 208,
+      "kept_groups": [
+        "ridge",
+        "pbp",
+        "pfr",
+        "def_inj"
+      ],
+      "use_raw": false,
+      "metrics": {
+        "overall": {
+          "n": 3543,
+          "actualMean": 7.37,
+          "predMean": 7.63,
+          "mae": 4.3038,
+          "rmse": 5.8482,
+          "bias": 0.256,
+          "r": 0.6744
+        },
+        "w6_w13": {
+          "n": 2516,
+          "actualMean": 7.39,
+          "predMean": 7.65,
+          "mae": 4.3318,
+          "rmse": 5.9123,
+          "bias": 0.26,
+          "r": 0.6696
+        },
+        "by_position": {
+          "QB": {
+            "fpts": {
+              "n": 376,
+              "actualMean": 13.54,
+              "predMean": 14.4,
+              "mae": 6.0152,
+              "rmse": 7.4685,
+              "bias": 0.857,
+              "r": 0.5548
+            },
+            "props": {
+              "completions": {
+                "n": 376,
+                "actualMean": 17.22,
+                "predMean": 18.31,
+                "mae": 5.0672,
+                "rmse": 6.6243,
+                "bias": 1.087,
+                "r": 0.6532
+              },
+              "attempts": {
+                "n": 376,
+                "actualMean": 27.04,
+                "predMean": 28.24,
+                "mae": 7.4851,
+                "rmse": 9.5998,
+                "bias": 1.193,
+                "r": 0.6754
+              },
+              "passing_yards": {
+                "n": 376,
+                "actualMean": 194.4,
+                "predMean": 205.19,
+                "mae": 61.6309,
+                "rmse": 78.2552,
+                "bias": 10.795,
+                "r": 0.6427
+              },
+              "passing_tds": {
+                "n": 376,
+                "actualMean": 1.23,
+                "predMean": 1.29,
+                "mae": 0.8704,
+                "rmse": 1.0845,
+                "bias": 0.066,
+                "r": 0.4397
+              },
+              "passing_interceptions": {
+                "n": 376,
+                "actualMean": 0.65,
+                "predMean": 0.63,
+                "mae": 0.6655,
+                "rmse": 0.8087,
+                "bias": -0.018,
+                "r": 0.1782
+              },
+              "rushing_yards": {
+                "n": 376,
+                "actualMean": 12.47,
+                "predMean": 14.09,
+                "mae": 11.4781,
+                "rmse": 15.1896,
+                "bias": 1.626,
+                "r": 0.3521
+              },
+              "rushing_tds": {
+                "n": 376,
+                "actualMean": 0.15,
+                "predMean": 0.15,
+                "mae": 0.2498,
+                "rmse": 0.3956,
+                "bias": -0.006,
+                "r": 0.1023
+              }
+            }
+          },
+          "RB": {
+            "fpts": {
+              "n": 927,
+              "actualMean": 7.7,
+              "predMean": 7.83,
+              "mae": 4.267,
+              "rmse": 5.9539,
+              "bias": 0.124,
+              "r": 0.7025
+            },
+            "props": {
+              "carries": {
+                "n": 927,
+                "actualMean": 7.88,
+                "predMean": 7.76,
+                "mae": 3.3111,
+                "rmse": 4.5375,
+                "bias": -0.122,
+                "r": 0.8041
+              },
+              "rushing_yards": {
+                "n": 927,
+                "actualMean": 32.8,
+                "predMean": 33.33,
+                "mae": 18.9907,
+                "rmse": 26.481,
+                "bias": 0.532,
+                "r": 0.6999
+              },
+              "rushing_tds": {
+                "n": 927,
+                "actualMean": 0.25,
+                "predMean": 0.25,
+                "mae": 0.3263,
+                "rmse": 0.4955,
+                "bias": 0.001,
+                "r": 0.4257
+              },
+              "receptions": {
+                "n": 927,
+                "actualMean": 1.46,
+                "predMean": 1.51,
+                "mae": 1.0085,
+                "rmse": 1.3355,
+                "bias": 0.051,
+                "r": 0.6164
+              },
+              "receiving_yards": {
+                "n": 927,
+                "actualMean": 11.15,
+                "predMean": 11.29,
+                "mae": 9.9242,
+                "rmse": 15.2535,
+                "bias": 0.135,
+                "r": 0.4972
+              },
+              "receiving_tds": {
+                "n": 927,
+                "actualMean": 0.06,
+                "predMean": 0.06,
+                "mae": 0.1071,
+                "rmse": 0.2515,
+                "bias": 0.0,
+                "r": 0.2242
+              }
+            }
+          },
+          "WR": {
+            "fpts": {
+              "n": 1441,
+              "actualMean": 6.86,
+              "predMean": 6.88,
+              "mae": 4.3612,
+              "rmse": 5.9354,
+              "bias": 0.017,
+              "r": 0.6294
+            },
+            "props": {
+              "targets": {
+                "n": 1441,
+                "actualMean": 3.96,
+                "predMean": 3.93,
+                "mae": 1.8232,
+                "rmse": 2.4445,
+                "bias": -0.023,
+                "r": 0.7303
+              },
+              "receptions": {
+                "n": 1441,
+                "actualMean": 2.46,
+                "predMean": 2.46,
+                "mae": 1.3301,
+                "rmse": 1.8051,
+                "bias": 0.0,
+                "r": 0.6852
+              },
+              "receiving_yards": {
+                "n": 1441,
+                "actualMean": 32.22,
+                "predMean": 32.16,
+                "mae": 21.2505,
+                "rmse": 29.1503,
+                "bias": -0.058,
+                "r": 0.6143
+              },
+              "receiving_tds": {
+                "n": 1441,
+                "actualMean": 0.2,
+                "predMean": 0.2,
+                "mae": 0.2953,
+                "rmse": 0.42,
+                "bias": 0.004,
+                "r": 0.3186
+              }
+            }
+          },
+          "TE": {
+            "fpts": {
+              "n": 799,
+              "actualMean": 4.99,
+              "predMean": 5.55,
+              "mae": 3.4375,
+              "rmse": 4.5547,
+              "bias": 0.556,
+              "r": 0.5804
+            },
+            "props": {
+              "targets": {
+                "n": 799,
+                "actualMean": 2.91,
+                "predMean": 3.13,
+                "mae": 1.4162,
+                "rmse": 1.8675,
+                "bias": 0.219,
+                "r": 0.7192
+              },
+              "receptions": {
+                "n": 799,
+                "actualMean": 2.01,
+                "predMean": 2.24,
+                "mae": 1.2115,
+                "rmse": 1.5743,
+                "bias": 0.223,
+                "r": 0.6378
+              },
+              "receiving_yards": {
+                "n": 799,
+                "actualMean": 21.07,
+                "predMean": 23.1,
+                "mae": 14.5598,
+                "rmse": 19.3463,
+                "bias": 2.033,
+                "r": 0.5977
+              },
+              "receiving_tds": {
+                "n": 799,
+                "actualMean": 0.15,
+                "predMean": 0.17,
+                "mae": 0.2541,
+                "rmse": 0.3804,
+                "bias": 0.022,
+                "r": 0.1938
+              }
+            }
+          }
+        }
+      },
+      "dk_w12_w13": {
+        "graded": 916,
+        "wins": 487,
+        "losses": 429,
+        "pushes": 0,
+        "winRate": 53.2,
+        "profitUnits": 13.73,
+        "roiPct": 1.5
+      }
+    }
+  }
+}
